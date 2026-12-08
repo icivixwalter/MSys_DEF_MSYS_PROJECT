@@ -22,7 +22,9 @@
 
 > **Caso 1 - la cartella MSYS c'e' gia' (aggiornamento):** nel navigatore `MSYS_GESTIONE_ATTIVITA.bat` scegli `G` poi `P` (pull collettivo). Aggiorna la radice (navigatore e file liberi) e ogni repository dei microprogetti in `02_MODELLO_DF`, `03_ARCHIVI_TB`, `04_TREEVIEW`, `05_HASH`, `08_BAT`. Crea le cartelle di livello mancanti. Non cancella niente.
 
-> **Caso 2 - la cartella MSYS e' stata cancellata (ricostruzione da zero):**
+> **Caso 2 - ricostruzione da zero con il navigatore (voce `Z`):** il navigatore `MSYS_GESTIONE_ATTIVITA.bat` si scarica da GitHub (`MSYS_RADICE`) e si lancia da qualunque cartella, anche il desktop. Con `Z` mostra l'aiuto con tutti i passi e chiede il doppio SI. Se la cartella MSYS esiste, la rinomina in `MSYS_OLD` (non cancella nulla); se il navigatore gira dentro MSYS, si copia in una cartella temporanea e continua da li'. Se la ricostruzione fallisce, la cartella torna com'era. `MSYS_OLD` va nel cestino solo a mano, quando sei sicuro.
+>
+> I passi a mano, se preferisci farli uno per uno, sono questi:
 > 1. Crea una cartella MSYS vuota, per esempio `C:\CASA\LINGUAGGI\ACCESS\PROGETTI_MDB\MSYS`.
 > 2. Dalla cartella padre, clona la radice: `git clone https://github.com/icivixwalter/MSYS_RADICE.git MSYS` (repository `MSYS_RADICE`, ramo `main`).
 > 3. Nella cartella MSYS lancia `MSYS_RICOSTRUISCI_DA_ZERO.bat`. Clona `MSys_DEF_MSYS_PROJECT` (lo script di ricostruzione sta li') e poi tutti gli altri repository di `struttura_repository.txt`, e crea i livelli.
