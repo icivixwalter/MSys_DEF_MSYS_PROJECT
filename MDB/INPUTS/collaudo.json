@@ -1,0 +1,722 @@
+[
+    {
+        "database":  "01_FORM_MASTER\\MSys_DEF_FORM_MASTER\\MDB\\Msys_DEF_FORM_MASTER.mdb",
+        "kb":  8448,
+        "kb_compattato":  5732,
+        "collegate":  28,
+        "collegamenti_rotti":  [
+
+                               ],
+        "riferimenti_rotti":  [
+
+                              ],
+        "declare_senza_ptrsafe":  [
+
+                                  ],
+        "compila":  "OK",
+        "errore":  "",
+        "modulo":  "",
+        "riga":  "",
+        "note":  ""
+    },
+    {
+        "database":  "02_MODELLO_DF\\MSys_DF00\\MDB\\GE_MSys_DF00.mdb",
+        "kb":  888,
+        "kb_compattato":  888,
+        "collegate":  2,
+        "collegamenti_rotti":  [
+
+                               ],
+        "riferimenti_rotti":  [
+
+                              ],
+        "declare_senza_ptrsafe":  [
+
+                                  ],
+        "compila":  "OK",
+        "errore":  "",
+        "modulo":  "",
+        "riga":  "",
+        "note":  ""
+    },
+    {
+        "database":  "02_MODELLO_DF\\MSys_DF00\\MDB\\MSys_DF00.mdb",
+        "kb":  1064,
+        "kb_compattato":  1064,
+        "collegate":  0,
+        "collegamenti_rotti":  [
+
+                               ],
+        "riferimenti_rotti":  [
+
+                              ],
+        "declare_senza_ptrsafe":  [
+
+                                  ],
+        "compila":  "OK",
+        "errore":  "",
+        "modulo":  "",
+        "riga":  "",
+        "note":  ""
+    },
+    {
+        "database":  "02_MODELLO_DF\\MSys_DF01\\MDB\\GE_MSys_DF01_COMANDI.mdb",
+        "kb":  3680,
+        "kb_compattato":  2904,
+        "collegate":  10,
+        "collegamenti_rotti":  [
+
+                               ],
+        "riferimenti_rotti":  [
+
+                              ],
+        "declare_senza_ptrsafe":  [
+
+                                  ],
+        "compila":  "OK",
+        "errore":  "",
+        "modulo":  "",
+        "riga":  "",
+        "note":  ""
+    },
+    {
+        "database":  "02_MODELLO_DF\\MSys_DF01\\MDB\\MSys_DF01.mdb",
+        "kb":  1232,
+        "kb_compattato":  1228,
+        "collegate":  3,
+        "collegamenti_rotti":  [
+
+                               ],
+        "riferimenti_rotti":  [
+
+                              ],
+        "declare_senza_ptrsafe":  [
+
+                                  ],
+        "compila":  "OK",
+        "errore":  "",
+        "modulo":  "",
+        "riga":  "",
+        "note":  ""
+    },
+    {
+        "database":  "02_MODELLO_DF\\MSys_DF02\\MDB\\GE_MSys_DF02.mdb",
+        "kb":  888,
+        "kb_compattato":  888,
+        "collegate":  2,
+        "collegamenti_rotti":  [
+
+                               ],
+        "riferimenti_rotti":  [
+
+                              ],
+        "declare_senza_ptrsafe":  [
+
+                                  ],
+        "compila":  "OK",
+        "errore":  "",
+        "modulo":  "",
+        "riga":  "",
+        "note":  ""
+    },
+    {
+        "database":  "02_MODELLO_DF\\MSys_DF02\\MDB\\MSys_DF02.mdb",
+        "kb":  1064,
+        "kb_compattato":  1064,
+        "collegate":  0,
+        "collegamenti_rotti":  [
+
+                               ],
+        "riferimenti_rotti":  [
+
+                              ],
+        "declare_senza_ptrsafe":  [
+
+                                  ],
+        "compila":  "OK",
+        "errore":  "",
+        "modulo":  "",
+        "riga":  "",
+        "note":  ""
+    },
+    {
+        "database":  "02_MODELLO_DF\\MSys_DF03\\MDB\\GE_MSys_DF03.mdb",
+        "kb":  792,
+        "kb_compattato":  792,
+        "collegate":  6,
+        "collegamenti_rotti":  [
+
+                               ],
+        "riferimenti_rotti":  [
+
+                              ],
+        "declare_senza_ptrsafe":  [
+
+                                  ],
+        "compila":  "OK",
+        "errore":  "",
+        "modulo":  "",
+        "riga":  "",
+        "note":  ""
+    },
+    {
+        "database":  "02_MODELLO_DF\\MSys_DF03\\MDB\\MSys_DF03.mdb",
+        "kb":  1128,
+        "kb_compattato":  1128,
+        "collegate":  7,
+        "collegamenti_rotti":  [
+
+                               ],
+        "riferimenti_rotti":  [
+
+                              ],
+        "declare_senza_ptrsafe":  [
+
+                                  ],
+        "compila":  "OK",
+        "errore":  "",
+        "modulo":  "",
+        "riga":  "",
+        "note":  ""
+    },
+    {
+        "database":  "02_MODELLO_DF\\MSys_DF04\\MDB\\GE_MSys_DF04.mdb",
+        "kb":  872,
+        "kb_compattato":  868,
+        "collegate":  0,
+        "collegamenti_rotti":  [
+
+                               ],
+        "riferimenti_rotti":  [
+
+                              ],
+        "declare_senza_ptrsafe":  [
+
+                                  ],
+        "compila":  "OK",
+        "errore":  "",
+        "modulo":  "",
+        "riga":  "",
+        "note":  ""
+    },
+    {
+        "database":  "02_MODELLO_DF\\MSys_DF04\\MDB\\MSys_DF04.mdb",
+        "kb":  1068,
+        "kb_compattato":  1064,
+        "collegate":  0,
+        "collegamenti_rotti":  [
+
+                               ],
+        "riferimenti_rotti":  [
+
+                              ],
+        "declare_senza_ptrsafe":  [
+
+                                  ],
+        "compila":  "OK",
+        "errore":  "",
+        "modulo":  "",
+        "riga":  "",
+        "note":  ""
+    },
+    {
+        "database":  "02_MODELLO_DF\\MSys_DF05\\MDB\\GE_MSys_DF05.mdb",
+        "kb":  448,
+        "kb_compattato":  448,
+        "collegate":  2,
+        "collegamenti_rotti":  [
+
+                               ],
+        "riferimenti_rotti":  [
+
+                              ],
+        "declare_senza_ptrsafe":  [
+
+                                  ],
+        "compila":  "OK",
+        "errore":  "",
+        "modulo":  "",
+        "riga":  "",
+        "note":  ""
+    },
+    {
+        "database":  "02_MODELLO_DF\\MSys_DF05\\MDB\\MSys_DF05.mdb",
+        "kb":  500,
+        "kb_compattato":  500,
+        "collegate":  0,
+        "collegamenti_rotti":  [
+
+                               ],
+        "riferimenti_rotti":  [
+
+                              ],
+        "declare_senza_ptrsafe":  [
+
+                                  ],
+        "compila":  "OK",
+        "errore":  "",
+        "modulo":  "",
+        "riga":  "",
+        "note":  ""
+    },
+    {
+        "database":  "02_MODELLO_DF\\MSys_DF11\\EXE\\GE_Msys_DF11_COD_PROGETTO.accdb",
+        "kb":  1292,
+        "kb_compattato":  1292,
+        "collegate":  4,
+        "collegamenti_rotti":  [
+
+                               ],
+        "riferimenti_rotti":  [
+
+                              ],
+        "declare_senza_ptrsafe":  [
+
+                                  ],
+        "compila":  "OK",
+        "errore":  "",
+        "modulo":  "",
+        "riga":  "",
+        "note":  ""
+    },
+    {
+        "database":  "02_MODELLO_DF\\MSys_DF11\\EXE\\GE_Msys_DF11_COD_PROGETTO.mdb",
+        "kb":  1076,
+        "kb_compattato":  1076,
+        "collegate":  4,
+        "collegamenti_rotti":  [
+
+                               ],
+        "riferimenti_rotti":  [
+
+                              ],
+        "declare_senza_ptrsafe":  [
+
+                                  ],
+        "compila":  "OK",
+        "errore":  "",
+        "modulo":  "",
+        "riga":  "",
+        "note":  ""
+    },
+    {
+        "database":  "02_MODELLO_DF\\MSys_DF11\\MDB\\GE_Msys_DF11_COD_PROGETTO.mdb",
+        "kb":  1000,
+        "kb_compattato":  1000,
+        "collegate":  9,
+        "collegamenti_rotti":  [
+
+                               ],
+        "riferimenti_rotti":  [
+
+                              ],
+        "declare_senza_ptrsafe":  [
+
+                                  ],
+        "compila":  "OK",
+        "errore":  "",
+        "modulo":  "",
+        "riga":  "",
+        "note":  ""
+    },
+    {
+        "database":  "02_MODELLO_DF\\MSys_DF11\\MDB\\MSys_DF11.mdb",
+        "kb":  584,
+        "kb_compattato":  576,
+        "collegate":  7,
+        "collegamenti_rotti":  [
+
+                               ],
+        "riferimenti_rotti":  [
+
+                              ],
+        "declare_senza_ptrsafe":  [
+
+                                  ],
+        "compila":  "OK",
+        "errore":  "",
+        "modulo":  "",
+        "riga":  "",
+        "note":  ""
+    },
+    {
+        "database":  "02_MODELLO_DF\\MSys_DF12\\MDB\\GE_MSys_DF12.mdb",
+        "kb":  244,
+        "kb_compattato":  244,
+        "collegate":  2,
+        "collegamenti_rotti":  [
+
+                               ],
+        "riferimenti_rotti":  [
+
+                              ],
+        "declare_senza_ptrsafe":  [
+
+                                  ],
+        "compila":  "OK",
+        "errore":  "",
+        "modulo":  "",
+        "riga":  "",
+        "note":  ""
+    },
+    {
+        "database":  "02_MODELLO_DF\\MSys_DF12\\MDB\\MSys_DF12.mdb",
+        "kb":  284,
+        "kb_compattato":  284,
+        "collegate":  0,
+        "collegamenti_rotti":  [
+
+                               ],
+        "riferimenti_rotti":  [
+
+                              ],
+        "declare_senza_ptrsafe":  [
+
+                                  ],
+        "compila":  "OK",
+        "errore":  "",
+        "modulo":  "",
+        "riga":  "",
+        "note":  ""
+    },
+    {
+        "database":  "02_MODELLO_DF\\MSys_DF13\\MDB\\GE_MSys_DF13.mdb",
+        "kb":  1696,
+        "kb_compattato":  292,
+        "collegate":  5,
+        "collegamenti_rotti":  [
+
+                               ],
+        "riferimenti_rotti":  [
+
+                              ],
+        "declare_senza_ptrsafe":  [
+
+                                  ],
+        "compila":  "OK",
+        "errore":  "",
+        "modulo":  "",
+        "riga":  "",
+        "note":  ""
+    },
+    {
+        "database":  "02_MODELLO_DF\\MSys_DF13\\MDB\\MSys_DF13.mdb",
+        "kb":  472,
+        "kb_compattato":  472,
+        "collegate":  0,
+        "collegamenti_rotti":  [
+
+                               ],
+        "riferimenti_rotti":  [
+
+                              ],
+        "declare_senza_ptrsafe":  [
+
+                                  ],
+        "compila":  "OK",
+        "errore":  "",
+        "modulo":  "",
+        "riga":  "",
+        "note":  ""
+    },
+    {
+        "database":  "02_MODELLO_DF\\MSys_DF14\\MDB\\MSys_DF14.mdb",
+        "kb":  268,
+        "kb_compattato":  236,
+        "collegate":  0,
+        "collegamenti_rotti":  [
+
+                               ],
+        "riferimenti_rotti":  [
+
+                              ],
+        "declare_senza_ptrsafe":  [
+
+                                  ],
+        "compila":  "OK",
+        "errore":  "",
+        "modulo":  "",
+        "riga":  "",
+        "note":  ""
+    },
+    {
+        "database":  "03_ARCHIVI_TB\\MSys_TB01_PROGETTI\\MDB\\GE_Msys_TB01_PROGETTI.mdb",
+        "kb":  17528,
+        "kb_compattato":  7688,
+        "collegate":  26,
+        "collegamenti_rotti":  [
+
+                               ],
+        "riferimenti_rotti":  [
+
+                              ],
+        "declare_senza_ptrsafe":  [
+
+                                  ],
+        "compila":  "OK",
+        "errore":  "",
+        "modulo":  "",
+        "riga":  "",
+        "note":  ""
+    },
+    {
+        "database":  "03_ARCHIVI_TB\\MSys_TB01_PROGETTI\\MDB\\Msys_TB01_PROGETTI.mdb",
+        "kb":  3996,
+        "kb_compattato":  3996,
+        "collegate":  17,
+        "collegamenti_rotti":  [
+
+                               ],
+        "riferimenti_rotti":  [
+
+                              ],
+        "declare_senza_ptrsafe":  [
+
+                                  ],
+        "compila":  "OK",
+        "errore":  "",
+        "modulo":  "",
+        "riga":  "",
+        "note":  ""
+    },
+    {
+        "database":  "03_ARCHIVI_TB\\MSys_TB01_PROGETTI\\MDB\\Msys_TB02_TIPO_OGGETTI.MDB",
+        "kb":  1204,
+        "kb_compattato":  1196,
+        "collegate":  19,
+        "collegamenti_rotti":  [
+
+                               ],
+        "riferimenti_rotti":  [
+
+                              ],
+        "declare_senza_ptrsafe":  [
+
+                                  ],
+        "compila":  "OK",
+        "errore":  "",
+        "modulo":  "",
+        "riga":  "",
+        "note":  ""
+    },
+    {
+        "database":  "03_ARCHIVI_TB\\MSys_TB01_PROGETTI\\MDB\\Msys_TB03_ELENCO_ObjProgetti.mdb",
+        "kb":  2192,
+        "kb_compattato":  2192,
+        "collegate":  16,
+        "collegamenti_rotti":  [
+
+                               ],
+        "riferimenti_rotti":  [
+
+                              ],
+        "declare_senza_ptrsafe":  [
+
+                                  ],
+        "compila":  "OK",
+        "errore":  "",
+        "modulo":  "",
+        "riga":  "",
+        "note":  ""
+    },
+    {
+        "database":  "03_ARCHIVI_TB\\MSys_TB06_MENU\\MDB\\GE_MSys_TB06_MENU.mdb",
+        "kb":  4776,
+        "kb_compattato":  3392,
+        "collegate":  9,
+        "collegamenti_rotti":  [
+
+                               ],
+        "riferimenti_rotti":  [
+
+                              ],
+        "declare_senza_ptrsafe":  [
+
+                                  ],
+        "compila":  "OK",
+        "errore":  "",
+        "modulo":  "",
+        "riga":  "",
+        "note":  ""
+    },
+    {
+        "database":  "03_ARCHIVI_TB\\MSys_TB06_MENU\\MDB\\MSys_TB06_MENU_VOCI.mdb",
+        "kb":  2944,
+        "kb_compattato":  1544,
+        "collegate":  6,
+        "collegamenti_rotti":  [
+
+                               ],
+        "riferimenti_rotti":  [
+
+                              ],
+        "declare_senza_ptrsafe":  [
+
+                                  ],
+        "compila":  "OK",
+        "errore":  "",
+        "modulo":  "",
+        "riga":  "",
+        "note":  ""
+    },
+    {
+        "database":  "03_ARCHIVI_TB\\MSys_TB06_MENU\\MDB\\MSys_TB07_MENU_FUNZIONI.mdb",
+        "kb":  2220,
+        "kb_compattato":  1152,
+        "collegate":  0,
+        "collegamenti_rotti":  [
+
+                               ],
+        "riferimenti_rotti":  [
+
+                              ],
+        "declare_senza_ptrsafe":  [
+
+                                  ],
+        "compila":  "OK",
+        "errore":  "",
+        "modulo":  "",
+        "riga":  "",
+        "note":  ""
+    },
+    {
+        "database":  "03_ARCHIVI_TB\\MSys_TB06_MENU\\MDB\\MSys_TB08_MENU_OGGETTI.mdb",
+        "kb":  1408,
+        "kb_compattato":  936,
+        "collegate":  0,
+        "collegamenti_rotti":  [
+
+                               ],
+        "riferimenti_rotti":  [
+
+                              ],
+        "declare_senza_ptrsafe":  [
+
+                                  ],
+        "compila":  "OK",
+        "errore":  "",
+        "modulo":  "",
+        "riga":  "",
+        "note":  ""
+    },
+    {
+        "database":  "03_ARCHIVI_TB\\MSys_TB12_FILES\\MDB\\Msys_TB12_FILES.mdb",
+        "kb":  5496,
+        "kb_compattato":  4636,
+        "collegate":  0,
+        "collegamenti_rotti":  [
+
+                               ],
+        "riferimenti_rotti":  [
+
+                              ],
+        "declare_senza_ptrsafe":  [
+
+                                  ],
+        "compila":  "OK",
+        "errore":  "",
+        "modulo":  "",
+        "riga":  "",
+        "note":  ""
+    },
+    {
+        "database":  "03_ARCHIVI_TB\\Msys_TB30_UTIL\\MDB\\Msys_TB30_UTIL.mdb",
+        "kb":  20260,
+        "kb_compattato":  20004,
+        "collegate":  7,
+        "collegamenti_rotti":  [
+
+                               ],
+        "riferimenti_rotti":  [
+
+                              ],
+        "declare_senza_ptrsafe":  [
+
+                                  ],
+        "compila":  "OK",
+        "errore":  "",
+        "modulo":  "",
+        "riga":  "",
+        "note":  ""
+    },
+    {
+        "database":  "03_ARCHIVI_TB\\MSys_TB40_PROG\\MDB\\GE_MSys_TB40_PROG.mdb",
+        "kb":  3840,
+        "kb_compattato":  1384,
+        "collegate":  5,
+        "collegamenti_rotti":  [
+
+                               ],
+        "riferimenti_rotti":  [
+
+                              ],
+        "declare_senza_ptrsafe":  [
+
+                                  ],
+        "compila":  "OK",
+        "errore":  "",
+        "modulo":  "",
+        "riga":  "",
+        "note":  ""
+    },
+    {
+        "database":  "03_ARCHIVI_TB\\MSys_TB40_PROG\\MDB\\MSys_TB40_PROG.mdb",
+        "kb":  460,
+        "kb_compattato":  384,
+        "collegate":  0,
+        "collegamenti_rotti":  [
+
+                               ],
+        "riferimenti_rotti":  [
+
+                              ],
+        "declare_senza_ptrsafe":  [
+
+                                  ],
+        "compila":  "OK",
+        "errore":  "",
+        "modulo":  "",
+        "riga":  "",
+        "note":  ""
+    },
+    {
+        "database":  "03_ARCHIVI_TB\\MSys_TB99_LINK\\MDB\\MSys_TB99_LINK.mdb",
+        "kb":  19268,
+        "kb_compattato":  18396,
+        "collegate":  71,
+        "collegamenti_rotti":  [
+
+                               ],
+        "riferimenti_rotti":  [
+
+                              ],
+        "declare_senza_ptrsafe":  [
+
+                                  ],
+        "compila":  "OK",
+        "errore":  "",
+        "modulo":  "",
+        "riga":  "",
+        "note":  " AutoExec disattivata nella copia."
+    },
+    {
+        "database":  "04_TREEVIEW\\MSys_TREEVIEW\\MDB\\TREEVIEW.mdb",
+        "kb":  16088,
+        "kb_compattato":  15980,
+        "collegate":  4,
+        "collegamenti_rotti":  [
+
+                               ],
+        "riferimenti_rotti":  [
+
+                              ],
+        "declare_senza_ptrsafe":  [
+
+                                  ],
+        "compila":  "OK",
+        "errore":  "",
+        "modulo":  "",
+        "riga":  "",
+        "note":  ""
+    }
+]

@@ -1,0 +1,29 @@
+# struttura_repository.txt
+# Mappa repository GitHub -> cartella locale (relativa alla cartella MSYS).
+# Formato: indirizzo GitHub  ->  percorso locale
+# Letta da RICOSTRUISCI_LIVELLI.ps1: se la cartella manca fa git clone, altrimenti git pull --ff-only.
+# Le righe che iniziano con # sono commenti.
+
+https://github.com/icivixwalter/MSys_DEF_MSYS_PROJECT.git  ->  00_PROGETTO_MASTER_PLAN\MSys_DEF_MSYS_PROJECT
+https://github.com/icivixwalter/MSys_DF00.git  ->  02_MODELLO_DF\MSys_DF00
+https://github.com/icivixwalter/MSys_DF01.git  ->  02_MODELLO_DF\MSys_DF01
+https://github.com/icivixwalter/MSys_DF02.git  ->  02_MODELLO_DF\MSys_DF02
+https://github.com/icivixwalter/MSys_DF03.git  ->  02_MODELLO_DF\MSys_DF03
+https://github.com/icivixwalter/MSys_DF04.git  ->  02_MODELLO_DF\MSys_DF04
+https://github.com/icivixwalter/MSys_DF05.git  ->  02_MODELLO_DF\MSys_DF05
+https://github.com/icivixwalter/MSys_DF06.git  ->  02_MODELLO_DF\MSys_DF06
+https://github.com/icivixwalter/MSys_DF10.git  ->  02_MODELLO_DF\MSys_DF10
+https://github.com/icivixwalter/MSys_DF11.git  ->  02_MODELLO_DF\MSys_DF11
+https://github.com/icivixwalter/MSys_DF12.git  ->  02_MODELLO_DF\MSys_DF12
+https://github.com/icivixwalter/MSys_DF13.git  ->  02_MODELLO_DF\MSys_DF13
+https://github.com/icivixwalter/MSys_DF14.git  ->  02_MODELLO_DF\MSys_DF14
+https://github.com/icivixwalter/MSys_TB01_PROGETTI.git  ->  03_ARCHIVI_TB\MSys_TB01_PROGETTI
+https://github.com/icivixwalter/MSys_TB06_MENU.git  ->  03_ARCHIVI_TB\MSys_TB06_MENU
+https://github.com/icivixwalter/Msys_TB12_FILES.git  ->  03_ARCHIVI_TB\MSys_TB12_FILES
+https://github.com/icivixwalter/Msys_TB30_UTIL.git  ->  03_ARCHIVI_TB\Msys_TB30_UTIL
+https://github.com/icivixwalter/MSys_TB40_PROG.git  ->  03_ARCHIVI_TB\MSys_TB40_PROG
+https://github.com/icivixwalter/MSys_TB99_LINK.git  ->  03_ARCHIVI_TB\MSys_TB99_LINK
+https://github.com/icivixwalter/MSys_TREEVIEW.git  ->  04_TREEVIEW\MSys_TREEVIEW
+https://github.com/icivixwalter/MSYS_HASH.git  ->  05_HASH
+https://github.com/icivixwalter/MSYS_08_BAT.git  ->  08_BAT
+https://github.com/icivixwalter/MSYS_RADICE.git  ->  .

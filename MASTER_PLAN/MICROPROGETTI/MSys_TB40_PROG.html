@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MSys_TB40_PROG - MSys_TB40_PROG - archivio dei progetti in lavorazione (progetti e pagine)</title><link rel="stylesheet" href="../MSYS_stile.css"></head>
+<body><header><div class="pagine"><a href="../MSYS_00_MASTER_PLAN.html">MASTER PLAN</a><a href="../MSYS_01_INVENTARIO.html">INVENTARIO</a><a href="../MSYS_02_COLLEGAMENTI_TOLTI.html">COLLEGAMENTI TOLTI</a><a href="../MSYS_03_COLLAUDO.html">COLLAUDO</a><a href="../MSYS_04_COLLEGAMENTI_FUORI_MSYS.html">COLLEGAMENTI FUORI MSYS</a><a href="../MSYS_05_STRUTTURA_E_COLLEGAMENTI.html">STRUTTURA E COLLEGAMENTI</a></div></header>
+<main><nav class="toc"><a href="#database">Database</a><a href="#tabelle">Tabelle</a><a href="#chiave-di-estrazione">Chiave di estrazione</a><a href="#usato-da">Usato da</a></nav><article><div class="richiami-msys" style="border:1px solid #c9a227;border-radius:6px;padding:8px 12px;margin:10px 0;font-size:14px"><strong>Livello superiore (top down)</strong>: <a href="../../../MSys_AA_PROJECT_E_MASTER_PLAN/MASTER_PLAN/MSYS_00_MASTER_PLAN.html">Master plan generale MSYS</a> - regole valide per tutti i microprogetti · <a href="../../../MSys_AA_PROJECT_E_MASTER_PLAN/MASTER_PLAN/MSYS_05_STRUTTURA_E_COLLEGAMENTI.html">Struttura delle cartelle e collegamenti</a> · <a href="../../../MSys_AA_PROJECT_E_MASTER_PLAN/MASTER_PLAN/MSYS_00_MASTER_PLAN.html#12-aggiornamenti-per-anno-e-data">Aggiornamenti</a><br><strong>Promemoria R6 - Documentazione e navigazione</strong>: il master plan generale da&#x27; la vista dall&#x27;alto e la macro struttura, questo master plan il dettaglio e la micro struttura del microprogetto (menu MSYS a sinistra &gt; microprogetto &gt; Struttura della cartella); ogni spiegazione sta in un solo posto, altrove solo il link. <a href="../../../MSys_AA_PROJECT_E_MASTER_PLAN/MASTER_PLAN/MSYS_00_MASTER_PLAN.html#r6-documentazione-di-ogni-microprogetto">Istruzioni e spiegazione</a><br><strong>Promemoria R8 - Servizi tra microprogetti</strong>: per usare dati, classi o form di un altro microprogetto non si copia niente: dati collegati, classi TB12, oppure si apre il proprietario come programma separato con un parametro (es. navigare con TB99 dentro DF13); guida per il cliente e per il proprietario e catalogo dei servizi. <a href="../../../MSys_AA_PROJECT_E_MASTER_PLAN/MASTER_PLAN/MSYS_00_MASTER_PLAN.html#01d-servizi-tra-microprogetti-come-si-offrono-e-come-si-usano">Istruzioni e spiegazione</a></div><div class="nota">Il microprogetto <code>MSys_TB40_PROG</code> non ha ancora un master plan: questa scheda e' generata dal suo README (<code>MSys_TB40_PROG\README_TB40.md</code>).</div><h1 id="msys-tb40-prog-archivio-dei-progetti-in-lavorazione-progetti-e-pagine">MSys_TB40_PROG - archivio dei progetti in lavorazione (progetti e pagine)</h1>
+<p>Cartella e database rinominati da MSys_TB40 a MSys_TB40_PROG il 2026-11-22 (gli oggetti restano MSys_TB40_*: la chiave di estrazione non cambia). Creato il 2026-11-14 unendo le tabelle 401 e 402 (TAB_CONTROL_MASTER_(401_402_501_502)).</p>
+<h2 id="database">Database</h2>
+<ul>
+<li class="l0"><code>MDB\MSys_TB40_PROG.mdb</code>      back-end: solo tabelle</li>
+<li class="l0"><code>MDB\GE_MSys_TB40_PROG.mdb</code>   front-end: query, form, moduli comuni</li>
+</ul>
+<h2 id="tabelle">Tabelle</h2>
+<div class="tab"><table><thead><tr><th>Tabella</th><th>Ex</th><th>Ruolo</th></tr></thead><tbody>
+<tr><td><code>MSys_TB40_Tb01_PROGETTI</code></td><td><code>MSys_TAB401_GE_TabContr_MASTER</code></td><td>progetti MASTER; <code>Scel_b</code> = progetto attivo</td></tr>
+<tr><td><code>MSys_TB40_Tb01_PROGETTI_TMP</code></td><td><code>MSys_TAB401_GE_TabContr_MASTER_TMP</code></td><td>copia di lavoro</td></tr>
+<tr><td><code>MSys_TB40_Tb02_PAGINE</code></td><td><code>MSys_TAB402_VISUAL_PAG_MASTER</code></td><td>pagine: SottoForm_01..12 e form da caricare</td></tr>
+<tr><td><code>MSys_TB40_Tb02_PAGINE_TMP</code></td><td><code>MSys_TAB402_VISUAL_PAG_MASTER_TMP</code></td><td>copia di lavoro</td></tr>
+</tbody></table></div>
+<p>Relazione <code>REL_TB40_PROGETTI_PAGINE</code>: Tb01.COD_PROGETTO_s 1 -&gt; N Tb02.COD_PROGETTO_s, integrita referenziale con aggiornamento ed eliminazione a catena (indice univoco <code>UQ_COD_PROGETTO_s</code>).</p>
+<h2 id="chiave-di-estrazione">Chiave di estrazione</h2>
+<p><code>MSys_TB40_*</code>  -  query: <code>MSys_TB40_Qry01_*</code> (progetti), <code>MSys_TB40_Qry02_*</code> (pagine)</p>
+<h2 id="usato-da">Usato da</h2>
+<p>Applicazione MASTER <code>MSYS_ATTIVA_GEST\MDB\MSYS_ATTIVA_GEST_OGGETTI.mdb</code> (tabelle collegate).</p>
+<p>Collegato anche da <code>MSys_TB99_LINK\MDB\MSys_TB99_LINK.mdb</code> (catalogo dei collegamenti di tutti i microprogetti).</p></article></main>
+<footer>generato da STRUMENTI\genera_master_plan.py il 06/12/2026 14:44 &middot; sorgente: MSYS\MSys_TB40_PROG\README_TB40.md</footer>
+<script src="../MSYS_MENU.js"></script>
+</body></html>

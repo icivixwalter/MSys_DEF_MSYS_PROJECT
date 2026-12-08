@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MSYS - Regole di programmazione Access (livello 00)</title><link rel="stylesheet" href="MSYS_stile.css"></head>
+<body><header><div class="pagine"><a href="MSYS_00_ALBERO_PROGETTO.html">ALBERO PROGETTO</a><a href="MSYS_00_MASTER_PLAN.html">MASTER PLAN</a><a href="MSYS_00_REGOLE_CODIFICA.html">REGOLE CODIFICA</a><a href="MSYS_00_TABELLA_CORRISPONDENZA.html">TABELLA CORRISPONDENZA</a><a href="MSYS_01_INVENTARIO.html">INVENTARIO</a><a href="MSYS_02_COLLEGAMENTI_TOLTI.html">COLLEGAMENTI TOLTI</a><a href="MSYS_03_COLLAUDO.html">COLLAUDO</a><a href="MSYS_04_COLLEGAMENTI_FUORI_MSYS.html">COLLEGAMENTI FUORI MSYS</a><a href="MSYS_05_STRUTTURA_E_COLLEGAMENTI.html">STRUTTURA E COLLEGAMENTI</a><a href="MSYS_06_OPERAZIONI_COLLETTIVE.html">OPERAZIONI COLLETTIVE</a><a href="MSYS_07_GUIDA_CONSULTAZIONE.html">GUIDA CONSULTAZIONE</a><a href="MSYS_08_PROFILI_WINDOWS_TERMINAL.html">PROFILI WINDOWS TERMINAL</a><a href="MSYS_09_GITHUB.html">GITHUB</a></div></header>
+<main><nav class="toc"><a href="#0-sintesi-leggere-prima">0. Sintesi (leggere prima)</a><a href="#1-progetto-e-microprogetto">1. Progetto e microprogetto</a><a href="#2-nome-degli-oggetti-access">2. Nome degli oggetti Access</a><a href="#3-tabelle">3. Tabelle</a><a href="#4-sorgenti-di-testo-codice-puro">4. Sorgenti di testo (codice puro)</a><a href="#5-hash-di-confronto-05-hash">5. Hash di confronto (<code>05_HASH</code>)</a><a href="#6-esempio-di-riferimento">6. Esempio di riferimento</a><a href="#7-esempi-pratici-di-costruzione">7. Esempi pratici di costruzione</a></nav><article><h1 id="msys-regole-di-programmazione-access-livello-00">MSYS - Regole di programmazione Access (livello 00)</h1>
+<p>Queste regole valgono per tutti i progetti della famiglia MSYS (microprogetti DFxx, TBxx, UTxx e progetti cliente). Sono le regole d'oro: tutto il resto deve conformarsi a queste.</p>
+<hr>
+<h2 id="0-sintesi-leggere-prima">0. Sintesi (leggere prima)</h2>
+<ol>
+<li class="l0"><strong>Ogni oggetto appartiene a un progetto e a un microprogetto.</strong> Il nome lo dice sempre.</li>
+<li class="l0"><strong>Il nome segue un solo schema:</strong> <code>&lt;PROGETTO&gt;_&lt;MICRO&gt;_T&lt;NN&gt;&lt;TIPO&gt;_&lt;RUOLO&gt;&lt;NN&gt;_&lt;NOME&gt;</code></li>
+<li class="l0"><strong>Le tabelle</strong> usano lo schema <code>Tbl</code> (vedi sezione 3).</li>
+<li class="l0"><strong>Il codice va in testo puro</strong>: solo <code>.cls .bas .frm .md .bat .ps1</code> in <code>OBJECT\</code>. Niente <code>.mdb</code>, <code>LOGS</code>, <code>BACKUP</code>, <code>.ldb</code> nel versionamento e nell'hash.</li>
+<li class="l0"><strong>Lunghezza massima 64 caratteri</strong>: il nome lungo va nel tab NOTE o nella documentazione.</li>
+</ol>
+<h3 id="flusso-di-lavoro-in-sintesi">Flusso di lavoro in sintesi</h3>
+<pre><code>DFxx (valori di definizione)
+   │  alimentano i campi
+   ▼
+TBxx (archivi di dati)        ← tabelle Tbl, con codice progressivo univoco
+   │  collegate tramite
+   ▼
+Msys_TB99_LINK (catalogo)
+   │
+   ▼
+Oggetti di servizio: T01SEL, T01FRM, T01RPT, T01MDL, T01CLS
+   │  nome completo: PROGETTO_MICRO_T&lt;NN&gt;TIPO_RUOLO&lt;NN&gt;_NOME
+   ▼
+Codice puro in OBJECT\  ──►  hash di confronto in 05_HASH  ──►  GitHub</code></pre>
+<hr>
+<h2 id="1-progetto-e-microprogetto">1. Progetto e microprogetto</h2>
+<p>Ogni progetto ha un <strong>codice di progetto</strong> e ogni microprogetto un <strong>codice di microprogetto</strong>.</p>
+<div class="tab"><table><thead><tr><th>Campo</th><th>Esempi</th><th>Dove si definisce</th></tr></thead><tbody>
+<tr><td>Progetto (<code>PROGETTO</code>)</td><td><code>MSY</code>, <code>LLP</code>, <code>CND</code></td><td>tabella <code>DFxx</code> dei codici progetto</td></tr>
+<tr><td>Microprogetto (<code>MICRO</code>)</td><td><code>DF14</code>, <code>TB30</code>, <code>UT01</code></td><td>nome della cartella di livello 2</td></tr>
+</tbody></table></div>
+<p>Codici riservati di microprogetto:</p>
+<div class="tab"><table><thead><tr><th>Codice</th><th>Uso</th></tr></thead><tbody>
+<tr><td><code>DFxx</code></td><td>definizione: valori (dizionari) usati nei campi dei <code>TBxx</code>; è anche il modello da ricopiare con i bat</td></tr>
+<tr><td><code>TBxx</code></td><td>archivio di dati. Numero progressivo e univoco, non necessariamente sequenziale (TB10, TB28, TB30 sono validi). Nome significativo</td></tr>
+<tr><td><code>UTxx</code></td><td>utilità riusabili (es. ridimensionamento form, classi di servizio). Non sono dati</td></tr>
+<tr><td><code>DEF</code></td><td>modello di riferimento per tutti i progetti: solo form master e modelli da copiare</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="2-nome-degli-oggetti-access">2. Nome degli oggetti Access</h2>
+<h3 id="2-1-schema">2.1 Schema</h3>
+<p><code>&lt;PROGETTO&gt;_&lt;MICRO&gt;_T&lt;NN&gt;&lt;TIPO&gt;_&lt;RUOLO&gt;&lt;NN&gt;_&lt;NOME&gt;</code></p>
+<div class="tab"><table><thead><tr><th>Parte</th><th>Significato</th><th>Esempio</th></tr></thead><tbody>
+<tr><td><code>PROGETTO</code></td><td>progetto proprietario</td><td><code>MSY</code></td></tr>
+<tr><td><code>MICRO</code></td><td>microprogetto</td><td><code>TB30</code></td></tr>
+<tr><td><code>T&lt;NN&gt;</code></td><td>tabella di riferimento (2 cifre)</td><td><code>T01</code></td></tr>
+<tr><td><code>TIPO</code></td><td>tipo oggetto (3 lettere, maiuscolo)</td><td><code>SEL</code>, <code>FRM</code></td></tr>
+<tr><td><code>RUOLO</code></td><td>ruolo nella gerarchia (1 lettera)</td><td><code>M</code>, <code>S</code>, <code>G</code></td></tr>
+<tr><td><code>NN</code></td><td>progressivo a due cifre</td><td><code>01</code></td></tr>
+<tr><td><code>NOME</code></td><td>breve, maiuscolo, parole separate da <code>_</code></td><td><code>LAVORI</code></td></tr>
+</tbody></table></div>
+<h3 id="2-2-ruoli">2.2 Ruoli</h3>
+<div class="tab"><table><thead><tr><th>Ruolo</th><th>Significato</th><th>Usato per</th></tr></thead><tbody>
+<tr><td><code>M</code></td><td>master (oggetto principale)</td><td>form, report</td></tr>
+<tr><td><code>S</code></td><td>sottoggetto (sottoform, sotto-report)</td><td>form, report</td></tr>
+<tr><td><code>G</code></td><td>generico, senza gerarchia</td><td>query, moduli, classi</td></tr>
+</tbody></table></div>
+<h3 id="2-3-tipi">2.3 Tipi</h3>
+<div class="tab"><table><thead><tr><th>Tipo</th><th>Oggetto</th><th>Ruolo tipico</th></tr></thead><tbody>
+<tr><td><code>SEL</code></td><td>query di selezione</td><td><code>G</code></td></tr>
+<tr><td><code>UPD</code></td><td>query di aggiornamento</td><td><code>G</code></td></tr>
+<tr><td><code>DEL</code></td><td>query di cancellazione</td><td><code>G</code></td></tr>
+<tr><td><code>INS</code></td><td>query di inserimento</td><td><code>G</code></td></tr>
+<tr><td><code>FRM</code></td><td>form</td><td><code>M</code> o <code>S</code></td></tr>
+<tr><td><code>RPT</code></td><td>report</td><td><code>M</code> o <code>S</code></td></tr>
+<tr><td><code>MDL</code></td><td>modulo standard</td><td><code>G</code></td></tr>
+<tr><td><code>CLS</code></td><td>classe</td><td><code>G</code></td></tr>
+</tbody></table></div>
+<h3 id="2-4-esempi">2.4 Esempi</h3>
+<div class="tab"><table><thead><tr><th>Oggetto</th><th>Nome</th></tr></thead><tbody>
+<tr><td>tabella 1 di TB30</td><td><code>Msys_TB30_Tbl01_MASTER</code></td></tr>
+<tr><td>query di selezione generica sulla tabella 1</td><td><code>MSY_TB30_T01SEL_G01_MASTER</code></td></tr>
+<tr><td>form master della tabella 1</td><td><code>MSY_TB30_T01FRM_M01_LAVORI</code></td></tr>
+<tr><td>sottoform della master</td><td><code>MSY_TB30_T01FRM_S01_ELENCO</code></td></tr>
+<tr><td>seconda sottoform</td><td><code>MSY_TB30_T01FRM_S02_DETTAGLIO</code></td></tr>
+<tr><td>report master</td><td><code>MSY_TB30_T01RPT_M01_STAMPA</code></td></tr>
+<tr><td>sotto-report</td><td><code>MSY_TB30_T01RPT_S01_RIGHE</code></td></tr>
+<tr><td>modulo di servizio</td><td><code>MSY_TB30_T01MDL_G01_CONTROLLO</code></td></tr>
+<tr><td>classe</td><td><code>MSY_UT02_T01CLS_G01_FILE</code></td></tr>
+</tbody></table></div>
+<h3 id="2-5-filtri-che-il-nome-permette">2.5 Filtri che il nome permette</h3>
+<div class="tab"><table><thead><tr><th>Filtro</th><th>Estrae</th></tr></thead><tbody>
+<tr><td><code>MSY_*</code></td><td>tutto il progetto MSYS</td></tr>
+<tr><td><code>MSY_TB30_*</code></td><td>tutto il microprogetto TB30</td></tr>
+<tr><td><code>*_T01*</code></td><td>tutto ciò che è collegato alla tabella 1, di qualunque progetto</td></tr>
+<tr><td><code>*_T01SEL*</code></td><td>tutte le select della tabella 1</td></tr>
+<tr><td><code>MSY_*_T01FRM_M*</code></td><td>le form master della tabella 1 di MSYS</td></tr>
+</tbody></table></div>
+<h3 id="2-6-regole-aggiuntive">2.6 Regole aggiuntive</h3>
+<ul>
+<li class="l0">Il nome completo non supera <strong>64 caratteri</strong> (limite di Access).</li>
+<li class="l0">Il significato lungo va nella proprietà <strong>Description</strong> dell'oggetto Access (nessun limite di 64 caratteri) e, da lì, nel master plan.</li>
+<li class="l0">Ogni oggetto deve avere una Description: nome esteso e attività.</li>
+<li class="l0">Il master plan del microprogetto si genera da uno script che legge i database: non si scrive a mano.</li>
+<li class="l0">Gli oggetti già esistenti si rinominano solo quando vengono toccati, con una tabella di corrispondenza, per non rompere riferimenti e catalogo <code>Msys_TB99_LINK</code>.</li>
+<li class="l0">Per le tabelle: <code>Msys_&lt;MICRO&gt;_Tbl&lt;NN&gt;_&lt;NOME&gt;</code> (la tabella è già identificata dal numero, il progetto è implicito nel microprogetto).</li>
+</ul>
+<hr>
+<h2 id="3-tabelle">3. Tabelle</h2>
+<ul>
+<li class="l0">Nome: <code>Msys_&lt;MICRO&gt;_Tbl&lt;NN&gt;_&lt;NOME&gt;</code>.</li>
+<li class="l0">Numerazione progressiva dentro il microprogetto.</li>
+<li class="l0">Tabelle di supporto per un flusso di lavoro hanno nomi espliciti (<code>MASTER</code>, <code>OBJECT_MAPP</code>, <code>TMP</code>).</li>
+<li class="l0">Il numero di tabella (<code>T&lt;NN&gt;</code>) negli altri oggetti si riferisce a questa <code>Tbl&lt;NN&gt;</code>.</li>
+</ul>
+<hr>
+<h2 id="4-sorgenti-di-testo-codice-puro">4. Sorgenti di testo (codice puro)</h2>
+<p>Ogni microprogetto conserva in <code>OBJECT\</code> (e sottocartelle) solo il codice in testo:</p>
+<ul>
+<li class="l0"><code>.cls</code>, <code>.bas</code>, <code>.frm</code>, <code>.md</code>, <code>.bat</code>, <code>.ps1</code></li>
+</ul>
+<p>Restano fuori dal versionamento e dall'hash: <code>.mdb</code>, <code>LOGS\</code>, <code>BACKUP_*</code>, <code>.ldb</code>.</p>
+<p>Ogni microprogetto ha anche il suo <strong>progetto Sublime Text</strong> nella radice della cartella (<code>Project_&lt;CARTELLA&gt;.sublime-project</code>), per tenere i readme e i file <code>.md</code> locali. Non e' codice: sta fuori da <code>OBJECT\</code>.</p>
+<hr>
+<h2 id="5-hash-di-confronto-05-hash">5. Hash di confronto (<code>05_HASH</code>)</h2>
+<ul>
+<li class="l0">Calcolato solo sui file della sezione 4.</li>
+<li class="l0">Il risultato è un <strong>manifest</strong> (un hash per file) più un hash totale.</li>
+<li class="l0">I fine riga vanno normalizzati (CRLF o LF uguale) prima del calcolo.</li>
+<li class="l0">La cartella <code>05_HASH</code> non entra nel calcolo di se stessa.</li>
+</ul>
+<hr>
+<h2 id="6-esempio-di-riferimento">6. Esempio di riferimento</h2>
+<p><code>MSys_DF14</code> applica già parte di queste regole:</p>
+<ul>
+<li class="l0">tabella <code>Msys_DF14_Tbl01_DLL</code>;</li>
+<li class="l0">form <code>Msys_DF14_Frm01_S01_ELENCO_DLL</code> e <code>Msys_DF14_Frm01_M01_GESTIONE_DLL</code>.</li>
+</ul>
+<p>Da adeguare allo schema della sezione 2 quando si rinomina il progetto: <code>MSY_DF14_T01FRM_S01_ELENCO</code> e così via.</p>
+<hr>
+<h2 id="7-esempi-pratici-di-costruzione">7. Esempi pratici di costruzione</h2>
+<p>Tre esempi sul microprogetto <code>MSys_DF14</code>, collegati in catena: <strong>query di servizio -&gt; form con sottoform -&gt; report</strong>. Ogni esempio usa i nomi dello schema della sezione 2; quelli attuali di DF14 vanno riallineati quando si toccano (vedi <a href="MSYS_07_GUIDA_CONSULTAZIONE.html">MSYS_07</a>, incoerenza 6).</p>
+<p>Regole valide per tutti gli esempi:</p>
+<ul>
+<li class="l0">ogni oggetto ha la <strong>Description</strong> (nome esteso e attività), senza la quale non è accettato;</li>
+<li class="l0">il nome completo sta sotto i 64 caratteri;</li>
+<li class="l0">non si copia una form o una query in un altro microprogetto: si usa il servizio o si collegano i dati (R1, R3, R8);</li>
+<li class="l0">dopo la modifica: compilazione, poi <code>MSYS_GESTIONE_ATTIVITA.bat</code> (M, poi M: rigenera microprogetti) per aggiornare la tabella degli oggetti.</li>
+</ul>
+<h3 id="esempio-1-query-di-selezione-di-servizio">Esempio 1 - Query di selezione di servizio</h3>
+<p>Serve alle form e ai report per avere l'elenco delle librerie, senza ripetere il SQL in ogni oggetto.</p>
+<div class="tab"><table><thead><tr><th>Passo</th><th>Cosa fare</th></tr></thead><tbody>
+<tr><td>1</td><td>Crea una query nel database del microprogetto con origine la tabella <code>Msys_DF14_Tbl01_DLL</code>. Oggi DF14 ha un solo file (<code>MSys_DF14.mdb</code>); quando si separa il front-end, la query va nel <code>GE_MSys_DF14.mdb</code></td></tr>
+<tr><td>2</td><td>Nome: <code>MSY_DF14_T01SEL_G01_DLL_ELENCO</code> (tipo <code>SEL</code>, ruolo <code>G</code>, progressivo <code>01</code>)</td></tr>
+<tr><td>3</td><td>SQL, solo lettura: <code>SELECT * FROM Msys_DF14_Tbl01_DLL ORDER BY &lt;campo nome&gt;;</code> (il nome del campo si prende dalla struttura della tabella: non e' indicato qui perche' va verificato nel database)</td></tr>
+<tr><td>4</td><td>Description: <code>Elenco delle librerie DLL registrate, in ordine di nome. Origine dati delle form e dei report di DF14.</code></td></tr>
+<tr><td>5</td><td>Controllo: aprila, deve mostrare le righe della tabella, senza errori</td></tr>
+</tbody></table></div>
+<p>Una query di sola selezione non modifica i dati: per aggiornare, inserire o cancellare servono query separate con il tipo <code>UPD</code>, <code>INS</code> o <code>DEL</code>.</p>
+<h3 id="esempio-2-form-master-con-sottoform">Esempio 2 - Form master con sottoform</h3>
+<p>Mostra le librerie in una form master (la gestione) e un elenco nella sottoform.</p>
+<div class="tab"><table><thead><tr><th>Passo</th><th>Cosa fare</th></tr></thead><tbody>
+<tr><td>1</td><td>Sottoform: origine = query <code>MSY_DF14_T01SEL_G01_DLL_ELENCO</code>; nome <code>MSY_DF14_T01FRM_S01_ELENCO_DLL</code> (ruolo <code>S</code>); Description: <code>Elenco delle librerie DLL, figlio della gestione.</code></td></tr>
+<tr><td>2</td><td>Master: origine = tabella <code>Msys_DF14_Tbl01_DLL</code>; nome <code>MSY_DF14_T01FRM_M01_GESTIONE_DLL</code> (ruolo <code>M</code>); Description: <code>Gestione delle librerie DLL di DF14: scelta, modifica, nuova libreria.</code></td></tr>
+<tr><td>3</td><td>Collega master e sottoform sul campo chiave (proprietà Collega campi master / Collega campi figlio)</td></tr>
+<tr><td>4</td><td>Nella sottoform si lavora solo sulla vista: le modifiche ai dati passano dalla tabella o dalle query <code>UPD</code>/<code>INS</code></td></tr>
+<tr><td>5</td><td>Controllo: sfoglia le librerie dal master, la sottoform deve seguire la riga selezionata</td></tr>
+</tbody></table></div>
+<p>Oggi in DF14 esistono <code>Msys_DF14_Frm01_M01_GESTIONE_DLL</code> e <code>Msys_DF14_Frm01_S01_ELENCO_DLL</code>: sono le stesse due form, con il nome vecchio.</p>
+<h3 id="esempio-3-report-con-sotto-report">Esempio 3 - Report con sotto-report</h3>
+<p>Stampa l'elenco delle librerie con il dettaglio delle righe.</p>
+<div class="tab"><table><thead><tr><th>Passo</th><th>Cosa fare</th></tr></thead><tbody>
+<tr><td>1</td><td>Report master: origine = query <code>MSY_DF14_T01SEL_G01_DLL_ELENCO</code> (si riusa il servizio, non si copia il SQL); nome <code>MSY_DF14_T01RPT_M01_STAMPA_DLL</code> (ruolo <code>M</code>); Description: <code>Stampa dell&#x27;elenco delle librerie DLL di DF14.</code></td></tr>
+<tr><td>2</td><td>Sotto-report: origine = una query di selezione dedicata, da creare, per esempio <code>MSY_DF14_T01SEL_G02_DLL_RIGHE</code>; nome <code>MSY_DF14_T01RPT_S01_RIGHE_DLL</code> (ruolo <code>S</code>); Description: <code>Righe di dettaglio di ogni libreria, figlio della stampa.</code></td></tr>
+<tr><td>3</td><td>Collega i due report sul campo chiave, come per le form</td></tr>
+<tr><td>4</td><td>Controllo: anteprima di stampa con due o tre librerie, verificando che il dettaglio sia sotto ciascuna</td></tr>
+</tbody></table></div>
+<p>Se la stampa serve anche ad altri microprogetti, non si copia il report: si decide nel proprietario (R1) e si usa il servizio (R8).</p></article></main>
+<footer>generato da STRUMENTI\genera_master_plan.py il 08/12/2026 19:25 &middot; sorgente: file .md con lo stesso nome</footer>
+<script src="MSYS_MENU.js"></script>
+</body></html>

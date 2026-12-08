@@ -1,0 +1,16 @@
+{
+	"folders":
+	[
+		{
+			"name": "AA - MASTER PLAN MSYS",
+			"path": ".",
+			"folder_exclude_patterns": ["DATI"]
+		},
+		{
+			"name": "MSYS - tutti i microprogetti",
+			"path": "..",
+			"folder_exclude_patterns": [".git", "AA_SALVATAGGI", "BACKUP*", "MSys_AA_PROJECT_E_MASTER_PLAN", "tmp*"],
+			"file_exclude_patterns": ["*.mdb", "*.accdb", "*.ldb", "*.laccdb", "*.zip", "*.7z", "*.sublime-workspace"]
+		}
+	]
+}

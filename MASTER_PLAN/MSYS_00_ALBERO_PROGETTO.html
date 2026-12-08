@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MSYS - Albero del progetto (guida di navigazione)</title><link rel="stylesheet" href="MSYS_stile.css"></head>
+<body><header><div class="pagine"><a href="MSYS_00_ALBERO_PROGETTO.html">ALBERO PROGETTO</a><a href="MSYS_00_MASTER_PLAN.html">MASTER PLAN</a><a href="MSYS_00_REGOLE_CODIFICA.html">REGOLE CODIFICA</a><a href="MSYS_00_TABELLA_CORRISPONDENZA.html">TABELLA CORRISPONDENZA</a><a href="MSYS_01_INVENTARIO.html">INVENTARIO</a><a href="MSYS_02_COLLEGAMENTI_TOLTI.html">COLLEGAMENTI TOLTI</a><a href="MSYS_03_COLLAUDO.html">COLLAUDO</a><a href="MSYS_04_COLLEGAMENTI_FUORI_MSYS.html">COLLEGAMENTI FUORI MSYS</a><a href="MSYS_05_STRUTTURA_E_COLLEGAMENTI.html">STRUTTURA E COLLEGAMENTI</a><a href="MSYS_06_OPERAZIONI_COLLETTIVE.html">OPERAZIONI COLLETTIVE</a><a href="MSYS_07_GUIDA_CONSULTAZIONE.html">GUIDA CONSULTAZIONE</a><a href="MSYS_08_PROFILI_WINDOWS_TERMINAL.html">PROFILI WINDOWS TERMINAL</a><a href="MSYS_09_GITHUB.html">GITHUB</a></div></header>
+<main><nav class="toc"><a href="#livello-1-base-msys-base-def-project">Livello 1 - Base (<code>MSys_BASE_DEF_PROJECT</code>)</a><a href="#livello-2-progetti">Livello 2 - Progetti</a><a href="#livello-3-microprogetto">Livello 3 - Microprogetto</a><a href="#livello-4-oggetti">Livello 4 - Oggetti</a><a href="#come-navigare">Come navigare</a><a href="#manutenzione">Manutenzione</a></nav><article><h1 id="msys-albero-del-progetto-guida-di-navigazione">MSYS - Albero del progetto (guida di navigazione)</h1>
+<p>Questa pagina descrive la struttura a quattro livelli e permette di arrivare da qui a ogni microprogetto e ai suoi oggetti.</p>
+<div class="nota"><strong>Stato</strong>: struttura <strong>in vigore</strong> dal 08/12/2026. Le cartelle sono già nella posizione della colonna "Destinazione". La colonna "Oggi" resta come storico.</div>
+<hr>
+<h2 id="livello-1-base-msys-base-def-project">Livello 1 - Base (<code>MSys_BASE_DEF_PROJECT</code>)</h2>
+<p>Punto di ingresso unico. Contiene il progetto Sublime Text, le regole e il master plan generale.</p>
+<pre><code>MSys_BASE_DEF_PROJECT\
+├── PROGETTO_SUBLIME\      progetto Sublime Text: idee, attività, variazioni (.md)
+├── MASTER_PLAN\           regole di codifica, albero, tabella di corrispondenza, master plan generale
+└── HTML\                  vista generata dai .md, sola lettura (mai da modificare)</code></pre>
+<div class="tab"><table><thead><tr><th>Documento</th><th>Dove si trova oggi</th><th>Destinazione</th></tr></thead><tbody>
+<tr><td><a href="MSYS_00_REGOLE_CODIFICA.html">Regole di codifica</a></td><td><code>MSys_DEF_MSYS_PROJECT\MASTER_PLAN\</code></td><td><code>MSys_BASE_DEF_PROJECT\MASTER_PLAN\</code></td></tr>
+<tr><td><a href="MSYS_00_TABELLA_CORRISPONDENZA.html">Tabella di corrispondenza</a></td><td><code>MSys_DEF_MSYS_PROJECT\MASTER_PLAN\</code></td><td><code>MSys_BASE_DEF_PROJECT\MASTER_PLAN\</code></td></tr>
+<tr><td><a href="MSYS_00_ALBERO_PROGETTO.html">Questa guida</a></td><td><code>MSys_DEF_MSYS_PROJECT\MASTER_PLAN\</code></td><td><code>MSys_BASE_DEF_PROJECT\MASTER_PLAN\</code></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="livello-2-progetti">Livello 2 - Progetti</h2>
+<p>Ogni cartella è un progetto operativo o un gruppo di microprogetti.</p>
+<div class="tab"><table><thead><tr><th>Cartella (destinazione)</th><th>Contenuto</th><th>Oggi</th></tr></thead><tbody>
+<tr><td><code>01_FORM_MASTER\MSys_DEF_FORM_MASTER</code></td><td>form master generale, da copiare per i nuovi progetti</td><td><code>MSYS_DEF_FORM_MASTER</code></td></tr>
+<tr><td><code>02_MODELLO_DF\MSys_DFxx</code></td><td>microprogetti di definizione, modelli da ricopiare con i bat</td><td><code>MSys_DF00</code> … <code>MSys_DF14</code></td></tr>
+<tr><td><code>03_ARCHIVI_TB\MSys_TBxx</code></td><td>archivi di dati</td><td><code>MSys_TB01_PROGETTI</code>, <code>MSys_TB06_MENU</code>, <code>MSys_TB40_PROG</code>, <code>MSys_TB99_LINK</code>, <code>Msys_TB12_FILES</code>, <code>Msys_TB30_UTIL</code></td></tr>
+<tr><td><code>04_TREEVIEW\MSys_TREEVIEW</code></td><td>treeview, in sviluppo</td><td><code>MSys_TREEVIEW</code></td></tr>
+<tr><td><code>05_HASH</code></td><td>manifest di confronto tra ufficio e casa</td><td><code>MSYS_HASH</code></td></tr>
+<tr><td><code>06_SALVATAGGI</code></td><td>backup e archivi</td><td><code>AA_SALVATAGGI</code></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="livello-3-microprogetto">Livello 3 - Microprogetto</h2>
+<p>Ogni microprogetto ha la stessa struttura interna:</p>
+<pre><code>MSys_DFxx\
+├── MDB\            database (.mdb), NON versionati
+├── OBJECT\         codice in testo: .cls .bas .frm .md .bat .ps1
+│   └── MASTER_PLAN\  master plan del microprogetto (.md) e sezione generata
+├── LOGS\           log, NON versionati
+└── BACKUP_*\       backup, NON versionati</code></pre>
+<h3 id="microprogetti-con-master-plan">Microprogetti con master plan</h3>
+<div class="tab"><table><thead><tr><th>Microprogetto</th><th>Master plan</th></tr></thead><tbody>
+<tr><td><code>MSys_DF14</code> - librerie DLL precaricate</td><td><a href="../../../02_MODELLO_DF/MSys_DF14/OBJECT/MASTER_PLAN/MSys_DF14_00_MASTER_PLAN.html">MSys_DF14_00_MASTER_PLAN.md</a></td></tr>
+</tbody></table></div>
+<p>Gli altri microprogetti avranno il proprio master plan quando verranno documentati.</p>
+<hr>
+<h2 id="livello-4-oggetti">Livello 4 - Oggetti</h2>
+<p>Dentro ogni microprogetto, gli oggetti Access seguono lo schema della regola di codifica:</p>
+<p><code>&lt;PROGETTO&gt;_&lt;MICRO&gt;_T&lt;NN&gt;&lt;TIPO&gt;_&lt;RUOLO&gt;&lt;NN&gt;_&lt;NOME&gt;</code></p>
+<p>Esempi nel microprogetto <code>MSys_DF14</code>:</p>
+<div class="tab"><table><thead><tr><th>Oggetto</th><th>Tipo</th><th>Ruolo</th></tr></thead><tbody>
+<tr><td><code>Msys_DF14_Tbl01_DLL</code></td><td>tabella</td><td>-</td></tr>
+<tr><td><code>Msys_DF14_Frm01_M01_GESTIONE_DLL</code></td><td>form master</td><td>master</td></tr>
+<tr><td><code>Msys_DF14_Frm01_S01_ELENCO_DLL</code></td><td>sottoform</td><td>secondaria</td></tr>
+</tbody></table></div>
+<p>Il dettaglio di ogni oggetto (nome esteso e attività) sta nella proprietà <strong>Description</strong> dell'oggetto e nella sezione generata del master plan del microprogetto.</p>
+<hr>
+<h2 id="come-navigare">Come navigare</h2>
+<ol>
+<li class="l0">Da questa pagina, apri il master plan del microprogetto che ti interessa (livello 3).</li>
+<li class="l0">Nel master plan, la sezione generata elenca gli oggetti (livello 4) con nome e descrizione.</li>
+<li class="l0">Le regole che valgono per tutti i livelli stanno nelle <a href="MSYS_00_REGOLE_CODIFICA.html">Regole di codifica</a>.</li>
+</ol>
+<h2 id="manutenzione">Manutenzione</h2>
+<p>Questa guida va aggiornata quando cambia la struttura. Un elenco generato dalle cartelle reali (come per gli oggetti) eviterebbe che si disallinei: è il prossimo passo, dopo lo spostamento.</p></article></main>
+<footer>generato da STRUMENTI\genera_master_plan.py il 08/12/2026 19:25 &middot; sorgente: file .md con lo stesso nome</footer>
+<script src="MSYS_MENU.js"></script>
+</body></html>

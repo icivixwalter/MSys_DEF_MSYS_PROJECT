@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Struttura delle cartelle e collegamenti tra microprogetti</title><link rel="stylesheet" href="MSYS_stile.css"></head>
+<body><header><div class="pagine"><a href="MSYS_00_ALBERO_PROGETTO.html">ALBERO PROGETTO</a><a href="MSYS_00_MASTER_PLAN.html">MASTER PLAN</a><a href="MSYS_00_REGOLE_CODIFICA.html">REGOLE CODIFICA</a><a href="MSYS_00_TABELLA_CORRISPONDENZA.html">TABELLA CORRISPONDENZA</a><a href="MSYS_01_INVENTARIO.html">INVENTARIO</a><a href="MSYS_02_COLLEGAMENTI_TOLTI.html">COLLEGAMENTI TOLTI</a><a href="MSYS_03_COLLAUDO.html">COLLAUDO</a><a href="MSYS_04_COLLEGAMENTI_FUORI_MSYS.html">COLLEGAMENTI FUORI MSYS</a><a href="MSYS_05_STRUTTURA_E_COLLEGAMENTI.html">STRUTTURA E COLLEGAMENTI</a><a href="MSYS_06_OPERAZIONI_COLLETTIVE.html">OPERAZIONI COLLETTIVE</a><a href="MSYS_07_GUIDA_CONSULTAZIONE.html">GUIDA CONSULTAZIONE</a><a href="MSYS_08_PROFILI_WINDOWS_TERMINAL.html">PROFILI WINDOWS TERMINAL</a><a href="MSYS_09_GITHUB.html">GITHUB</a></div></header>
+<main><nav class="toc"><a href="#1-struttura-navigabile-delle-cartelle">1 Struttura navigabile delle cartelle</a><a href="#2-collegamenti-tra-microprogetti">2 Collegamenti tra microprogetti</a></nav><article><h1 id="struttura-delle-cartelle-e-collegamenti-tra-microprogetti">Struttura delle cartelle e collegamenti tra microprogetti</h1>
+<div class="nota">File GENERATO da <code>STRUMENTI\struttura_msys.ps1</code> il 08/12/2026 18:44 (sola lettura): non modificarlo a mano.<br>Le attivita' vengono dalla tabella #04 di <a href="MSYS_00_MASTER_PLAN.html#04-mappa-dei-microprogetti">MSYS_00_MASTER_PLAN</a>: per cambiarle si cambia li'.</div>
+<h2 id="1-struttura-navigabile-delle-cartelle">1 Struttura navigabile delle cartelle</h2>
+<p>Ogni riga apre il <strong>master plan del microprogetto</strong> (o la sua scheda generata dal README) e la <strong>cartella</strong>.</p>
+<pre><code>MSYS\
+  MSYS_ATTIVA_GEST\                L1  livello 1 - applicazione MASTER: form master AA_MSys_FORM_M01_GESTI...
+  MSys_BASE_DEF_PROJECT\           L2  (non in mappa #04)
+  MSys_DEF_FORM_MASTER\            L2  (non in mappa #04)
+  MSys_DEF_MSYS_PROJECT\           L2  (non in mappa #04)
+  MSys_DF00\                       L2  modello base da copiare per un nuovo microprogetto
+  MSys_DF01\                       L2  comandi e menu
+  MSys_DF02\                       L2  tipi di oggetto (FORM, QUERY, TABELLE...)
+  MSys_DF03\                       L2  quote
+  MSys_DF04\                       L2  utile
+  MSys_DF05\                       L2  (nei vecchi README: attributi della tabella)
+  MSys_DF06\                       L2  attributi della tabella
+  MSys_DF10\                       L2  utile
+  MSys_DF11\                       L2  codici di progetto
+  MSys_DF12\                       L2  utile
+  MSys_DF13\                       L2  DLL del progetto: tabelle Msys_DF13_DLL_PROGETTO, Msys_DF14_DLL_LIB...
+  MSys_DF14\                       L2  utile
+  MSys_TB01_PROGETTI\              L2  progetti, tipi oggetti (TB02) ed elenco oggetti (TB03)
+  MSys_TB06_MENU\                  L2  menu: voci (TB06), funzioni (TB07), oggetti (TB08)
+  MSys_TB12_FILES\                 L2  base comune: libreria di classi (LOG, FILE, DATABASE, OGGETTI, cont...
+  Msys_TB30_UTIL\                  L2  utilita&#x27; di esportazione e importazione degli oggetti tra progetti ...
+  MSys_TB40_PROG\                  L2  archivio dei progetti in lavorazione (progetti e pagine): unica fon...
+  MSys_TB99_LINK\                  L2  tutti i collegamenti di tutti i microprogetti da DF01 a TB40_PROG +...
+  MSys_TREEVIEW\                   L2  treeview: ultimo microprogetto</code></pre>
+<div class="tab"><table><thead><tr><th>Liv.</th><th>Codice</th><th>Cartella</th><th>Attivita'</th><th>Master plan</th><th>Database (KB)</th></tr></thead><tbody>
+<tr><td>1</td><td>L1</td><td><a href="../../../06_SALVATAGGI/MSYS_ATTIVA_GEST/"><code>MSYS_ATTIVA_GEST</code></a></td><td><strong>livello 1 - applicazione MASTER</strong>: form master <code>AA_MSys_FORM_M01_GESTIONE_OGGETTI_MASTER</code> che carica le sottoform di tutti i microprogetti (progetti e pagine da TB40)</td><td><a href="../../../06_SALVATAGGI/MSYS_ATTIVA_GEST/OBJECT/MASTER_PLAN/Master%20Plan%20MSys.html">apri</a></td><td><code>MSYS_ATTIVA_GEST_OGGETTI.mdb</code> 5188</td></tr>
+<tr><td>2</td><td>-</td><td><a href="../../../00_PROGETTO_MASTER_PLAN/MSys_BASE_DEF_PROJECT/"><code>MSys_BASE_DEF_PROJECT</code></a></td><td><strong>non in mappa #04: da aggiungere o archiviare</strong></td><td>manca (R6)</td><td>-</td></tr>
+<tr><td>2</td><td>-</td><td><a href="../../../01_FORM_MASTER/MSys_DEF_FORM_MASTER/"><code>MSys_DEF_FORM_MASTER</code></a></td><td><strong>non in mappa #04: da aggiungere o archiviare</strong></td><td><a href="../../../01_FORM_MASTER/MSys_DEF_FORM_MASTER/OBJECT/MASTER_PLAN/Master%20Plan%20MSys.html">apri</a></td><td><code>Msys_DEF_FORM_MASTER.mdb</code> 8448</td></tr>
+<tr><td>2</td><td>-</td><td><a href="../../../00_PROGETTO_MASTER_PLAN/MSys_DEF_MSYS_PROJECT/"><code>MSys_DEF_MSYS_PROJECT</code></a></td><td><strong>non in mappa #04: da aggiungere o archiviare</strong></td><td><a href="MSYS_00_MASTER_PLAN.html">apri</a></td><td>-</td></tr>
+<tr><td>2</td><td>DF00</td><td><a href="../../../02_MODELLO_DF/MSys_DF00/"><code>MSys_DF00</code></a></td><td><strong>modello base</strong> da copiare per un nuovo microprogetto</td><td><a href="MICROPROGETTI/MSys_DF00.html">apri</a></td><td><code>GE_MSys_DF00.mdb</code> 888&lt;br&gt;<code>MSys_DF00.mdb</code> 1064</td></tr>
+<tr><td>2</td><td>DF01</td><td><a href="../../../02_MODELLO_DF/MSys_DF01/"><code>MSys_DF01</code></a></td><td><strong>comandi e menu</strong></td><td><a href="MICROPROGETTI/MSys_DF01.html">apri</a></td><td><code>GE_MSys_DF01_COMANDI.mdb</code> 3680&lt;br&gt;<code>MSys_DF01.mdb</code> 1232</td></tr>
+<tr><td>2</td><td>DF02</td><td><a href="../../../02_MODELLO_DF/MSys_DF02/"><code>MSys_DF02</code></a></td><td><strong>tipi di oggetto</strong> (FORM, QUERY, TABELLE...)</td><td><a href="MICROPROGETTI/MSys_DF02.html">apri</a></td><td><code>GE_MSys_DF02.mdb</code> 888&lt;br&gt;<code>MSys_DF02.mdb</code> 1064</td></tr>
+<tr><td>2</td><td>DF03</td><td><a href="../../../02_MODELLO_DF/MSys_DF03/"><code>MSys_DF03</code></a></td><td><strong>quote</strong></td><td><a href="MICROPROGETTI/MSys_DF03.html">apri</a></td><td><code>GE_MSys_DF03.mdb</code> 792&lt;br&gt;<code>MSys_DF03.mdb</code> 1128</td></tr>
+<tr><td>2</td><td>DF04</td><td><a href="../../../02_MODELLO_DF/MSys_DF04/"><code>MSys_DF04</code></a></td><td>utile</td><td><a href="MICROPROGETTI/MSys_DF04.html">apri</a></td><td><code>GE_MSys_DF04.mdb</code> 872&lt;br&gt;<code>MSys_DF04.mdb</code> 1068</td></tr>
+<tr><td>2</td><td>DF05</td><td><a href="../../../02_MODELLO_DF/MSys_DF05/"><code>MSys_DF05</code></a></td><td>(nei vecchi README: attributi della tabella)</td><td><a href="MICROPROGETTI/MSys_DF05.html">apri</a></td><td><code>GE_MSys_DF05.mdb</code> 448&lt;br&gt;<code>MSys_DF05.mdb</code> 500</td></tr>
+<tr><td>2</td><td>DF06</td><td><a href="../../../02_MODELLO_DF/MSys_DF06/"><code>MSys_DF06</code></a></td><td><strong>attributi della tabella</strong></td><td><a href="MICROPROGETTI/MSys_DF06.html">apri</a></td><td>-</td></tr>
+<tr><td>2</td><td>DF10</td><td><a href="../../../02_MODELLO_DF/MSys_DF10/"><code>MSys_DF10</code></a></td><td>utile</td><td><a href="MICROPROGETTI/MSys_DF10.html">apri</a></td><td>-</td></tr>
+<tr><td>2</td><td>DF11</td><td><a href="../../../02_MODELLO_DF/MSys_DF11/"><code>MSys_DF11</code></a></td><td><strong>codici di progetto</strong></td><td><a href="MICROPROGETTI/MSys_DF11.html">apri</a></td><td><code>GE_Msys_DF11_COD_PROGETTO.accdb</code> 1292&lt;br&gt;<code>GE_Msys_DF11_COD_PROGETTO.mdb</code> 1076&lt;br&gt;<code>GE_Msys_DF11_COD_PROGETTO.mdb</code> 1000&lt;br&gt;<code>MSys_DF11.mdb</code> 584</td></tr>
+<tr><td>2</td><td>DF12</td><td><a href="../../../02_MODELLO_DF/MSys_DF12/"><code>MSys_DF12</code></a></td><td>utile</td><td><a href="MICROPROGETTI/MSys_DF12.html">apri</a></td><td><code>GE_MSys_DF12.mdb</code> 244&lt;br&gt;<code>MSys_DF12.mdb</code> 284</td></tr>
+<tr><td>2</td><td>DF13</td><td><a href="../../../02_MODELLO_DF/MSys_DF13/"><code>MSys_DF13</code></a></td><td><strong>DLL del progetto</strong>: tabelle <code>Msys_DF13_DLL_PROGETTO</code>, <code>Msys_DF14_DLL_LIBRERIE</code>, <code>Msys_DLL_LIBRERIE</code>; moduli <code>MSys_DF13_Mdl01/Mdl04</code></td><td><a href="MICROPROGETTI/MSys_DF13.html">apri</a></td><td><code>GE_MSys_DF13.mdb</code> 1696&lt;br&gt;<code>MSys_DF13.mdb</code> 472</td></tr>
+<tr><td>2</td><td>DF14</td><td><a href="../../../02_MODELLO_DF/MSys_DF14/"><code>MSys_DF14</code></a></td><td>utile</td><td><a href="MICROPROGETTI/MSys_DF14.html">apri</a></td><td><code>MSys_DF14.mdb</code> 268</td></tr>
+<tr><td>2</td><td>TB01</td><td><a href="../../../03_ARCHIVI_TB/MSys_TB01_PROGETTI/"><code>MSys_TB01_PROGETTI</code></a></td><td>progetti, tipi oggetti (TB02) ed elenco oggetti (TB03)</td><td><a href="../../../03_ARCHIVI_TB/MSys_TB01_PROGETTI/MASTER_PLAN/MSys_TB01_00_MASTER_PLAN.html">apri</a></td><td><code>GE_Msys_TB01_PROGETTI.mdb</code> 17528&lt;br&gt;<code>Msys_TB01_PROGETTI.mdb</code> 3996&lt;br&gt;<code>Msys_TB02_TIPO_OGGETTI.MDB</code> 1204&lt;br&gt;<code>Msys_TB03_ELENCO_ObjProgetti.mdb</code> 2192</td></tr>
+<tr><td>2</td><td>TB06</td><td><a href="../../../03_ARCHIVI_TB/MSys_TB06_MENU/"><code>MSys_TB06_MENU</code></a></td><td>menu: voci (TB06), funzioni (TB07), oggetti (TB08)</td><td><a href="../../../03_ARCHIVI_TB/MSys_TB06_MENU/MASTER_PLAN/MSys_TB06_00_MASTER_PLAN.html">apri</a></td><td><code>GE_MSys_TB06_MENU.mdb</code> 4776&lt;br&gt;<code>MSys_TB06_MENU_VOCI.mdb</code> 2944&lt;br&gt;<code>MSys_TB07_MENU_FUNZIONI.mdb</code> 2220&lt;br&gt;<code>MSys_TB08_MENU_OGGETTI.mdb</code> 1408</td></tr>
+<tr><td>2</td><td>TB12</td><td><a href="../../../03_ARCHIVI_TB/MSys_TB12_FILES/"><code>MSys_TB12_FILES</code></a></td><td><strong>base comune</strong>: libreria di classi (LOG, FILE, DATABASE, OGGETTI, controlli prima dell'uso <code>cls05</code>) da trasferire ai clienti (R3, R4); moduli interni (test, help, duplicati); form GESTIONI, registro servizi, help</td><td><a href="../../../03_ARCHIVI_TB/MSys_TB12_FILES/MASTER_PLAN/MSys_TB12_00_MASTER_PLAN.html">apri</a></td><td><code>Msys_TB12_FILES.mdb</code> 5496&lt;br&gt;<code>Msys_TB12_FILES_BACKUP_PRE_MERGE_CLS05_2026_12_07_21_09_25.mdb</code> 5528</td></tr>
+<tr><td>2</td><td>TB30</td><td><a href="../../../03_ARCHIVI_TB/Msys_TB30_UTIL/"><code>Msys_TB30_UTIL</code></a></td><td><strong>utilita' di esportazione e importazione</strong> degli oggetti tra progetti (A -&gt; B), come soggetto principale o terzo</td><td><a href="MICROPROGETTI/Msys_TB30_UTIL.html">apri</a></td><td><code>Msys_TB30_UTIL.mdb</code> 11572&lt;br&gt;<code>Msys_TB30_UTIL_casa.mdb</code> 11572&lt;br&gt;<code>Msys_TB30_UTIL.mdb</code> 20260</td></tr>
+<tr><td>2</td><td>TB40</td><td><a href="../../../03_ARCHIVI_TB/MSys_TB40_PROG/"><code>MSys_TB40_PROG</code></a></td><td><strong>archivio dei progetti in lavorazione</strong> (progetti e pagine): <strong>unica</strong> fonte di progetti e pagine della form master; le vecchie 401, 402, 501, 502 sono cancellate (06/12/2026)</td><td><a href="MICROPROGETTI/MSys_TB40_PROG.html">apri</a></td><td><code>GE_MSys_TB40_PROG.mdb</code> 3840&lt;br&gt;<code>MSys_TB40_PROG.mdb</code> 460</td></tr>
+<tr><td>2</td><td>TB99</td><td><a href="../../../03_ARCHIVI_TB/MSys_TB99_LINK/"><code>MSys_TB99_LINK</code></a></td><td><strong>tutti i collegamenti</strong> di tutti i microprogetti da DF01 a TB40_PROG + TREEVIEW</td><td><a href="../../../03_ARCHIVI_TB/MSys_TB99_LINK/MASTER_PLAN/MSys_TB99_00_MASTER_PLAN.html">apri</a></td><td><code>MSys_TB99_LINK.mdb</code> 19268</td></tr>
+<tr><td>2</td><td>—</td><td><a href="../../../04_TREEVIEW/MSys_TREEVIEW/"><code>MSys_TREEVIEW</code></a></td><td>treeview: ultimo microprogetto</td><td><a href="MICROPROGETTI/MSys_TREEVIEW.html">apri</a></td><td><code>TREEVIEW.mdb</code> 16088</td></tr>
+</tbody></table></div>
+<p>Dentro ogni microprogetto (regola R6):</p>
+<div class="tab"><table><thead><tr><th>Sottocartella</th><th>Contenuto</th></tr></thead><tbody>
+<tr><td><code>MDB\</code></td><td><code>MSys_&lt;COD&gt;.mdb</code> back-end (solo tabelle) + <code>GE_MSys_&lt;COD&gt;.mdb</code> front-end (oggetti); <code>BACKUP_CLAUDE_*</code> e <code>Logs\</code> esclusi da git</td></tr>
+<tr><td><code>OBJECT\</code></td><td>oggetti esportati in testo: <code>CLASSI\</code>, <code>FORMS\</code>, <code>TABLES\</code>, <code>HTML\</code> (help)</td></tr>
+<tr><td><code>MASTER_PLAN\</code></td><td><code>&lt;COD&gt;_00_MASTER_PLAN.md</code> + <code>.html</code>, <code>IMMAGINI\</code>, <code>STRUMENTI\</code></td></tr>
+<tr><td><code>README_*.md</code>, <code>git_*.BAT</code></td><td>descrizione; salvataggio su GitHub (un repository per microprogetto)</td></tr>
+</tbody></table></div>
+<h2 id="2-collegamenti-tra-microprogetti">2 Collegamenti tra microprogetti</h2>
+<p>Per ogni microprogetto: da quali microprogetti prende tabelle collegate (numero di tabelle). Le frecce devono andare <strong>in una sola direzione</strong> (R2). <strong>FUORI MSYS</strong> = collegamenti alla vecchia cartella o ad altri percorsi: in ufficio non funzionano (dettaglio in <a href="MSYS_04_COLLEGAMENTI_FUORI_MSYS.html">MSYS_04</a>).</p>
+<div class="tab"><table><thead><tr><th>Microprogetto</th><th>Prende tabelle da</th><th>Fuori MSYS</th></tr></thead><tbody>
+<tr><td><code>MSYS_ATTIVA_GEST</code></td><td><code>MSys_DF01</code> (3), <code>MSys_DF11</code> (4), <code>MSys_DF13</code> (3), <code>MSys_TB40_PROG</code> (5)</td><td><strong>27</strong></td></tr>
+<tr><td><code>MSys_DEF_FORM_MASTER</code></td><td><code>02_MODELLO_DF</code> (10), <code>03_ARCHIVI_TB</code> (5)</td><td><strong>13</strong></td></tr>
+<tr><td><code>MSys_DF00</code></td><td>-</td><td><strong>2</strong></td></tr>
+<tr><td><code>MSys_DF01</code></td><td>-</td><td><strong>13</strong></td></tr>
+<tr><td><code>MSys_DF02</code></td><td>-</td><td><strong>2</strong></td></tr>
+<tr><td><code>MSys_DF03</code></td><td>-</td><td><strong>13</strong></td></tr>
+<tr><td><code>MSys_DF05</code></td><td>-</td><td><strong>2</strong></td></tr>
+<tr><td><code>MSys_DF11</code></td><td>-</td><td><strong>24</strong></td></tr>
+<tr><td><code>MSys_DF12</code></td><td>-</td><td><strong>2</strong></td></tr>
+<tr><td><code>MSys_DF13</code></td><td><code>02_MODELLO_DF</code> (2)</td><td><strong>3</strong></td></tr>
+<tr><td><code>MSys_TB01_PROGETTI</code></td><td><code>02_MODELLO_DF</code> (1)</td><td><strong>77</strong></td></tr>
+<tr><td><code>MSys_TB06_MENU</code></td><td><code>02_MODELLO_DF</code> (1), <code>03_ARCHIVI_TB</code> (14)</td><td>0</td></tr>
+<tr><td><code>Msys_TB30_UTIL</code></td><td><code>03_ARCHIVI_TB</code> (5), <code>Msys_TB12_FILES</code> (6), <code>MSys_TB99_LINK</code> (4)</td><td><strong>6</strong></td></tr>
+<tr><td><code>MSys_TB40_PROG</code></td><td><code>03_ARCHIVI_TB</code> (5)</td><td>0</td></tr>
+<tr><td><code>MSys_TB99_LINK</code></td><td><code>02_MODELLO_DF</code> (23), <code>03_ARCHIVI_TB</code> (43), <code>04_TREEVIEW</code> (5)</td><td>0</td></tr>
+<tr><td><code>MSys_TREEVIEW</code></td><td><code>02_MODELLO_DF</code> (4)</td><td>0</td></tr>
+</tbody></table></div>
+<p>Nessun collegamento nei due sensi.</p></article></main>
+<footer>generato da STRUMENTI\genera_master_plan.py il 08/12/2026 19:25 &middot; sorgente: file .md con lo stesso nome</footer>
+<script src="MSYS_MENU.js"></script>
+</body></html>

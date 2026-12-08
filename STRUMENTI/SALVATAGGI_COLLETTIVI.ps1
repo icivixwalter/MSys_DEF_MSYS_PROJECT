@@ -1,0 +1,92 @@
+# SALVATAGGI_COLLETTIVI.ps1
+# Recovery di tutti i progetti MSYS in 06_SALVATAGGI, una sottocartella per progetto.
+#
+# Per ogni progetto (cartelle di livello 2 sotto 00..04) crea un archivio 7z con data progressiva:
+#   06_SALVATAGGI\DF01_SALVATAGGI\DF01_2026_12_08.7z
+#   se esiste gia' il giorno: DF01_2026_12_08_2.7z, _3, ...
+#
+# Sono recovery delle microstrutture: 06_SALVATAGGI non appartiene a nessun repository,
+# quindi NON va su GitHub. Non cancella mai un archivio esistente.
+#
+# USO: .\SALVATAGGI_COLLETTIVI.ps1 [-Solo DF14]   (senza -Solo: tutti i progetti)
+# Codici di uscita: 0 = tutto salvato, 1 = alcuni errori, 2 = non eseguito (Access aperto o 7-Zip assente)
+
+param([string]$Solo = '')
+
+$ErrorActionPreference = 'Continue'
+$root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..\..\..')).Path
+$salv = Join-Path $root '06_SALVATAGGI'
+$sette = 'C:\Program Files\7-Zip\7z.exe'
+$livelli = @('00_PROGETTO_MASTER_PLAN', '01_FORM_MASTER', '02_MODELLO_DF', '03_ARCHIVI_TB', '04_TREEVIEW')
+
+# log di questa esecuzione in 08_BAT (trascrizione completa), aperto a fine lavoro con il giudizio
+$logRun = Join-Path $root ('08_BAT\LOG_SALVATAGGI_' + (Get-Date -Format 'yyyy-MM-dd_HHmmss') + '.txt')
+New-Item -ItemType Directory -Force -Path (Split-Path $logRun) | Out-Null
+Start-Transcript -Path $logRun -Force | Out-Null
+function Passo([string]$msg) { Write-Output ('PASSO ' + (Get-Date -Format 'HH:mm:ss.fff') + '  ' + $msg) }
+function Finisci([int]$codice, [string]$giudizio) {
+    Write-Output ''
+    Write-Output $giudizio
+    Write-Output ('Log di questa esecuzione: ' + $logRun)
+    # la pagina GitHub del master plan si aggiorna a ogni salvataggio, anche con errori
+    try { & (Join-Path $PSScriptRoot 'genera_github_msys.ps1') } catch { Write-Output ('Pagina GitHub non aggiornata: ' + $_.Exception.Message) }
+    Stop-Transcript | Out-Null
+    Start-Process notepad.exe -ArgumentList ('"' + $logRun + '"')
+    exit $codice
+}
+Passo ('SALVATAGGI MSYS - ' + (Get-Date -Format 'dd/MM/yyyy HH:mm:ss') + '  cartella ' + $root + '  parametro -Solo: ' + $(if ($Solo) { $Solo } else { 'tutti' }))
+
+if (-not (Test-Path -LiteralPath $sette)) { Passo ('7-Zip non trovato in ' + $sette); Finisci 2 'ESITO NON ESEGUITO: 7-Zip non installato nel percorso previsto.' }
+Passo '7-Zip trovato'
+if (@(Get-Process MSACCESS -ErrorAction SilentlyContinue).Count -gt 0) {
+    Passo 'Access aperto: salvataggio non eseguito'
+    Finisci 2 'ESITO NON ESEGUITO: Access e'' aperto. Chiudilo prima del salvataggio, cosi i database sono coerenti.'
+}
+Passo 'Access chiuso: procedo'
+
+$progetti = foreach ($l in $livelli) {
+    $cartella = Join-Path $root $l
+    if (Test-Path -LiteralPath $cartella) {
+        Get-ChildItem -LiteralPath $cartella -Directory -Force | Where-Object { $_.Name -notmatch 'BACKUP_' }
+    }
+}
+if ($Solo -ne '') { $progetti = @($progetti | Where-Object { $_.Name -match "(?i)$Solo" }) }
+Passo ('progetti da salvare: ' + @($progetti).Count + ' - ' + (($progetti | ForEach-Object { $_.Name }) -join ', '))
+
+$data = Get-Date -Format 'yyyy_MM_dd'
+$log = Join-Path $salv 'SALVATAGGI_LOG.txt'
+New-Item -ItemType Directory -Force -Path $salv | Out-Null
+function Write-Log([string]$t) { Add-Content -LiteralPath $log -Value ("{0}  {1}" -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'), $t) -Encoding UTF8 }
+
+$errori = 0
+foreach ($p in $progetti) {
+    if ($p.Name -match '^(?i)MSys_([A-Z]{2}\d{2})') { $sigla = $Matches[1].ToUpperInvariant() }
+    else { $sigla = ($p.Name -replace '^(?i)MSys_', '') -replace '[^A-Za-z0-9_]', '_' }
+    $cartellaSalv = Join-Path $salv ($sigla + '_SALVATAGGI')
+    New-Item -ItemType Directory -Force -Path $cartellaSalv | Out-Null
+
+    $base = "$sigla`_$data"
+    $archivio = Join-Path $cartellaSalv "$base.7z"
+    $n = 2
+    while (Test-Path -LiteralPath $archivio) { $archivio = Join-Path $cartellaSalv ("{0}_{1}.7z" -f $base, $n); $n++ }
+
+    # le cartelle di salvataggio dei microprogetti (AA_SALVATAGGI, AA_BACKUP_GITHUB, BACKUP_*) restano fuori a ogni livello
+    $argomenti = @('a', '-t7z', '-mx=5', '-xr!*.ldb', '-xr!*.laccdb', '-xr!~$*', '-xr!AA_SALVATAGGI', '-xr!AA_BACKUP_GITHUB', '-xr!BACKUP_*', $archivio, (Join-Path $p.FullName '*'))
+    Passo ('7-Zip: ' + $p.Name + ' -> ' + $archivio.Replace($root + '\', ''))
+    & $sette @argomenti | Out-Null
+    $codice = $LASTEXITCODE
+    Passo ('7-Zip terminato, codice ' + $codice + ' per ' + $p.Name)
+    if (($codice -eq 0 -or $codice -eq 1) -and (Test-Path -LiteralPath $archivio)) {
+        $mb = [math]::Round((Get-Item -LiteralPath $archivio).Length / 1MB, 1)
+        $stato = if ($codice -eq 1) { 'OK (avviso 7-Zip)' } else { 'OK' }
+        Write-Output ("{0}  {1} MB  {2}" -f $stato, $mb, $archivio.Replace($root + '\', ''))
+        Write-Log ("{0} {1} {2} MB {3}" -f $stato, $p.FullName.Replace($root + '\', ''), $mb, $archivio.Replace($root + '\', ''))
+    } else {
+        $errori++
+        Write-Output ("ERRORE 7-Zip (codice {0}): {1}" -f $codice, $p.Name)
+        Write-Log ("ERRORE codice {0} {1}" -f $codice, $p.FullName.Replace($root + '\', ''))
+    }
+}
+Write-Output "Progetti: $($progetti.Count)   errori: $errori   log: $log"
+if ($errori -gt 0) { Finisci 1 ('ESITO CON ERRORI: ' + $errori + ' progetti non salvati, vedere le righe ERRORE.') }
+else { Finisci 0 ('ESITO BUONO: ' + $progetti.Count + ' progetti salvati, nessun errore.') }

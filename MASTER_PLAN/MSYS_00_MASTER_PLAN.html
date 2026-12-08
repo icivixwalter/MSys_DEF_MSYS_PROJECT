@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Master Plan MSYS</title><link rel="stylesheet" href="MSYS_stile.css"></head>
+<body><header><div class="pagine"><a href="MSYS_00_ALBERO_PROGETTO.html">ALBERO PROGETTO</a><a href="MSYS_00_MASTER_PLAN.html">MASTER PLAN</a><a href="MSYS_00_REGOLE_CODIFICA.html">REGOLE CODIFICA</a><a href="MSYS_00_TABELLA_CORRISPONDENZA.html">TABELLA CORRISPONDENZA</a><a href="MSYS_01_INVENTARIO.html">INVENTARIO</a><a href="MSYS_02_COLLEGAMENTI_TOLTI.html">COLLEGAMENTI TOLTI</a><a href="MSYS_03_COLLAUDO.html">COLLAUDO</a><a href="MSYS_04_COLLEGAMENTI_FUORI_MSYS.html">COLLEGAMENTI FUORI MSYS</a><a href="MSYS_05_STRUTTURA_E_COLLEGAMENTI.html">STRUTTURA E COLLEGAMENTI</a><a href="MSYS_06_OPERAZIONI_COLLETTIVE.html">OPERAZIONI COLLETTIVE</a><a href="MSYS_07_GUIDA_CONSULTAZIONE.html">GUIDA CONSULTAZIONE</a><a href="MSYS_08_PROFILI_WINDOWS_TERMINAL.html">PROFILI WINDOWS TERMINAL</a><a href="MSYS_09_GITHUB.html">GITHUB</a></div></header>
+<main><nav class="toc"><a href="#00-come-aggiornare-o-ricostruire-msys-da-leggere-per-primo">00 Come aggiornare o ricostruire MSYS (da leggere per primo)</a><a href="#01-finalita">01 Finalita'</a><a href="#01b-regole-generali-valide-per-tutti-i-microprogetti">01b Regole generali valide per tutti i microprogetti</a><a href="#01c-workflow-procedure-e-cartelle">01c Workflow: procedure e cartelle</a><a href="#01d-servizi-tra-microprogetti-come-si-offrono-e-come-si-usano">01d Servizi tra microprogetti: come si offrono e come si usano</a><a href="#02-struttura-cartella-master-e-microprogetti">02 Struttura: cartella MASTER e microprogetti</a><a href="#02b-regole-di-programmazione-e-i-4-livelli-di-codice">02b Regole di programmazione e i 4 livelli di codice</a><a href="#03-definizioni">03 Definizioni</a><a href="#04-mappa-dei-microprogetti">04 Mappa dei microprogetti</a><a href="#05-trasferimento-degli-oggetti-esportazione-e-importazione">05 Trasferimento degli oggetti (esportazione e importazione)</a><a href="#06-collegamenti-tb99-link">06 Collegamenti (TB99_LINK)</a><a href="#07-nomi-e-chiavi-di-estrazione-sintesi">07 Nomi e chiavi di estrazione (sintesi)</a><a href="#08-salvataggi">08 Salvataggi</a><a href="#09-progetti-specifici-di-altri-argomenti">09 Progetti specifici di altri argomenti</a><a href="#10-piano-di-lavoro">10 Piano di lavoro</a><a href="#11-decisioni-aperte">11 Decisioni aperte</a><a href="#12-aggiornamenti-per-anno-e-data">12 Aggiornamenti per anno e data</a><a href="#13-collaudo-e-strumenti-di-controllo">13 Collaudo e strumenti di controllo</a><a href="#14-confronto-hash-tra-ufficio-e-casa">14 Confronto hash tra ufficio e casa</a></nav><article><h1 id="master-plan-msys">Master Plan MSYS</h1>
+<div class="nota">Sorgente del master plan: si modifica SOLO questo file <code>.md</code>, l'<code>.html</code> si rigenera con <code>GENERA_MASTER_PLAN.bat</code>.<br><strong>Ultimo aggiornamento: 08/12/2026</strong> - <strong>collaudo MSYS: 36 database su 36 senza problemi</strong> (#12, #13); operazioni collettive in pagina separata (<a href="MSYS_06_OPERAZIONI_COLLETTIVE.html">MSYS_06</a>) con regola R9, salvataggi aggiornati (06_SALVATAGGI). Precedente 06/12/2026 - servizi tra microprogetti (#01d), menu ad albero unico con macro e micro struttura, R8 servizi tra microprogetti e promemoria in tutti i microprogetti; livelli top down, workflow, struttura navigabile, tolte 401/402/501/502 (dettaglio in <a href="#12-aggiornamenti-per-anno-e-data">#12 Aggiornamenti</a>).<br>Versione 0.4 del 08/12/2026. Versione 0.3 del 06/12/2026. Versione 0.1 del 22/11/2026. Inventario automatico dei database: <a href="MSYS_01_INVENTARIO.html">MSYS_01_INVENTARIO</a>.<br>Base di partenza: <code>MSYS_ATTIVA_GEST\OBJECT\MASTER_PLAN\Master Plan MSys.md</code> (grammatica dei nomi completa) e<br><code>MSys_TB99_LINK\MASTER_PLAN\MSys_TB99_00_MASTER_PLAN.md</code> (catalogo dei collegamenti).</div>
+<div class="tab"><table><thead><tr><th>Pagine del master plan generale</th><th></th></tr></thead><tbody>
+<tr><td><a href="MSYS_00_MASTER_PLAN.html">MSYS_00 Master plan</a></td><td>regole generali, livelli, workflow, mappa, piano, decisioni, aggiornamenti</td></tr>
+<tr><td><a href="MSYS_08_PROFILI_WINDOWS_TERMINAL.html">MSYS_08 Profili Windows Terminal</a></td><td><strong>profili ACCESS</strong> di Windows Terminal: dove stanno i file, i sette profili (cartella, colore, guid), come installarli con <code>AGGIORNA_PROFILI_WT.bat</code> e come aggiungerne uno</td></tr>
+<tr><td><a href="MSYS_07_GUIDA_CONSULTAZIONE.html">MSYS_07 Guida alla consultazione</a></td><td><strong>da qui si parte</strong>: domanda -&gt; pagina, glossario dei codici (progetto, microprogetto, DF/TB/UT, tipi e ruoli degli oggetti), checklist per nominare un oggetto, incoerenze aperte</td></tr>
+<tr><td><a href="MSYS_06_OPERAZIONI_COLLETTIVE.html">MSYS_06 Operazioni collettive</a></td><td><strong>navigatore <code>MSYS_GESTIONE_ATTIVITA.bat</code></strong>: cosa fa ogni voce (STATO, PULL, PUSH, MANIFESTI, MASTER PLAN, SALVATAGGI), dove scrive, condizioni, sequenza di lavoro</td></tr>
+<tr><td><a href="MSYS_05_STRUTTURA_E_COLLEGAMENTI.html">MSYS_05 Struttura e collegamenti</a></td><td><strong>struttura navigabile delle cartelle</strong>: attivita' e master plan di ogni microprogetto; chi prende tabelle da chi</td></tr>
+<tr><td><a href="MSYS_03_COLLAUDO.html">MSYS_03 Collaudo</a></td><td>compilazione, riferimenti, 64 bit, dimensioni di ogni database</td></tr>
+<tr><td><a href="MSYS_04_COLLEGAMENTI_FUORI_MSYS.html">MSYS_04 Collegamenti fuori MSYS</a></td><td>tabelle collegate alla vecchia cartella <code>MSYS_OGGETTI</code></td></tr>
+<tr><td><a href="MSYS_01_INVENTARIO.html">MSYS_01 Inventario</a></td><td>oggetti di ogni database</td></tr>
+<tr><td><a href="MSYS_02_COLLEGAMENTI_TOLTI.html">MSYS_02 Collegamenti tolti</a></td><td>storico della pulizia del 22/11/2026</td></tr>
+</tbody></table></div>
+<h2 id="00-come-aggiornare-o-ricostruire-msys-da-leggere-per-primo">00 Come aggiornare o ricostruire MSYS (da leggere per primo)</h2>
+<div class="nota"><strong>Caso 1 - la cartella MSYS c'e' gia' (aggiornamento):</strong> nel navigatore <code>MSYS_GESTIONE_ATTIVITA.bat</code> scegli <code>G</code> poi <code>P</code> (pull collettivo). Aggiorna la radice (navigatore e file liberi) e ogni repository dei microprogetti in <code>02_MODELLO_DF</code>, <code>03_ARCHIVI_TB</code>, <code>04_TREEVIEW</code>, <code>05_HASH</code>, <code>08_BAT</code>. Crea le cartelle di livello mancanti. Non cancella niente.</div>
+<div class="nota"><strong>Caso 2 - la cartella MSYS e' stata cancellata (ricostruzione da zero):</strong><br>1. Crea una cartella MSYS vuota, per esempio <code>C:\CASA\LINGUAGGI\ACCESS\PROGETTI_MDB\MSYS</code>.<br>2. Dalla cartella padre, clona la radice: <code>git clone https://github.com/icivixwalter/MSYS_RADICE.git MSYS</code> (repository <code>MSYS_RADICE</code>, ramo <code>main</code>).<br>3. Nella cartella MSYS lancia <code>MSYS_RICOSTRUISCI_DA_ZERO.bat</code>. Clona <code>MSys_DEF_MSYS_PROJECT</code> (lo script di ricostruzione sta li') e poi tutti gli altri repository di <code>struttura_repository.txt</code>, e crea i livelli.<br>4. <strong>Attenzione: i database <code>.mdb</code> NON sono su GitHub</strong> (regola R7). Dopo la ricostruzione vanno ripristinati dagli archivi di <code>06_SALVATAGGI</code> (uno per microprogetto), che a loro volta non sono su GitHub: se li hai copiati altrove, riportali in <code>06_SALVATAGGI</code>.<br>5. Lancia il collaudo (<code>M</code> poi <code>C</code>) e controlla la pagina GitHub (<code>G</code> poi <code>T</code>).</div>
+<p><strong>Cosa torna da GitHub</strong> in entrambi i casi: codice, bat, master plan generati, manifest hash, navigatore. <strong>Cosa non torna</strong>: database <code>.mdb</code>, archivi <code>.7z</code>, log <code>LOG_*.txt</code>, cartelle <code>LOGS</code> e <code>BACKUP_*</code>.</p>
+<h2 id="01-finalita">01 Finalita'</h2>
+<p>MSYS e' il <strong>progetto master</strong> che gestisce gli oggetti Access (tabelle, query, form, report, macro, moduli e classi) di se stesso e dei suoi microprogetti, e fa da <strong>modello e supporto per altri progetti</strong> dedicati ad altri argomenti (lavori pubblici, banca, ...), che useranno gli stessi principi.</p>
+<p>Principi:</p>
+<ul>
+<li class="l0"><strong>Dall'alto verso il basso</strong>: prima il master plan e le definizioni, poi le tabelle dei progetti specifici.</li>
+<li class="l0"><strong>Un microprogetto = una sottocartella = un compito</strong>, governati dalla <strong>cartella principale MASTER</strong> (<code>MSYS\</code>).</li>
+<li class="l0">Un errore in un microprogetto non deve bloccare gli altri: dati e oggetti restano separati.</li>
+<li class="l0">I dati non si copiano: si <strong>collegano</strong>. Gli oggetti si <strong>trasferiscono</strong> (esportazione/importazione).</li>
+<li class="l0"><strong>MSYS gestisce solo Access e i suoi oggetti</strong>; i progetti di altri argomenti ne riusano le regole e la base comune.</li>
+<li class="l0"><strong>Le regole generali (#01b) valgono per tutti i microprogetti.</strong> Il master plan di un microprogetto le applica e aggiunge solo le regole proprie: non le ripete e non le contraddice. Se serve un'eccezione, si decide qui e si scrive qui.</li>
+</ul>
+<h3 id="msys-lavora-da-solo-ai-macroprogetti-clienti-vanno-solo-le-classi-06-12-2026">MSYS lavora da solo: ai macroprogetti clienti vanno SOLO le classi (06/12/2026)</h3>
+<p><strong>Questa e' la regola piu' importante di MSYS.</strong></p>
+<pre><code>  MSYS  (questa cartella, sviluppato SOLO a casa)
+  +-------------------------------------------------------------------+
+  |  DF01..DF14, TB01..TB99, TREEVIEW, ATTIVA_GEST                    |
+  |  form, query, report, macro, moduli, tabelle, form GESTIONI       |
+  |  -&gt; restano TUTTI dentro MSYS e servono SOLO a MSYS                |
+  |                                                                   |
+  |  TB12 = libreria di classi  MSys_TB12_Cls01_LOG ... cls05         |
+  +-------------------------------|-----------------------------------+
+                                  |  esportate da TB30: SOLO le classi TB12
+                                  v
+  MACROPROGETTI CLIENTI (in ufficio)   lavori pubblici (TB01_LLPP, TB02_LLPP, ...),
+                                       condominio, spese casa, ...
+  -&gt; hanno le proprie form, query, tabelle; da MSYS ricevono solo le classi</code></pre>
+<ol>
+<li class="l0"><strong>MSYS e' un sistema chiuso</strong>: gestisce gli oggetti di Access con i suoi microprogetti. Nessuna form, query, report, macro, tabella o modulo di MSYS viene esportato nei macroprogetti clienti.</li>
+<li class="l0"><strong>Ai clienti si esportano solo le classi di TB12</strong> (R4), con TB30. Sono l'unico "prodotto" di MSYS per l'esterno.</li>
+<li class="l0"><strong>MSYS non contiene oggetti dei clienti</strong>: niente form, classi, query o macro di lavori pubblici, condominio ecc. dentro MSYS (tolti il 06/12/2026, vedi #12). Le cose generiche che servono a tutti diventano metodi delle classi TB12 (es. aprire un file o una cartella: <code>MSys_TB12_Cls02_FILE.ApriFile</code> / <code>ApriCartella</code>).</li>
+<li class="l0"><strong>Dentro MSYS</strong> i microprogetti possono condividere oggetti tra loro (es. la form GESTIONI di TB12 con il registro dei servizi): e' un uso interno a MSYS, con le regole R1-R3.</li>
+<li class="l0"><strong>Ogni macroprogetto cliente e' una cartella MASTER propria</strong> (#09), con i suoi microprogetti e il suo master plan; i suoi oggetti si creano e si correggono li', non in MSYS.</li>
+</ol>
+<h3 id="perche-tanti-microprogetti-e-non-un-unico-database">Perche' tanti microprogetti e non un unico database</h3>
+<ul>
+<li class="l0"><strong>Un unico .mdb con tutto MSYS e' fragile</strong>: se si danneggia (compattazione fallita, corruzione del progetto VBA, un <code>Declare</code> che blocca la compilazione) si perde o si blocca tutto. Con i microprogetti un danno resta in un file solo.</li>
+<li class="l0"><strong>Access non ha classi "forti"</strong> come C++ o Rust. VBA ha l'incapsulamento (<code>Private</code>) ma non l'ereditarieta', ha un polimorfismo limitato (<code>Implements</code>), non ha spazi dei nomi (namespace) ne' moduli con parti private verso l'esterno: tutto il codice <code>Public</code> di un database e' visibile a tutto il resto e un errore di compilazione in un punto ferma l'intero progetto. La <strong>separazione delle responsabilita'</strong> che il linguaggio non garantisce si ottiene quindi con i <strong>confini fisici</strong>: ogni microprogetto e' un file, ha un <strong>proprietario</strong> e degli <strong>clienti</strong>.</li>
+<li class="l0"><strong>Proprietario e clienti</strong>: ogni microprogetto e' proprietario dei suoi oggetti; gli altri che li usano sono clienti e ricevono copie che non modificano (R1, R3).</li>
+<li class="l0"><strong>MSYS serve solo a gestire Access</strong>, per se stesso e per gli altri macroprogetti (lavori pubblici, banca, ...), <strong>finche' Access non sara' sostituito da Rust</strong>.</li>
+</ul>
+<h3 id="pensare-gia-al-passaggio-a-rust">Pensare gia' al passaggio a Rust</h3>
+<p>Le regole di MSYS sono scelte in modo che il passaggio sia una traduzione e non una riprogettazione:</p>
+<div class="tab"><table><thead><tr><th>In MSYS (Access)</th><th>In Rust</th></tr></thead><tbody>
+<tr><td>microprogetto con una responsabilita'</td><td>crate (libreria o programma)</td></tr>
+<tr><td>proprietario e clienti, dipendenze in una sola direzione</td><td>dipendenze tra crate in <code>Cargo.toml</code>, senza giri circolari</td></tr>
+<tr><td>classe TB12 con metodi <code>Public</code> e dettagli <code>Private</code></td><td>modulo con <code>pub</code> e parti private</td></tr>
+<tr><td>classe che usa un oggetto <code>Cls01_LOG</code> privato (composizione, niente ereditarieta')</td><td>struct che contiene un logger; Rust non ha ereditarieta': usa composizione e trait</td></tr>
+<tr><td>metodi che restituiscono <code>True</code>/<code>False</code> + <code>UltimoErrore</code></td><td><code>Result&lt;T, E&gt;</code></td></tr>
+<tr><td>tabelle nel back-end, collegate dai clienti</td><td>database separato (es. SQLite) letto dai crate</td></tr>
+<tr><td><code>VERSIONE</code> nelle classi</td><td>versione del crate</td></tr>
+</tbody></table></div>
+<p>Per questo: la <strong>logica sta nelle classi</strong>, non nel codice delle form (le form solo chiamano); i <strong>dati stanno nelle tabelle del back-end</strong>, non nel codice; ogni classe ha un'<strong>interfaccia documentata</strong> nel master plan del suo microprogetto.</p>
+<h2 id="01b-regole-generali-valide-per-tutti-i-microprogetti">01b Regole generali valide per tutti i microprogetti</h2>
+<p>Decise il 06/12/2026 partendo dal lavoro su TB12. <strong>Prima di ogni modifica a un microprogetto si controlla questa sezione</strong> (vedi la lista di controllo in fondo).</p>
+<h3 id="r1-responsabilita-e-proprietario">R1 Responsabilita' e proprietario</h3>
+<ul>
+<li class="l0">Ogni microprogetto ha <strong>una sola responsabilita'</strong> (TB12 = classi di base, TB30 = trasferimento oggetti, TB99 = collegamenti, ...).</li>
+<li class="l0">Ogni oggetto ha <strong>un solo proprietario</strong>: si crea e si corregge solo nel microprogetto che lo possiede. Le copie negli altri microprogetti <strong>non si modificano mai a mano</strong>: si corregge nel proprietario e si ritrasferisce.</li>
+<li class="l0">Si crea un nuovo microprogetto quando un pezzo serve a piu' clienti o ha una vita propria; ogni divisione in piu' aggiunge collegamenti e versioni da tenere allineati.</li>
+</ul>
+<h3 id="r2-dipendenze-in-una-sola-direzione">R2 Dipendenze in una sola direzione</h3>
+<ul>
+<li class="l0">Un microprogetto usa quelli "sotto" di lui (base comune TB12, definizioni DF) e mai il contrario.</li>
+<li class="l0">Nessun giro circolare (A usa B e B usa A).</li>
+<li class="l0">Un cliente <strong>non apre</strong> il database di un altro microprogetto per usarne il codice: ne riceve una copia (R3). Il riferimento VBA a un altro .mdb come libreria e' escluso: se quel file manca o si sposta, il cliente non compila piu' e il percorso cambia tra casa e ufficio.</li>
+</ul>
+<h3 id="r3-dati-collegati-codice-trasferito">R3 Dati collegati, codice trasferito</h3>
+<ul>
+<li class="l0">I <strong>dati</strong> si collegano (tabelle collegate, catalogo in TB99).</li>
+<li class="l0">Il <strong>codice</strong> (classi, moduli, form) si trasferisce con <strong>TB30</strong> dal proprietario ai clienti, sempre dopo una copia di sicurezza della destinazione.</li>
+<li class="l0">Verso i <strong>macroprogetti clienti</strong> (lavori pubblici, condominio, ...) si trasferiscono <strong>solo le classi</strong> <code>MSys_TB12_Cls*</code> (vedi R4 e "MSYS lavora da solo"). Form, query, moduli e tabelle di MSYS non escono da MSYS.</li>
+<li class="l0">Tra i <strong>microprogetti di MSYS</strong> si possono trasferire anche form e moduli (es. la form GESTIONI di TB12), sempre dal proprietario.</li>
+</ul>
+<h3 id="r4-classi-della-base-comune-tb12">R4 Classi della base comune (TB12)</h3>
+<ol>
+<li class="l0"><code>MSys_TB12_Cls01_LOG</code> non dipende da niente; le altre classi dipendono <strong>solo</strong> da <code>Cls01_LOG</code>.</li>
+<li class="l0">Tutti i log passano da <code>Cls01_LOG</code> e finiscono in <code>&lt;cartella del database in cui gira la classe&gt;\Logs\</code>.</li>
+<li class="l0">Le classi non bloccano il programma: restituiscono <code>True</code>/<code>False</code> e il motivo in <code>UltimoErrore</code>; i messaggi a video solo tramite la proprieta' <code>MostraAvvisi</code>.</li>
+<li class="l0">I metodi di controllo ricevono il <strong>punto di chiamata</strong> (es. <code>&quot;TB01_FrmElencoAtti.cmdAggiorna_Click #03.02#&quot;</code>), che va nel log.</li>
+<li class="l0">Solo percorsi relativi al database in cui girano (<code>CurrentProject.Path</code>), mai percorsi di altri progetti scritti nel codice.</li>
+<li class="l0">Ogni classe ha la costante <code>VERSIONE</code>; TB30 la usa per trovare i clienti con classi vecchie.</li>
+<li class="l0">Le classi lavorano sul database in cui girano: in TB12 sui file di TB12, nel cliente sui file del cliente.</li>
+</ol>
+<h3 id="r5-controllo-prima-dell-uso">R5 Controllo prima dell'uso</h3>
+<p>Prima di usare un oggetto che potrebbe mancare (form di un altro microprogetto, query collegata, form MASTER non aperta) il codice lo controlla con <code>MSys_TB12_cls05_GestioneOggettiAccess</code>: se manca o non e' pronto compare un avviso, l'operazione si annulla e il log registra il punto di chiamata. Niente errori VBA davanti all'utente.</p>
+<h3 id="r6-documentazione-di-ogni-microprogetto">R6 Documentazione di ogni microprogetto</h3>
+<p><strong>Principio: vista dall'alto e dettaglio, navigazione integrata, una spiegazione in un solo posto</strong> (06/12/2026)</p>
+<div class="tab"><table><thead><tr><th></th><th>Master plan generale (livello 0)</th><th>Micro master plan (livello 1 e 2)</th></tr></thead><tbody>
+<tr><td>Contiene</td><td>la <strong>vista dall'alto</strong>: regole per tutti, livelli, mappa, workflow, collegamenti, decisioni, aggiornamenti</td><td>il <strong>dettaglio</strong> del microprogetto: oggetti, tabelle, form, classi, test, stato, decisioni proprie</td></tr>
+<tr><td>Struttura visibile</td><td>la <strong>macro struttura</strong>: tutte le cartelle di MSYS (<a href="MSYS_05_STRUTTURA_E_COLLEGAMENTI.html">MSYS_05</a>)</td><td>la <strong>micro struttura</strong>: le cartelle e i database del microprogetto</td></tr>
+<tr><td>Non contiene</td><td>il dettaglio interno di un microprogetto (una riga + link)</td><td>la spiegazione delle regole generali (solo il richiamo con il link)</td></tr>
+<tr><td>Navigazione</td><td>dall'alto in basso</td><td>dal basso in alto, e verso gli altri microprogetti</td></tr>
+</tbody></table></div>
+<ul>
+<li class="l0"><strong>Menu ad albero unico</strong> a sinistra in <strong>tutte</strong> le pagine (pulsante "☰ MSYS"): livello 0 (master plan generale, regole R1-R8, macro struttura, collaudo...), livello 1 (applicazione MASTER), livello 2 (ogni microprogetto con le sue sezioni e la sua <strong>Struttura della cartella</strong>). E' un solo file, <code>MASTER_PLAN\MSYS_MENU.js</code>, generato da <code>STRUMENTI\menu_msys.py</code> leggendo la mappa #04 e i titoli delle pagine: non si scrive a mano e non si ripete nelle pagine.</li>
+<li class="l0"><strong>Ogni spiegazione sta in un solo posto</strong>; altrove c'e' solo un link con una riga che dice di cosa si tratta. Se serve a piu' microprogetti sale nel generale; se serve a uno solo scende nel suo master plan.</li>
+<li class="l0"><strong>Ogni master plan rende visibile la sua struttura</strong>: il generale la macro struttura, ogni microprogetto la propria micro struttura (nel menu). La regola vale per tutti i microprogetti, anche per quelli nuovi.</li>
+<li class="l0">Ogni microprogetto ha <code>MASTER_PLAN\&lt;COD&gt;_00_MASTER_PLAN.md</code> (sorgente) e il suo <code>.html</code>, generato dal <code>.md</code>.</li>
+<li class="l0">Gli screenshot stanno in <code>MASTER_PLAN\IMMAGINI\</code>.</li>
+<li class="l0">Il master plan del microprogetto si apre dalla sua form principale con il pulsante <strong>MASTER PLAN</strong> (in TB12: <code>Msys_TB12_FILES_FrmM01_GESTIONI</code>), che mostra una descrizione al passaggio del mouse.</li>
+<li class="l0">Il master plan del microprogetto comincia con il <strong>blocco dei richiami</strong> alle regole generali: link a questo master plan, alla struttura delle cartelle, agli aggiornamenti e i <strong>promemoria</strong> delle regole da tenere a mente (es. R8), ognuno con una riga che dice cosa fa e il link alla spiegazione completa qui. Il blocco e' uguale per tutti e lo scrive <code>STRUMENTI\richiami_msys.py</code> (anche nelle schede dei microprogetti senza master plan): <strong>la spiegazione sta solo qui</strong>.</li>
+</ul>
+<h3 id="r7-nomi-64-bit-salvataggi">R7 Nomi, 64 bit, salvataggi</h3>
+<p>Valgono #07 (nomi e 64 bit) e #08 (salvataggi). Un microprogetto si lavora in <strong>un solo file</strong> portato tra casa e ufficio con GitHub: niente copie parallele (es. <code>_UFFICIO</code>) da riallineare a mano.</p>
+<p><strong>Casa = sviluppo, ufficio = uso</strong> (06/12/2026). Il PC dell'ufficio ha 4 GB di memoria (2 GB occupati da Windows 11): Access li' e' troppo lento per sviluppare.</p>
+<div class="tab"><table><thead><tr><th></th><th>Casa</th><th>Ufficio</th></tr></thead><tbody>
+<tr><td>Modifiche a oggetti, codice, master plan</td><td><strong>si', solo qui</strong></td><td>no</td></tr>
+<tr><td>GitHub</td><td>commit e push</td><td>solo pull (GitHub prevale sulla copia locale)</td></tr>
+<tr><td>Uso dei progetti (lavori pubblici, condominio, ...)</td><td>si'</td><td>si'</td></tr>
+</tbody></table></div>
+<p>Conseguenze:</p>
+<ul>
+<li class="l0">In ufficio non si fa commit: aprire un .mdb lo modifica comunque (Access riscrive il file), quindi il pull deve poter sovrascrivere la copia locale.</li>
+<li class="l0">MSYS deve essere <strong>leggero</strong>: database compattati, niente lavori pesanti all'avvio, front-end piccoli. Il collaudo (#13) e le dimensioni dell'inventario servono anche a questo.</li>
+</ul>
+<h3 id="r8-servizi-tra-microprogetti">R8 Servizi tra microprogetti</h3>
+<p><strong>In breve</strong>: un microprogetto che vuole usare la form o la funzione di un altro <strong>non la copia</strong>: <strong>apre l'altro microprogetto come programma separato</strong> e gli passa un parametro (di solito il percorso del proprio database). Il servizio resta in un solo posto, nel suo proprietario (R1), e tutti lo usano.</p>
+<p><strong>Esempio</strong>: mi trovo in <strong>DF13</strong> e voglio vedere tabelle, query, form, moduli e collegamenti di DF13 con la form di navigazione di <strong>TB99</strong> (<code>Msys_TB99_LINK_FrmM02_GE_LINK</code>), senza importare in DF13 nessun oggetto di TB99.</p>
+<pre><code>  CLIENTE  (es. DF13)                                PROPRIETARIO DEL SERVIZIO  (es. TB99)
+  pulsante &quot;NAVIGA&quot;                                  MSys_TB99_LINK.mdb
+     |  apre un secondo Access con                       |  all&#x27;avvio legge il parametro: Command()
+     |  msaccess.exe &lt;TB99.mdb&gt; /cmd &lt;DF13.mdb&gt;  ------&gt; |  apre DF13 in SOLA LETTURA (DAO)
+     |                                                   |  mostra la form di navigazione su DF13
+  DF13 resta com&#x27;e&#x27;: nessun oggetto copiato             chiudendo TB99 si torna a DF13</code></pre>
+<p><strong>Codice nel cliente</strong> (poche righe, oppure il metodo <code>ApriServizio</code> di una classe TB12 quando ci sara'):</p>
+<pre><code>Private Sub cmdNaviga_Click()
+    Dim tb99 As String
+    tb99 = CurrentProject.Path &amp; &quot;\..\..\MSys_TB99_LINK\MDB\MSys_TB99_LINK.mdb&quot;   &#x27; percorso RELATIVO (casa e ufficio)
+    If Len(Dir$(tb99)) = 0 Then MsgBox &quot;Servizio TB99 non trovato: &quot; &amp; tb99, vbExclamation: Exit Sub   &#x27; R5
+    Shell &quot;&quot;&quot;&quot; &amp; SysCmd(acSysCmdAccessDir) &amp; &quot;MSACCESS.EXE&quot;&quot; &quot;&quot;&quot; &amp; tb99 &amp; &quot;&quot;&quot; /cmd &quot;&quot;&quot; &amp; CurrentProject.FullName &amp; &quot;&quot;&quot;&quot;, vbNormalFocus
+End Sub</code></pre>
+<p><strong>Nel proprietario</strong>: all'avvio legge <code>Command()</code>; se contiene il percorso di un database, apre la form del servizio su quel database, <strong>solo in lettura</strong>; se e' vuoto si comporta come sempre.</p>
+<p><strong>Regole</strong></p>
+<ol>
+<li class="l0"><strong>Niente copie</strong>: form, query e moduli del servizio restano solo nel proprietario. Migliorando il servizio, tutti i clienti hanno subito la versione nuova.</li>
+<li class="l0"><strong>Niente riferimenti VBA</strong> a un altro database (R2): se il proprietario manca, il cliente compila e funziona lo stesso; il pulsante lo segnala con un messaggio (R5).</li>
+<li class="l0"><strong>Percorso relativo</strong> dalla cartella del cliente (<code>..\..\&lt;microprogetto&gt;\MDB\...</code>): uguale a casa e in ufficio.</li>
+<li class="l0"><strong>Sola lettura</strong>: il servizio legge il database del cliente ma non lo modifica. Per modificare si va nel proprietario.</li>
+<li class="l0"><strong>Un parametro solo</strong>, semplice: il percorso del database del cliente (eventualmente <code>percorso|opzione</code>).</li>
+<li class="l0"><strong>Memoria</strong>: sono due Access aperti insieme (in ufficio circa 150-250 MB in piu'): chiudere il servizio quando si e' finito.</li>
+<li class="l0">Ogni servizio offerto e' nel <strong>catalogo dei servizi</strong> (<a href="#01d-servizi-tra-microprogetti-come-si-offrono-e-come-si-usano">#01d</a>) e descritto nel master plan del proprietario.</li>
+</ol>
+<p><strong>Perche' non le alternative</strong>: il riferimento VBA a un altro .mdb come libreria blocca la compilazione del cliente se il file manca o si sposta (R2); una classe copiata nel cliente non puo' portarsi dietro una form, quindi si finirebbe per copiare anche la form (R1).</p>
+<h3 id="lista-di-controllo-prima-di-modificare-un-microprogetto">Lista di controllo prima di modificare un microprogetto</h3>
+<ol>
+<li class="l0">La modifica rispetta R1-R9? Se no: prima si decide qui l'eccezione o la nuova regola.</li>
+<li class="l0">Chi usa gli oggetti che cambio? (inventario, catalogo TB99, clienti di TB12)</li>
+<li class="l0">Copia di sicurezza del database (<code>MDB\BACKUP_CLAUDE_*</code>).</li>
+<li class="l0">Modifica, poi compilazione e test.</li>
+<li class="l0">Aggiorno il master plan del microprogetto e, se cambia una regola o lo stato, questo master plan (#10, #11, #12).</li>
+</ol>
+<h3 id="r9-operazioni-collettive">R9 Operazioni collettive</h3>
+<p>Le operazioni che lavorano su piu' microprogetti insieme (pull, push, manifest, master plan, salvataggi) stanno in <strong>un solo menu</strong>, <code>MSYS_GESTIONE_ATTIVITA.bat</code>, e sono descritte in <a href="MSYS_06_OPERAZIONI_COLLETTIVE.html">MSYS_06</a>: cosa fa ogni voce, dove scrive, cosa richiede.</p>
+<ul>
+<li class="l0">Un nuovo bat collettivo si aggiunge a MSYS_06 e al menu <strong>nello stesso momento</strong>; senza descrizione non si usa.</li>
+<li class="l0">Nessuna operazione collettiva forza git, sovrascrive o cancella archivi: pull solo <code>--ff-only</code>, push solo con <code>SI</code>, salvataggi solo aggiuntivi.</li>
+<li class="l0">All'ufficio solo lettura e pull (R7): niente push e niente salvataggi di sviluppo.</li>
+</ul>
+<p><strong>Why:</strong> a fine 2026 le operazioni collettive erano sparse tra radice MSYS e <code>STRUMENTI\</code> e non si sapeva cosa facessero senza leggere lo script.</p>
+<h2 id="01c-workflow-procedure-e-cartelle">01c Workflow: procedure e cartelle</h2>
+<h3 id="w1-ciclo-casa-github-ufficio">W1 Ciclo casa -&gt; GitHub -&gt; ufficio</h3>
+<pre><code>  CASA (sviluppo)                                GITHUB                     UFFICIO (uso, 4 GB)
+  1. git pull del microprogetto                  un repository              1. git pull (GitHub prevale)
+  2. lista di controllo #01b                     per microprogetto          2. uso dei progetti
+  3. backup MDB\BACKUP_CLAUDE_*                                             3. niente modifiche, niente commit
+  4. modifica  -&gt;  compilazione  -&gt;  test
+  5. COLLAUDO_MSYS.bat  (tutto OK?)
+  6. aggiorno master plan (micro + generale #12)
+  7. git_STATUS+PULL+ADD+COMMIT+PUSH.BAT   ----&gt;  push  ----&gt;</code></pre>
+<h3 id="w2-modifica-di-un-microprogetto">W2 Modifica di un microprogetto</h3>
+<div class="tab"><table><thead><tr><th>Passo</th><th>Cosa</th><th>Dove</th></tr></thead><tbody>
+<tr><td>1</td><td>leggere le regole R1-R8 e il master plan del microprogetto</td><td>questo documento #01b; <code>&lt;microprogetto&gt;\MASTER_PLAN\</code></td></tr>
+<tr><td>2</td><td>chi usa gli oggetti che cambio? (altri microprogetti, catalogo TB99, clienti di TB12)</td><td><a href="MSYS_05_STRUTTURA_E_COLLEGAMENTI.html">MSYS_05</a>, <a href="MSYS_01_INVENTARIO.html">MSYS_01</a></td></tr>
+<tr><td>3</td><td>copia di sicurezza del database + testo degli oggetti toccati</td><td><code>&lt;microprogetto&gt;\MDB\BACKUP_CLAUDE_&lt;data&gt;_&lt;motivo&gt;\</code></td></tr>
+<tr><td>4</td><td>modifica nel database <strong>proprietario</strong> (R1)</td><td><code>&lt;microprogetto&gt;\MDB\</code></td></tr>
+<tr><td>5</td><td>compilazione (Debug &gt; Compila) e test</td><td><code>&lt;microprogetto&gt;\MDB\Logs\</code></td></tr>
+<tr><td>6</td><td>trasferimento ai microprogetti che usano l'oggetto (R3)</td><td>TB30</td></tr>
+<tr><td>7</td><td>collaudo di tutto MSYS</td><td><code>COLLAUDO_MSYS.bat</code> -&gt; <a href="MSYS_03_COLLAUDO.html">MSYS_03</a></td></tr>
+<tr><td>8</td><td>aggiornare il master plan del microprogetto e qui #10, #11, #12</td><td><code>.md</code> -&gt; <code>GENERA_HTML.bat</code> / <code>GENERA_MASTER_PLAN.bat</code></td></tr>
+</tbody></table></div>
+<h3 id="w3-nuovo-microprogetto">W3 Nuovo microprogetto</h3>
+<ol>
+<li class="l0">Decidere qui il codice e il compito (riga nella mappa #04) e il livello (#02).</li>
+<li class="l0">Copiare la cartella modello <code>MSys_DF00</code> con il nuovo nome; rinominare <code>MSys_&lt;COD&gt;.mdb</code> e <code>GE_MSys_&lt;COD&gt;.mdb</code>.</li>
+<li class="l0">Creare <code>MASTER_PLAN\MSys_&lt;COD&gt;_00_MASTER_PLAN.md</code> con il link al livello superiore (R6) e il pulsante MASTER PLAN.</li>
+<li class="l0">Collegare le tabelle <strong>solo dentro MSYS</strong>; aggiungere i collegamenti in TB99 con la riga nel catalogo.</li>
+<li class="l0">Creare il repository GitHub (<code>git_CREATE_GITHUB.BAT</code>), collaudo, aggiornamento #12.</li>
+</ol>
+<h3 id="w4-classi-tb12-verso-i-macroprogetti-clienti">W4 Classi TB12 verso i macroprogetti clienti</h3>
+<p>TB12 (proprietario, test <code>TEST_TUTTI</code>) -&gt; esportazione in <code>OBJECT\CLASSI\</code> -&gt; <strong>TB30</strong> copia le classi nel cliente -&gt; controllo <code>VERSIONE</code> -&gt; compilazione nel cliente. Solo classi, mai form o query (#01 "MSYS lavora da solo").</p>
+<h3 id="w5-cartelle-delle-procedure">W5 Cartelle delle procedure</h3>
+<div class="tab"><table><thead><tr><th>Cartella / file</th><th>Livello</th><th>A cosa serve</th></tr></thead><tbody>
+<tr><td><code>00_PROGETTO_MASTER_PLAN\MSys_DEF_MSYS_PROJECT\MASTER_PLAN\</code></td><td>0</td><td>master plan generale (<code>.md</code> sorgente, <code>.html</code> generato)</td></tr>
+<tr><td><code>00_PROGETTO_MASTER_PLAN\MSys_DEF_MSYS_PROJECT\STRUMENTI\</code></td><td>0</td><td><code>collaudo_msys.ps1</code>, <code>collegamenti_vecchi.ps1</code>, <code>struttura_msys.ps1</code>, <code>inventario_msys.ps1</code>, <code>genera_master_plan.py</code></td></tr>
+<tr><td><code>00_PROGETTO_MASTER_PLAN\MSys_DEF_MSYS_PROJECT\DATI\</code></td><td>0</td><td>risultati in json (inventario, collaudo)</td></tr>
+<tr><td><code>COLLAUDO_MSYS.bat</code>, <code>GENERA_MASTER_PLAN.bat</code></td><td>0</td><td>lanciano gli strumenti (con Access chiuso)</td></tr>
+<tr><td><code>&lt;microprogetto&gt;\MASTER_PLAN\STRUMENTI\</code></td><td>2</td><td><code>GENERA_HTML.bat</code> + <code>md2html.py</code> del master plan del microprogetto</td></tr>
+<tr><td><code>&lt;microprogetto&gt;\MDB\BACKUP_CLAUDE_*</code></td><td>2</td><td>copie di sicurezza prima di ogni modifica (escluse da git)</td></tr>
+<tr><td><code>&lt;microprogetto&gt;\git_*.BAT</code></td><td>2</td><td>salvataggio su GitHub</td></tr>
+</tbody></table></div>
+<h2 id="01d-servizi-tra-microprogetti-come-si-offrono-e-come-si-usano">01d Servizi tra microprogetti: come si offrono e come si usano</h2>
+<p>Ogni microprogetto e' <strong>proprietario</strong> di qualcosa (dati, classi, form, funzioni) e <strong>cliente</strong> degli altri. Questa sezione e' la guida unica: i master plan dei microprogetti la richiamano, non la ripetono.</p>
+<h3 id="i-tre-modi-per-usare-qualcosa-di-un-altro-microprogetto">I tre modi per usare qualcosa di un altro microprogetto</h3>
+<div class="tab"><table><thead><tr><th>Cosa mi serve</th><th>Modo</th><th>Come</th><th>Regola</th></tr></thead><tbody>
+<tr><td><strong>i suoi dati</strong> (una tabella)</td><td><strong>A - collegare</strong></td><td>tabella collegata al back-end del proprietario, <strong>dentro MSYS</strong>, con la riga nel catalogo TB99</td><td>R3, #06</td></tr>
+<tr><td><strong>una funzione di base</strong> (log, file, database, controlli)</td><td><strong>B - classe TB12</strong></td><td>le classi <code>MSys_TB12_Cls*</code> arrivano copiate da TB30; si usano con <code>Dim x As New MSys_TB12_Cls02_FILE</code></td><td>R3, R4</td></tr>
+<tr><td><strong>una sua form o un suo lavoro completo</strong> (navigare, importare, stampare...)</td><td><strong>C - servizio</strong></td><td>si apre il proprietario come programma separato con un parametro, in sola lettura</td><td>R8</td></tr>
+</tbody></table></div>
+<p>Mai: copiare form, query o moduli di un altro microprogetto (R1); riferimento VBA a un altro .mdb (R2).</p>
+<h3 id="il-cliente-come-uso-un-servizio-modo-c">Il cliente: come uso un servizio (modo C)</h3>
+<ol>
+<li class="l0">Cerco il servizio nel <strong>catalogo</strong> qui sotto (nome, proprietario, parametro).</li>
+<li class="l0">Nella mia form metto un pulsante con il codice di R8 (percorso <strong>relativo</strong> al proprietario, controllo che esista, <code>Shell</code> con <code>/cmd &lt;parametro&gt;</code>). Oppure, quando ci sara', il metodo <code>ApriServizio</code> della classe TB12.</li>
+<li class="l0">Il servizio si apre in una seconda finestra di Access; quando ho finito lo chiudo e torno al mio microprogetto.</li>
+<li class="l0">Se il servizio deve <strong>restituirmi un risultato</strong>, lo scrive in un file di testo o in una tabella che il cliente ha collegato (es. <code>&lt;cartella del cliente&gt;\Logs\&lt;servizio&gt;_risultato.txt</code>): il servizio non modifica gli oggetti del cliente.</li>
+<li class="l0">Nel mio master plan scrivo una riga "Usa il servizio X di Y" con il link alla voce del catalogo.</li>
+</ol>
+<h3 id="il-proprietario-come-offro-un-servizio">Il proprietario: come offro un servizio</h3>
+<ol>
+<li class="l0">Il servizio e' una form (o una procedura) del proprietario che sa lavorare <strong>su un database ricevuto come parametro</strong>.</li>
+<li class="l0">All'avvio il proprietario legge <code>Command()</code>: se e' vuoto si apre come sempre; se contiene un percorso apre il servizio su quel database, <strong>in sola lettura</strong> (DAO <code>OpenDatabase(percorso, False, True)</code>).</li>
+<li class="l0">Controlla il parametro (R5): il file esiste? e' un database MSYS? Se no, messaggio chiaro e nessun errore VBA.</li>
+<li class="l0">Scrive nel proprio log (<code>Cls01_LOG</code>) chi lo ha chiamato e con quale parametro.</li>
+<li class="l0">Aggiunge una riga al <strong>catalogo</strong> qui sotto e descrive il servizio nel proprio master plan (sezione "Servizio offerto agli altri microprogetti (R8)").</li>
+<li class="l0">Collaudo: il servizio si prova da almeno un cliente, a casa, prima del push.</li>
+</ol>
+<h3 id="catalogo-dei-servizi-e-di-cio-che-ogni-proprietario-mette-a-disposizione">Catalogo dei servizi e di cio' che ogni proprietario mette a disposizione</h3>
+<div class="tab"><table><thead><tr><th>Proprietario</th><th>Cosa offre</th><th>Modo</th><th>Come si usa</th><th>Stato</th></tr></thead><tbody>
+<tr><td><strong>TB99</strong> <code>MSys_TB99_LINK</code></td><td>navigazione di un microprogetto: tabelle, query, form, moduli, collegamenti (form <code>Msys_TB99_LINK_FrmM02_GE_LINK</code>)</td><td>C</td><td>pulsante R8 con parametro = percorso del proprio database</td><td>da realizzare</td></tr>
+<tr><td><strong>TB99</strong></td><td>i collegamenti a tutte le tabelle di tutti i microprogetti e il catalogo <code>Msys_TB99_LINK</code></td><td>A</td><td>si collega da TB99 la tabella che serve</td><td>attivo</td></tr>
+<tr><td><strong>TB12</strong> <code>Msys_TB12_FILES</code></td><td>classi LOG, FILE, DATABASE, OGGETTI, controlli prima dell'uso (<code>cls05</code>)</td><td>B</td><td>arrivano copiate da TB30; <code>New MSys_TB12_Cls..</code></td><td>attivo (riordino in corso)</td></tr>
+<tr><td><strong>TB30</strong> <code>Msys_TB30_UTIL</code></td><td>trasferimento di oggetti tra database (A -&gt; B)</td><td>C</td><td>da trasformare in servizio con parametro (oggi si apre a mano)</td><td>in ricostruzione</td></tr>
+<tr><td><strong>TB40</strong> <code>MSys_TB40_PROG</code></td><td>progetti e pagine della form master</td><td>A</td><td>tabelle collegate (<code>MSys_TB40_Tb01_PROGETTI</code>, <code>Tb02_PAGINE</code>)</td><td>attivo</td></tr>
+<tr><td><strong>DF11</strong> <code>MSys_DF11</code></td><td>codici di progetto</td><td>A</td><td>tabelle collegate</td><td>attivo</td></tr>
+<tr><td><strong>DF13</strong> <code>MSys_DF13</code></td><td>DLL del progetto</td><td>A</td><td>tabelle collegate</td><td>attivo</td></tr>
+<tr><td><strong>ATTIVA_GEST</strong> (livello 1)</td><td>form master che carica le sottoform di tutti i microprogetti</td><td>-</td><td>e' l'applicazione che usa gli altri; non offre servizi</td><td>attivo</td></tr>
+</tbody></table></div>
+<h2 id="02-struttura-cartella-master-e-microprogetti">02 Struttura: cartella MASTER e microprogetti</h2>
+<h3 id="livelli-top-down-06-12-2026">Livelli TOP DOWN (06/12/2026)</h3>
+<p>MSYS si legge e si costruisce <strong>dall'alto verso il basso</strong>. Ogni livello segue le regole di quello sopra.</p>
+<div class="tab"><table><thead><tr><th>Livello</th><th>Cartella</th><th>Ruolo</th></tr></thead><tbody>
+<tr><td><strong>0</strong></td><td><code>00_PROGETTO_MASTER_PLAN\MSys_DEF_MSYS_PROJECT\</code></td><td><strong>master plan generale</strong>: le regole di programmazione valide per TUTTI i microprogetti (#01, #01b), la mappa, il piano, il collaudo. Non contiene database di lavoro.</td></tr>
+<tr><td><strong>1</strong></td><td><code>MSYS_ATTIVA_GEST\</code></td><td><strong>applicazione MASTER</strong>: la form master <code>AA_MSys_FORM_M01_GESTIONE_OGGETTI_MASTER</code>, che gestisce tutti i microprogetti e carica le loro sottoform in automatico. Collega le tabelle dei microprogetti e ne usa gli oggetti.</td></tr>
+<tr><td><strong>2</strong></td><td><code>MSys_DFnn\</code>, <code>MSys_TBnn_&lt;NOME&gt;\</code>, <code>MSys_TREEVIEW\</code></td><td><strong>microprogetti</strong>: ognuno con una responsabilita' (#04), un back-end e un front-end; sono proprietari dei loro oggetti (R1).</td></tr>
+</tbody></table></div>
+<h3 id="cartelle-di-servizio-della-cartella-madre">Cartelle di servizio della cartella madre</h3>
+<p>Accanto ai livelli numerati la cartella madre <code>MSYS\</code> ha tre cartelle di servizio. Nessuna contiene microprogetti.</p>
+<div class="tab"><table><thead><tr><th>Cartella</th><th>Cosa contiene</th><th>Come si attiva</th></tr></thead><tbody>
+<tr><td><code>05_HASH\</code></td><td>repository <code>MSYS_HASH</code>: manifest SHA-256 del codice puro e script del confronto (#14)</td><td>dal navigatore, voci <code>G</code> poi <code>F</code> (manifesti) e voce <code>M</code> (microprogetti)</td></tr>
+<tr><td><code>06_SALVATAGGI\</code></td><td>archivi 7z per microprogetto e log, fuori da GitHub</td><td>dal navigatore, voce <code>S</code> (salvataggi)</td></tr>
+<tr><td><code>08_BAT\</code></td><td><strong>tutti i bat e gli script di avvio della cartella madre</strong>, tranne il navigatore (vedi sotto)</td><td>non si lancia direttamente: si usa il navigatore</td></tr>
+</tbody></table></div>
+<p><strong>Il navigatore.</strong> Nella cartella madre c'e' un solo bat, <strong><code>MSYS_GESTIONE_ATTIVITA.bat</code></strong>. E' l'unico punto di ingresso per tutte le attivita' di MSYS: master plan (<code>M</code>), git collettivo (<code>G</code>), salvataggi (<code>S</code>), profili Windows Terminal (<code>R</code>) e istruzioni d'uso (<code>I</code>). Ogni voce apre un sottomenu, e <code>0</code> torna al livello sopra. I bat in <code>08_BAT</code> sono richiamati dal navigatore con percorso relativo alla cartella madre; i bat in <code>08_BAT</code> calcolano la radice con <code>%~dp0..</code>.</p>
+<p><strong>Perche' cosi'.</strong> La cartella madre resta leggibile: un bat per l'uso, tutti gli altri raggruppati per la manutenzione. Un bat nuovo va in <code>08_BAT</code>, con la voce nel navigatore e la descrizione in <a href="MSYS_06_OPERAZIONI_COLLETTIVE.html">MSYS_06</a> nello stesso momento (R9).</p>
+<p><strong>Nella cartella madre restano</strong> il navigatore, il progetto Sublime (<code>Project_MSYS_*.sublime-*</code>) con il suo README (<code>REAME_MSYS_PROJECT.MD</code>) e le cartelle numerate.</p>
+<pre><code>  livello 0   00_PROGETTO_MASTER_PLAN\MSys_DEF_MSYS_PROJECT   regole generali (questo documento)
+                         |
+  livello 1   MSYS_ATTIVA_GEST                form master AA_MSys_FORM_M01_GESTIONE_OGGETTI_MASTER
+                         |                    (carica le sottoform dei microprogetti)
+                         v
+  livello 2   DF01 .. DF14   TB01 .. TB99   TREEVIEW      microprogetti</code></pre>
+<h3 id="la-form-master-aa-msys-form-m01-gestione-oggetti-master-livello-1">La form master <code>AA_MSys_FORM_M01_GESTIONE_OGGETTI_MASTER</code> (livello 1)</h3>
+<p>La form master gestisce tutti i microprogetti: ha 12 pagine e <strong>carica in automatico</strong> le sottoform del progetto scelto, leggendo progetti e pagine <strong>solo</strong> da <code>MSys_TB40_PROG</code> (dal 06/12/2026), con il controllo preventivo delle form (R5). <strong>Dettaglio</strong> (funzionamento, tabelle, sei passi di un oggetto, nomi): <a href="../../../01_FORM_MASTER/MSys_DEF_FORM_MASTER/OBJECT/MASTER_PLAN/Master%20Plan%20MSys.html">master plan di livello 1</a>. Estensione ai clienti con la classe <code>MSys_TB12_Cls06_FORM_MASTER</code>: vedi #11.</p>
+<h3 id="cartelle">Cartelle</h3>
+<pre><code>MSYS\                                  cartella principale MASTER
+  00_PROGETTO_MASTER_PLAN\MSys_DEF_MSYS_PROJECT\       master plan, definizioni, inventario (questa cartella)
+  MSys_DFnn\                           microprogetti di DEFINIZIONE
+  MSys_TBnn_&lt;NOME&gt;\                    microprogetti di ARCHIVIO / SERVIZIO
+  MSYS_ATTIVA_GEST\                    applicazione MASTER, livello 1 (form master di tutti i microprogetti)</code></pre>
+<p>Dentro ogni microprogetto:</p>
+<pre><code>&lt;microprogetto&gt;\
+  MDB\         MSys_&lt;COD&gt;.mdb (back-end: solo tabelle)  +  GE_MSys_&lt;COD&gt;.mdb (front-end: oggetti)
+  OBJECT\      oggetti esportati in testo (CLASSI, FORMS, TABLES, HTML con gli help)
+  MASTER_PLAN\ piano del microprogetto (facoltativo)
+  README_*.md  cosa fa il microprogetto
+  git_*.BAT    salvataggio su GitHub (un repository per microprogetto)</code></pre>
+<h2 id="02b-regole-di-programmazione-e-i-4-livelli-di-codice">02b Regole di programmazione e i 4 livelli di codice</h2>
+<p>Le regole complete stanno in <a href="MSYS_00_REGOLE_CODIFICA.html">Regole di codifica</a>. Qui il riassunto operativo, con gli esempi.</p>
+<h3 id="regole-d-oro">Regole d'oro</h3>
+<ol>
+<li class="l0"><strong>Ogni oggetto appartiene a un progetto e a un microprogetto</strong>: il nome lo dice sempre.</li>
+<li class="l0"><strong>Un solo schema di nome</strong>: <code>&lt;PROGETTO&gt;_&lt;MICRO&gt;_T&lt;NN&gt;&lt;TIPO&gt;_&lt;RUOLO&gt;&lt;NN&gt;_&lt;NOME&gt;</code>, massimo 64 caratteri.</li>
+<li class="l0"><strong>Il codice vive in testo</strong> dentro <code>OBJECT\</code> (solo <code>.cls .bas .frm .md .bat .ps1</code>). <code>.mdb</code>, <code>LOGS\</code>, <code>BACKUP_*</code> e <code>.ldb</code> restano fuori dal versionamento e dall'hash.</li>
+<li class="l0"><strong>Ogni oggetto ha la Description</strong>: nome esteso e attività. Il master plan del microprogetto si genera dal database, non si scrive a mano.</li>
+<li class="l0"><strong>Le dipendenze vanno in una sola direzione</strong> (R2), i dati si collegano e il codice si trasferisce (R3).</li>
+</ol>
+<h3 id="i-4-livelli">I 4 livelli</h3>
+<div class="tab"><table><thead><tr><th>Livello</th><th>Che cosa è</th><th>Dove sta oggi</th><th>Esempio</th></tr></thead><tbody>
+<tr><td><strong>1 - Base</strong></td><td>regole, albero, master plan generale</td><td><code>00_PROGETTO_MASTER_PLAN\MSys_DEF_MSYS_PROJECT</code> (il <code>MSys_BASE_DEF_PROJECT</code> è in preparazione per le regole di costruzione)</td><td><code>MSYS_00_REGOLE_CODIFICA.md</code></td></tr>
+<tr><td><strong>2 - Progetto</strong></td><td>cartelle di gruppo e di servizio</td><td><code>01_FORM_MASTER</code>, <code>02_MODELLO_DF</code>, <code>03_ARCHIVI_TB</code>, <code>04_TREEVIEW</code>, <code>05_HASH</code>, <code>06_SALVATAGGI</code>, <code>08_BAT</code> (bat, attivati dal solo navigatore della cartella madre)</td><td><code>02_MODELLO_DF\MSys_DF14</code></td></tr>
+<tr><td><strong>3 - Microprogetto</strong></td><td>cartella con database, codice e master plan</td><td>dentro il livello 2</td><td><code>MSys_DF14\MDB\MSys_DF14.mdb</code>, <code>MSys_DF14\OBJECT\MASTER_PLAN\</code></td></tr>
+<tr><td><strong>4 - Oggetti</strong></td><td>tabelle, query, form, report, moduli, classi</td><td>dentro il database del microprogetto</td><td><code>Msys_DF14_Tbl01_DLL</code>, <code>Msys_DF14_Frm01_M01_GESTIONE_DLL</code></td></tr>
+</tbody></table></div>
+<h3 id="lettura-di-un-nome-livello-4">Lettura di un nome (livello 4)</h3>
+<p>Esempio: <code>MSY_TB30_T01FRM_M01_LAVORI</code></p>
+<div class="tab"><table><thead><tr><th>Parte</th><th>Valore</th><th>Significato</th></tr></thead><tbody>
+<tr><td><code>MSY</code></td><td>progetto</td><td>progetto MSYS</td></tr>
+<tr><td><code>TB30</code></td><td>microprogetto</td><td>archivio TB30</td></tr>
+<tr><td><code>T01</code></td><td>tabella di riferimento</td><td>tabella 1 del microprogetto</td></tr>
+<tr><td><code>FRM</code></td><td>tipo</td><td>form</td></tr>
+<tr><td><code>M01</code></td><td>ruolo e progressivo</td><td>master, numero 1</td></tr>
+<tr><td><code>LAVORI</code></td><td>nome</td><td>la form dei lavori</td></tr>
+</tbody></table></div>
+<p>Altri esempi dello stesso schema: <code>MSY_TB30_T01SEL_G01_MASTER</code> (query di selezione), <code>MSY_TB30_T01FRM_S01_ELENCO</code> (sottoform), <code>MSY_TB30_T01RPT_M01_STAMPA</code> (report master).</p>
+<p>Per le tabelle: <code>Msys_&lt;MICRO&gt;_Tbl&lt;NN&gt;_&lt;NOME&gt;</code>, per esempio <code>Msys_DF14_Tbl01_DLL</code>.</p>
+<div class="nota"><strong>Da adeguare</strong>: <code>MSys_DF14</code> usa ancora i nomi del periodo precedente. Il riallineamento allo schema sopra (per esempio <code>MSY_DF14_T01FRM_S01_ELENCO</code>) va fatto quando si toccano quegli oggetti, con la tabella di corrispondenza.</div>
+<hr>
+<h2 id="03-definizioni">03 Definizioni</h2>
+<div class="tab"><table><thead><tr><th>Termine</th><th>Significato</th></tr></thead><tbody>
+<tr><td><strong>Progetto MASTER</strong></td><td>tutto MSYS: la cartella principale che governa i microprogetti. Chiave di estrazione <code>MSys_*</code></td></tr>
+<tr><td><strong>Microprogetto</strong></td><td>una sottocartella con un codice (<code>DF11</code>, <code>TB40</code>), un compito, un back-end e un front-end. Chiave <code>MSys_&lt;COD&gt;_*</code></td></tr>
+<tr><td><strong>Definizione (DF)</strong></td><td>microprogetto con valori stabili che descrivono il sistema (comandi, tipi di oggetto, codici progetto, DLL...)</td></tr>
+<tr><td><strong>Archivio (TB)</strong></td><td>microprogetto con dati che cambiano durante il lavoro; la copia di lavoro ha suffisso <code>_TMP</code></td></tr>
+<tr><td><strong>Back-end</strong></td><td><code>MSys_&lt;COD&gt;.mdb</code>: solo tabelle, il file da proteggere</td></tr>
+<tr><td><strong>Front-end</strong></td><td><code>GE_MSys_&lt;COD&gt;.mdb</code>: collegamenti, query, form, report, moduli; si puo' ricostruire</td></tr>
+<tr><td><strong>Applicazione MASTER</strong></td><td><code>MSYS_ATTIVA_GEST_OGGETTI.mdb</code>: collega le tabelle di tutti i microprogetti e contiene gli oggetti importati</td></tr>
+<tr><td><strong>Progetto specifico</strong></td><td>un progetto di un altro argomento (lavori pubblici, banca...) costruito con le regole MSYS</td></tr>
+<tr><td><strong>Soggetto principale / terzo</strong></td><td>chi esegue un trasferimento: il microprogetto che opera su se stesso (principale) o che opera per conto di altri (terzo)</td></tr>
+</tbody></table></div>
+<h2 id="04-mappa-dei-microprogetti">04 Mappa dei microprogetti</h2>
+<p>Questa tabella e' la <strong>fonte unica dei compiti</strong>: la struttura navigabile delle cartelle (<a href="MSYS_05_STRUTTURA_E_COLLEGAMENTI.html">MSYS_05</a>) legge da qui l'attivita' di ogni cartella.</p>
+<div class="tab"><table><thead><tr><th>Codice</th><th>Cartella</th><th>Compito</th><th>Stato</th></tr></thead><tbody>
+<tr><td>L0</td><td><a class="micro" href="MSYS_00_MASTER_PLAN.html" target="_blank" rel="noopener">00_PROGETTO_MASTER_PLAN\MSys_DEF_MSYS_PROJECT</a></td><td><strong>livello 0 - master plan generale</strong>: regole di programmazione di tutti i microprogetti, mappa, piano, collaudo, struttura</td><td>attivo</td></tr>
+<tr><td>L1</td><td><code>MSYS_ATTIVA_GEST</code></td><td><strong>livello 1 - applicazione MASTER</strong>: form master <code>AA_MSys_FORM_M01_GESTIONE_OGGETTI_MASTER</code> che carica le sottoform di tutti i microprogetti (progetti e pagine da TB40)</td><td>attivo</td></tr>
+<tr><td>DF00</td><td><code>MSys_DF00</code></td><td><strong>modello base</strong> da copiare per un nuovo microprogetto</td><td>attivo</td></tr>
+<tr><td>DF01</td><td><code>MSys_DF01</code></td><td><strong>comandi e menu</strong></td><td>attivo</td></tr>
+<tr><td>DF02</td><td><code>MSys_DF02</code></td><td><strong>tipi di oggetto</strong> (FORM, QUERY, TABELLE...)</td><td>attivo</td></tr>
+<tr><td>DF03</td><td><code>MSys_DF03</code></td><td><strong>quote</strong></td><td>da definire</td></tr>
+<tr><td>DF04</td><td><code>MSys_DF04</code></td><td>utile</td><td>da definire</td></tr>
+<tr><td>DF05</td><td><code>MSys_DF05</code></td><td>(nei vecchi README: attributi della tabella)</td><td><strong>da decidere</strong>, vedi #11</td></tr>
+<tr><td>DF06</td><td><code>MSys_DF06</code></td><td><strong>attributi della tabella</strong></td><td>senza database</td></tr>
+<tr><td>DF10</td><td><code>MSys_DF10</code></td><td>utile</td><td>da definire, senza database</td></tr>
+<tr><td>DF11</td><td><code>MSys_DF11</code></td><td><strong>codici di progetto</strong></td><td>attivo</td></tr>
+<tr><td>DF12</td><td><code>MSys_DF12</code></td><td>utile</td><td>da definire</td></tr>
+<tr><td>DF13</td><td><code>MSys_DF13</code></td><td><strong>DLL del progetto</strong>: tabelle <code>Msys_DF13_DLL_PROGETTO</code>, <code>Msys_DF14_DLL_LIBRERIE</code>, <code>Msys_DLL_LIBRERIE</code>; moduli <code>MSys_DF13_Mdl01/Mdl04</code></td><td>attivo</td></tr>
+<tr><td>DF14</td><td><code>MSys_DF14</code></td><td>utile</td><td>da definire, senza database</td></tr>
+<tr><td>TB01</td><td><code>MSys_TB01_PROGETTI</code></td><td>progetti, tipi oggetti (TB02) ed elenco oggetti (TB03)</td><td>attivo</td></tr>
+<tr><td>TB06</td><td><code>MSys_TB06_MENU</code></td><td>menu: voci (TB06), funzioni (TB07), oggetti (TB08)</td><td>attivo</td></tr>
+<tr><td>TB12</td><td><code>Msys_TB12_FILES</code></td><td><strong>base comune</strong>: libreria di classi (LOG, FILE, DATABASE, OGGETTI, controlli prima dell'uso <code>cls05</code>) da trasferire ai clienti (R3, R4); moduli interni (test, help, duplicati); form GESTIONI, registro servizi, help</td><td>attivo</td></tr>
+<tr><td>TB30</td><td><code>Msys_TB30_UTIL</code></td><td><strong>utilita' di esportazione e importazione</strong> degli oggetti tra progetti (A -&gt; B), come soggetto principale o terzo</td><td>in ricostruzione</td></tr>
+<tr><td>TB40</td><td><code>MSys_TB40_PROG</code></td><td><strong>archivio dei progetti in lavorazione</strong> (progetti e pagine): <strong>unica</strong> fonte di progetti e pagine della form master; le vecchie 401, 402, 501, 502 sono cancellate (06/12/2026)</td><td>attivo, rinominato il 22/11/2026</td></tr>
+<tr><td>TB99</td><td><code>MSys_TB99_LINK</code></td><td><strong>tutti i collegamenti</strong> di tutti i microprogetti da DF01 a TB40_PROG + TREEVIEW</td><td>attivo, da completare</td></tr>
+<tr><td>—</td><td><code>MSys_TREEVIEW</code></td><td>treeview: ultimo microprogetto</td><td>attivo</td></tr>
+</tbody></table></div>
+<h2 id="05-trasferimento-degli-oggetti-esportazione-e-importazione">05 Trasferimento degli oggetti (esportazione e importazione)</h2>
+<p><strong>Regola (06/12/2026, R3):</strong> il trasferimento del codice e' compito di <strong>TB30</strong>. Per TB12 si trasferiscono le classi. Il modo 1 qui sotto (TB12 che si distribuisce da solo, copiando <strong>tutti</strong> gli oggetti <code>Msys_TB12*</code>) resta in uso finche' TB30 non sa farlo, poi va tolto.</p>
+<p>Ogni microprogetto, TB12 compreso, puo' essere trasferito in due modi:</p>
+<ol>
+<li class="l0"><strong>da TB12</strong> (transitorio) (<code>SERVIZI_Distribuisci_pf</code>, pulsante DISTRIBUISCI): TB12 cancella nella destinazione ogni oggetto <code>Msys_TB12*</code> e lo ricopia, poi ricollega le tabelle TB12. Casi speciali nella tabella <code>Msys_TB12_FILES_OGGETTI</code> (AZIONE = ELIMINA / INSTALLA / COLLEGA / ESCLUDI).</li>
+<li class="l0"><strong>da TB30 UTIL</strong>: motore generale di esportazione e importazione da un progetto A a un progetto B,</li>
+<li class="l1">come <strong>soggetto principale</strong>: opera dentro TB30 e sposta oggetti tra due database esterni;</li>
+<li class="l1">come <strong>terzo</strong>: le sue form/moduli vengono copiati per comodita' in altri microprogetti e operano li'.</li>
+</ol>
+<p>Regole:</p>
+<ul>
+<li class="l0">Gli oggetti di importazione/esportazione stanno in <strong>TB30</strong> con prefisso <code>MSys_TB30_</code>: <code>MSys_TB30_Frm21_IMPORTA_OGGETTI</code> (importazione da un database esterno, usa le classi TB12 e il catalogo TB99 collegato), <code>MSys_TB30_Frm21_UTILITA_ALTRI_PROGETTI</code>, <code>MSys_TB30_Frm21_frmProgressBar</code>, <code>MSys_TB30_Frm22_IMPORTA_CANCELLA_Oggetti_Modello(_MSYS)</code>, <code>MSys_TB30_Frm99_SERVIZI_TUTTI</code>. Dal 22/11/2026 anche le utilita' per i progetti esterni: <code>MSys_TB30_Frm22_CANCELLA_IMPORTA_*</code> (CIVILIA, GEST_MENU, LLPP_ATTI, Tb03/Tb04), <code>MSys_TB30_Frm22_ATTIVA_TUTTO</code>, <code>MSys_TB30_Frm22_GESTIONE_Oggetti_MSYS_new</code>, <code>MSys_TB30_Frm25_ESPORTA_*</code>.</li>
+<li class="l0">TB30 collega da TB99 le tabelle del catalogo <code>Msys_TB99_LINK</code> e <code>Msys_TB99_LINK_Object</code> (i dati restano in TB99).</li>
+<li class="l0">Negli altri progetti non ci sono piu' copie <code>UTILITA_Msys_*</code> di form e query (fase 3b); il codice progetto <code>UTILITA_Msys</code> nei dati di TB01/TB02/TB03/DF03 resta finche' non si sistema DF11.</li>
+<li class="l0"><strong>TB99 non esporta e non importa oggetti</strong>: usa la sua posizione solo per creare e ricostruire i collegamenti.</li>
+<li class="l0">Prima di ogni trasferimento: copia di sicurezza del database di destinazione.</li>
+</ul>
+<h2 id="06-collegamenti-tb99-link">06 Collegamenti (TB99_LINK)</h2>
+<ul>
+<li class="l0">TB99 contiene i collegamenti alle tabelle di <strong>tutti</strong> i microprogetti, da DF01 a TB40_PROG, piu' TREEVIEW.</li>
+<li class="l0">Il catalogo <code>Msys_TB99_LINK</code> registra per ogni tabella collegata: nome, database (<code>Database_s</code>), codice del microprogetto (<code>COD_SUB_PROGETTO_s</code> = codice breve, es. <code>MSys_TB40</code>, <code>MSys_TB06</code>, <code>MSys_TREEVIEW</code>).</li>
+<li class="l0">Ogni collegamento di TB99 deve avere la sua riga nel catalogo (controllo: nessun collegamento senza riga).</li>
+<li class="l0">Non si collegano le tabelle <code>Errori di incollamento</code> (tabelle di errore create da Access) ne' il modello DF00.</li>
+<li class="l0">La copertura attuale e i buchi (es. TREEVIEW non collegato) sono nell'<a href="MSYS_01_INVENTARIO.html">inventario</a>.</li>
+<li class="l0"><strong>I collegamenti vanno solo dentro MSYS</strong> (in ufficio esiste solo la cartella MSYS): quelli fuori sono in <a href="MSYS_04_COLLEGAMENTI_FUORI_MSYS.html">MSYS_04</a>; la mappa "chi prende tabelle da chi" e' in <a href="MSYS_05_STRUTTURA_E_COLLEGAMENTI.html#2-collegamenti-tra-microprogetti">MSYS_05</a>.</li>
+<li class="l0"><strong>TB99 come visore centrale</strong> (proposta del 06/12/2026, condivisa): la form <code>Msys_TB99_LINK_FrmM02_GE_LINK</code> oggi naviga i collegamenti del progetto corrente. Va estesa per <strong>navigare anche dentro gli altri microprogetti</strong> (TB01, TB02, ...): scelto un microprogetto, apre in <strong>sola lettura</strong> i suoi database (DAO) e mostra tabelle, query, form, moduli e collegamenti. Cosi' la form <strong>non si esporta</strong> negli altri microprogetti (niente copie, niente confusione, R1) e da un solo punto si ha il quadro di ogni microprogetto. Non modifica niente negli altri database: per modificare si va nel proprietario.</li>
+</ul>
+<h2 id="07-nomi-e-chiavi-di-estrazione-sintesi">07 Nomi e chiavi di estrazione (sintesi)</h2>
+<p>La grammatica completa e' nel master plan di <code>MSYS_ATTIVA_GEST</code>. Le regole principali:</p>
+<ul>
+<li class="l0">Prefisso sempre <code>MSys_</code> + codice del microprogetto di <strong>4 caratteri</strong> (<code>DF01</code>, <code>TB40</code>) + tipo e numeri + ruolo + descrizione: <code>MSys_DF01_Qry01_01_SEL_COMANDI_TUTTI</code>.</li>
+<li class="l0">La <strong>cartella</strong> e i <strong>database</strong> possono avere un nome descrittivo dopo il codice (<code>MSys_TB40_PROG</code>, <code>Msys_TB12_FILES</code>, <code>Msys_TB30_UTIL</code>); gli <strong>oggetti</strong> restano con la chiave a 4 caratteri (<code>MSys_TB40_Tb01_PROGETTI</code>), cosi' il filtro <code>MSys_TB40_*</code> continua a funzionare.</li>
+<li class="l0">Tipi: <code>Tb</code> tabella, <code>Qry</code> query, <code>Frm..._M</code> form principale, <code>Frm..._S</code> sottoform, <code>Rpt</code> report, <code>Mdl</code> modulo, <code>Cls</code> classe, <code>Mcr</code> macro.</li>
+<li class="l0">Ruoli delle query: <code>SEL INS UPD DEL GRP UNI XTB MAK</code>. Suffisso <code>_TMP</code> per i temporanei.</li>
+<li class="l0">Niente date o <code>_OLD</code> nei nomi degli oggetti in uso: le versioni stanno in git, le copie <code>*_OLD_*</code> sono escluse da git.</li>
+<li class="l0"><strong>Office a 64 bit</strong>: ogni <code>Declare</code> verso le API di Windows deve avere <code>PtrSafe</code>, e handle/puntatori (hWnd, hFile, VarPtr...) devono essere <code>LongPtr</code>, anche nelle variabili che li contengono. Un solo <code>Declare</code> vecchio blocca la compilazione di TUTTO il database.</li>
+</ul>
+<h2 id="08-salvataggi">08 Salvataggi</h2>
+<ul>
+<li class="l0">Un repository git per ogni microprogetto. Le operazioni collettive sono nel navigatore <code>MSYS_GESTIONE_ATTIVITA.bat</code> (dettaglio in <a href="MSYS_06_OPERAZIONI_COLLETTIVE.html">MSYS_06</a>): PULL e PUSH per tutti i repository, con PUSH che chiede <code>SI</code>.</li>
+<li class="l0"><code>git_STATUS+PULL+ADD+COMMIT+PUSH.BAT</code>: il log si scrive in <code>%TEMP%</code> e solo alla fine in <code>git_LOG.txt</code> (escluso da git).</li>
+<li class="l0">Salvataggi 7z collettivi (voce 6 del menu): un archivio per microprogetto in <code>06_SALVATAGGI\&lt;sigla&gt;_SALVATAGGI\</code>, con data e log in <code>06_SALVATAGGI\SALVATAGGI_LOG.txt</code>. Richiedono Access chiuso. Non vanno su GitHub (<code>06_SALVATAGGI</code> non è un repository).</li>
+<li class="l0">Copie di sicurezza locali (escluse da git): <code>MDB\BACKUP_CLAUDE_*</code>, <code>MDB\BACKUP_TB12_DISTRIBUISCI_*</code>, <code>AA_SALVATAGGI\</code>, <code>AA_BACKUP_GITHUB\</code>.</li>
+<li class="l0"><strong>I file .mdb sono binari</strong>: se due PC li modificano, git non li unisce; si sceglie una versione (<code>git checkout --ours/--theirs</code>).</li>
+</ul>
+<h2 id="09-progetti-specifici-di-altri-argomenti">09 Progetti specifici di altri argomenti</h2>
+<p>Un progetto di un altro argomento (es. lavori pubblici, banca) e' una <strong>nuova cartella MASTER</strong> con la stessa struttura:</p>
+<pre><code>&lt;ARGOMENTO&gt;\                       es. LLPP\  oppure  BANCA\
+  &lt;ARG&gt;_AA_PROJECT_E_MASTER_PLAN\  il suo master plan
+  &lt;ARG&gt;_DFnn\  &lt;ARG&gt;_TBnn_&lt;NOME&gt;\  i suoi microprogetti</code></pre>
+<ul>
+<li class="l0">Riceve da MSYS la base comune (TB12) e l'utilita' di trasferimento (TB30).</li>
+<li class="l0">Le sue definizioni (DF) e i suoi archivi (TB) sono propri; le tabelle dei progetti specifici si attivano dopo le definizioni.</li>
+<li class="l0">Nell'inventario risultano ancora collegamenti a vecchi archivi di lavori pubblici (<code>y:\LAVORI_PUBBLICI...</code>): da rivedere quando si crea il master dei lavori pubblici.</li>
+</ul>
+<h2 id="10-piano-di-lavoro">10 Piano di lavoro</h2>
+<div class="tab"><table><thead><tr><th>Fase</th><th>Cosa</th><th>Stato</th></tr></thead><tbody>
+<tr><td>1</td><td>Master plan, definizioni, inventario automatico</td><td><strong>fatto</strong> (22/11/2026), da integrare</td></tr>
+<tr><td>2</td><td>TB40 -&gt; <code>MSys_TB40_PROG</code> (cartella e database), ricollegati GE_TB40, ATTIVA_GEST, TB99</td><td><strong>fatto</strong> (22/11/2026)</td></tr>
+<tr><td>3</td><td>Oggetti di importazione/esportazione da TB99 a TB30, rinominati <code>MSys_TB30_*</code>; tolti i doppioni da TB99</td><td><strong>fatto per TB30 e TB99</strong> (22/11/2026)</td></tr>
+<tr><td>3b</td><td>Copie <code>UTILITA_Msys_*</code> negli altri progetti: vecchie Frm21 e query Qry21 tolte (11 database); Frm22/Frm25 portate in TB30 come <code>MSys_TB30_*</code></td><td><strong>fatto</strong> (22/11/2026); restano i moduli DLL <code>UTILITA_*</code> di DF13 e TREEVIEW (vanno in DF13)</td></tr>
+<tr><td>4</td><td>TB99 completo: collegamenti di tutti i microprogetti DF01..TB40_PROG + TREEVIEW</td><td><strong>fatto</strong> (22/11/2026): 72 collegamenti, tutti nel catalogo; da valutare le tabelle locali dei front-end <code>GE_</code></td></tr>
+<tr><td>5</td><td>Pulizia dei collegamenti rotti (vecchi percorsi <code>MSYS_OGGETTI\</code>, <code>y:\LAVORI_PUBBLICI...</code>)</td><td><strong>fatto</strong> (22/11/2026): 5 ricollegati, 18 tolti (elenco in <a href="MSYS_02_COLLEGAMENTI_TOLTI.html">MSYS_02_COLLEGAMENTI_TOLTI</a>)</td></tr>
+<tr><td>6</td><td>Nomi degli oggetti secondo la grammatica (#07), un microprogetto alla volta</td><td>da fare</td></tr>
+<tr><td>7</td><td>Definizioni mancanti (DF03, DF04, DF06, DF10, DF12, DF14) e tabelle dei progetti specifici</td><td>da fare</td></tr>
+<tr><td>8</td><td>Regole generali R1-R8 (#01b)</td><td><strong>scritte</strong> (06/12/2026); R8 servizi tra microprogetti: regola scritta, servizio TB99 da realizzare</td></tr>
+<tr><td>8a</td><td>TB12 secondo R4: log tramite <code>Cls01_LOG</code>, <code>VERSIONE</code>, niente <code>MsgBox</code>, <code>cls05</code> per i controlli prima dell'uso (dettaglio nel master plan di TB12)</td><td>in corso</td></tr>
+<tr><td>8b</td><td>TB30 trasferisce le classi TB12 ai clienti e controlla <code>VERSIONE</code>; si toglie <code>SERVIZI_Distribuisci_pf</code></td><td>da fare</td></tr>
+<tr><td>8c</td><td>R6 negli altri microprogetti: <code>MASTER_PLAN\&lt;COD&gt;_00_MASTER_PLAN.md</code> e pulsante MASTER PLAN</td><td>da fare (fatto in TB12)</td></tr>
+</tbody></table></div>
+<h3 id="piano-github-aggiornare-non-ricostruire-stato-al-08-12-2026">Piano GitHub: aggiornare, non ricostruire (stato al 08/12/2026)</h3>
+<p><strong>Stato letto in locale</strong> (senza scaricare da GitHub): quasi tutti i repository hanno file <strong>non tracciati</strong> (master plan, bat, manifest, progetti Sublime); <code>Msys_TB12_FILES</code> ha <strong>2 commit non pushati</strong>; <code>Msys_TB30_UTIL</code> e' sul branch <code>calcolo</code>. I database <code>.mdb</code> non tracciati <strong>non vanno mai su GitHub</strong> (regola R7 e #08): il commit collettivo li esclude.</p>
+<p><strong>Conclusione:</strong> si <strong>aggiorna</strong> GitHub con commit e push. La ricostruzione da GitHub serve solo come <strong>prova</strong> una volta, in una cartella di prova fuori da MSYS, senza sovrascrivere nulla.</p>
+<p>Passi, in ordine. Ogni passo si spunta qui quando e' fatto.</p>
+<div class="tab"><table><thead><tr><th>#</th><th>Passo</th><th>Dove si fa</th><th>Esito atteso</th></tr></thead><tbody>
+<tr><td>1</td><td><strong>Stato da GitHub</strong>: STATO con fetch, per vedere divergenze e commit da scaricare</td><td>navigatore <code>G</code> poi <code>T</code></td><td>nessun repository "divergente"</td></tr>
+<tr><td>2</td><td><strong>Scaricare le novita' dall'altra sede</strong> prima di committare, se ce ne sono</td><td>navigatore <code>G</code> poi <code>P</code> (pull, mai forzato)</td><td>pull riusciti; quelli non riusciti si risolvono a mano</td></tr>
+<tr><td>3</td><td><strong>Controllo dei file non tracciati</strong>: verificare che siano quelli voluti; decidere per i dubbi (<code>Project_*.sublime-workspace</code>: di norma fuori; <code>MASTER_PLAN\*.html</code>: generati, si possono committare)</td><td>git status per repository</td><td>lista approvata</td></tr>
+<tr><td>4</td><td><strong>Collaudo</strong> di tutti i database, Access chiuso (prima del push, #13)</td><td>navigatore <code>M</code> poi <code>C</code></td><td><strong>fatto 08/12/2026 18:44</strong>: 36 database su 36 senza problemi</td></tr>
+<tr><td>5</td><td><strong>Manifest CASA aggiornato</strong> (codice puro e manifest in <code>05_HASH</code>)</td><td>navigatore <code>G</code> poi <code>F</code>, luogo CASA</td><td>manifest generato, 112/113 file</td></tr>
+<tr><td>6</td><td><strong>Commit collettivo</strong>, un messaggio per tutti, solo locale</td><td>navigatore <code>G</code> poi <code>C</code> (chiede messaggio e <code>SI</code>)</td><td>commit per repository con modifiche; nessun <code>.mdb</code> nel commit</td></tr>
+<tr><td>7</td><td><strong>Push collettivo</strong> dei soli repository con commit pendenti e non divergenti</td><td>navigatore <code>G</code> poi <code>U</code> (chiede <code>SI</code>)</td><td><code>TB12</code> incluso (2 commit); <code>TB30</code> verificato sul branch <code>calcolo</code></td></tr>
+<tr><td>8</td><td><strong>Verifica finale</strong>: STATO con fetch, nessun commit avanti</td><td>navigatore <code>G</code> poi <code>T</code></td><td>tutti i repository allineati</td></tr>
+<tr><td>9</td><td><strong>Ufficio</strong>: pull, manifest UFFICIO, confronto con il manifest CASA</td><td>navigatore <code>G</code> poi <code>P</code>, poi <code>G</code> poi <code>F</code> (UFFICIO)</td><td><code>CONFRONTO_UFFICIO.html</code>: IDENTICI, oppure differenze da capire</td></tr>
+<tr><td>10</td><td><strong>Prova di ricostruzione</strong> (una volta): clone di <code>MSYS_HASH</code> e di <code>MSys_DEF_MSYS_PROJECT</code> in una cartella di prova fuori da MSYS</td><td>comandi git a mano, cartella di prova</td><td>i file del passo 6 sono presenti nel clone</td></tr>
+<tr><td>11</td><td><strong>Registrare l'esito</strong> in #12 Aggiornamenti, con data e numeri</td><td>questo documento</td><td>voce datata</td></tr>
+</tbody></table></div>
+<p><strong>Attenzione.</strong> Non forzare mai push o pull: una divergenza si risolve a mano. Non committare <code>.mdb</code>, <code>LOGS</code>, <code>BACKUP_*</code>, <code>AA_SALVATAGGI</code>, <code>06_SALVATAGGI</code>. Se il passo 3 trova file inattesi, si fermano i passi 6 e 7 finche' non sono decisi.</p>
+<p>Ogni fase: inventario -&gt; controllo di chi usa gli oggetti -&gt; copia di sicurezza -&gt; modifica -&gt; verifica -&gt; aggiornamento di questo piano.</p>
+<h2 id="11-decisioni-aperte">11 Decisioni aperte</h2>
+<ul>
+<li class="l0"><strong>DF05 o DF06 per gli attributi della tabella?</strong> DF05 ha i database, DF06 no; la definizione dice DF06.</li>
+<li class="l0"><strong>Due registri di progetti e pagine</strong>: TB40_PROG (progetti + pagine della Form MASTER) e TB12 (<code>Msys_TB12_FILES_PROGETTI</code> + <code>Msys_TB12_FILES</code> per la form unica GESTIONI) fanno cose simili. Va deciso se TB12 usera' TB40_PROG o se restano separati. Collegato alla decisione seguente: lo stesso meccanismo (progetti + pagine + caricamento automatico) e' gia' in due posti.</li>
+<li class="l0"><strong>27 collegamenti di ATTIVA_GEST alla vecchia cartella</strong> (06/12/2026) senza un database uguale in MSYS: vecchio menu <code>MSYS_MENU\MENU_TB01/02/03</code> (9: sostituito da <code>MSys_TB06_MENU</code>?), <code>MSys_DF10</code> (3) e <code>MSys_DF14</code> (3) (cartelle MSYS senza database), inventari per tipo <code>MSys_FORMS</code>, <code>MSys_QUERY</code>, <code>MSys_TABELLE</code>, <code>MSys_MODULI</code>, <code>MSys_REPORT</code> (12: da unire in TB03 secondo il master plan di livello 1). Per ognuno: portare il database in MSYS, oppure togliere il collegamento se non serve.</li>
+<li class="l0"><strong>Form master per i clienti</strong> (06/12/2026): estendere il caricamento automatico delle sottoform della form master (livello 1, vedi #02) ai clienti lavori pubblici di Frosinone. Proposta: un'unica classe TB12 che fa il caricamento, usata dalla form master di MSYS, dalla form GESTIONI di TB12 e dalle form master dei clienti. Da considerare dopo il collaudo di MSYS.</li>
+<li class="l0"><strong>Codice progetto <code>UTILITA_Msys</code></strong> nei dati (TB01 progetti, TB02, TB03 elenco oggetti con 31 nomi vecchi, DF03 quote): da allineare a TB30 quando si sistemano i codici progetto (DF11).</li>
+<li class="l0"><strong>Tabelle DLL in DF13</strong> con nomi vecchi (<code>Msys_DF14_DLL_LIBRERIE</code>, <code>Msys_DLL_LIBRERIE</code>): rinominarle <code>MSys_DF13_...</code> insieme alle query e ai moduli di TREEVIEW che le usano. Nel back-end <code>MSys_DF13.mdb</code> ci sono anche moduli (il back-end dovrebbe avere solo tabelle).</li>
+<li class="l0"><strong><code>CLASSE_GESTIONE_OGGETTI_DATABASE</code></strong> esiste in 11 progetti in versioni diverse (in GE_TB06 la vecchia impediva la compilazione): tenere come riferimento quella di TB30.</li>
+<li class="l0"><strong>Nomi dei microprogetti TB01 e TB06</strong>: contengono piu' back-end (TB02, TB03, TB07, TB08) in una sola cartella.</li>
+<li class="l0"><strong><code>CLASSE_GESTIONE_OGGETTI_FORM**(PRENDERE QUELLA DI CASA)</code></strong> in TB99: non la usa piu' nessuno (la usava solo la vecchia form di importazione); spostarla in TB30 o eliminarla?</li>
+<li class="l0"><strong>Prefisso dei moduli TB12</strong>: <code>MSys_TB12_Cls*</code> per le classi e <code>Msys_TB12_FILES_Frm*</code> per le form (due forme diverse).</li>
+<li class="l0">~~Form GESTIONI e R3~~ → <strong>deciso il 06/12/2026</strong>: la form GESTIONI resta interna a MSYS (condivisa tra i microprogetti MSYS); ai macroprogetti clienti vanno solo le classi TB12.</li>
+<li class="l0">~~Codice TB01~~ → <strong>chiarito il 06/12/2026</strong>: in MSYS <code>TB01</code> e' <code>MSys_TB01_PROGETTI</code>. I clienti lavori pubblici (<code>TB01_LLPP</code>, <code>TB02_LLPP</code>, ...) sono di un altro macroprogetto, in ufficio, e non stanno in MSYS.</li>
+<li class="l0"><strong>Oggetti LLPP ancora usati da form MSYS</strong> (06/12/2026): <code>CLASSE_ATTI_Tb01_Gestione</code> e' usata solo per aprire un file o una cartella (<code>APRO_PATH_O_FILE_GENERICI_pSub</code>) dalle form <code>Msys_DF02_Frm01_01_TIPO_OGGETTI</code> (in GE_DF00..04 e nei back-end DF00..04), <code>Msys_DF01_Frm01_M01_GE_COMANDI</code>, <code>Msys_DF11_Frm01_M01_GE_CODICE_PROGETTI_TUTTI</code>, <code>PROGETTI_Msys_TB01Frm01_01_PROJECT</code>; <code>LLPP_CLASSE_MENU_LAVORI_PUBBLICI</code> dal menu di TREEVIEW e <code>LLPP_ATTI_Tb01_Gestione_Classe</code> da <code>PROGETTI_GESTIONE_TUTTI_Classe</code> di TREEVIEW (tolta e rimessa il 06/12/2026: senza, TREEVIEW non compila); le 4 form LLPP di TB30 da <code>MSys_TB30_Frm22_ATTIVA_TUTTO</code> e <code>Frm25_ESPORTA_Modello_MSYS</code>. Da sostituire con <code>MSys_TB12_Cls02_FILE.ApriFile</code> e togliere i rami LLPP, poi cancellare.</li>
+<li class="l0"><strong>Nome <code>MSys_TB12_cls05_GestioneOggettiAccess</code></strong>: <code>cls</code> minuscolo e descrizione lunga, diversa dalle altre classi (<code>Cls04_OGGETTI</code>). Tenuto cosi' per scelta; eventuale nome uniforme <code>MSys_TB12_Cls05_CONTROLLI</code>.</li>
+<li class="l0"><strong>Oggetti <code>*_OLD_2026_11_22</code></strong> ancora dentro <code>Msys_TB12_FILES.mdb</code> (2 form): #07 dice niente <code>_OLD</code> negli oggetti in uso; toglierli?</li>
+</ul>
+<h2 id="12-aggiornamenti-per-anno-e-data">12 Aggiornamenti per anno e data</h2>
+<p>Il piu' recente e' in alto. L'ultimo aggiornamento e' riportato anche in testa al documento.</p>
+<h3 id="2026">2026</h3>
+<div class="tab"><table><thead><tr><th>Data</th><th>Modifica</th></tr></thead><tbody>
+<tr><td>08/12/2026</td><td><strong>Collaudo MSYS: 36 database su 36 senza problemi</strong> (<code>M</code> poi <code>C</code>, navigatore). Correzioni fatte in giornata: percorso di ricerca dei database (ora la cartella MSYS), macro <code>AutoExec</code> disattivata sulla copia di TB99 (tipo oggetto <code>4</code> al posto di <code>-4</code>), classe <code>CLASSE_ATTI_Tb01_Gestione</code> rimossa da DF11 con copia di sicurezza, nuovo <code>STRUMENTI\collaudo_completo.ps1</code> che registra collaudo, struttura e pagine html in <code>08_BAT\LOG_COLLAUDO_&lt;data-ora&gt;.txt</code>. Rigenerati i master plan di DF12, DF13 e DF14; restano 15 microprogetti senza master plan o database. Salvataggi completi di 23 progetti (<code>S</code> <code>T</code>, 0 errori, log <code>08_BAT\LOG_SALVATAGGI_&lt;data-ora&gt;.txt</code>)</td></tr>
+<tr><td>08/12/2026</td><td><strong>Operazioni collettive</strong> in pagina propria <a href="MSYS_06_OPERAZIONI_COLLETTIVE.html">MSYS_06</a>, con voce di menu separata: descritte le 6 voci di <code>MSYS_COLLETTIVI.bat</code> (STATO, PULL, PUSH, MANIFESTI, MASTER PLAN, SALVATAGGI), i file che le richiamano e la sequenza casa/ufficio. Nuova regola R9 (#01b) e sezione 08 aggiornata (salvataggi in <code>06_SALVATAGGI</code>, non piu' <code>AA_SALVATAGGI</code>). Stato: ultimo salvataggio collettivo solo DF14 (08/12 13:07); salvataggio completo ancora da fare</td></tr>
+<tr><td>06/12/2026</td><td><strong>R8 Servizi tra microprogetti</strong> (#01b): un microprogetto usa il servizio di un altro aprendolo con un parametro, senza copiarne le form (es. DF13 -&gt; navigazione TB99). Blocco dei richiami uguale in tutti i microprogetti (<code>STRUMENTI\richiami_msys.py</code>): link al livello superiore + promemoria R8 con link alla spiegazione, nei master plan di ATTIVA_GEST, TB01, TB06, TB12, TB99 e nelle 15 schede generate</td></tr>
+<tr><td>06/12/2026</td><td>ATTIVA_GEST (livello 1): 10 collegamenti riportati dentro MSYS (DF01, DF11, DF13) con <code>STRUMENTI\ricollega_in_msys.ps1</code>; compila. Restano 27 collegamenti a database che esistono solo nella vecchia cartella (vedi #11). Backup <code>MDB\BACKUP_CLAUDE_2026_12_06_14_30_48_RICOLLEGA_IN_MSYS</code></td></tr>
+<tr><td>06/12/2026</td><td>Livelli TOP DOWN (#02: L0 master plan generale, L1 <code>MSYS_ATTIVA_GEST</code> con la form master <code>AA_MSys_FORM_M01_GESTIONE_OGGETTI_MASTER</code>, L2 microprogetti); workflow delle procedure e delle cartelle (#01c); struttura navigabile delle cartelle e collegamenti tra microprogetti (<a href="MSYS_05_STRUTTURA_E_COLLEGAMENTI.html">MSYS_05</a>, <code>STRUMENTI\struttura_msys.ps1</code>); link di ritorno al livello superiore nei master plan di ATTIVA_GEST, TB01, TB06, TB12, TB99; TB99 come visore centrale (#06)</td></tr>
+<tr><td>06/12/2026</td><td>Form master solo su <code>MSys_TB40_PROG</code> (12 progetti, 57 pagine): tolti 401/402/501/502 - in ATTIVA_GEST 12 tabelle (collegate e locali <code>MSys_TAB40_*</code>, <code>MSys_TAB501_*</code>, <code>MSys_TB0502_*</code>), 12 query, 7 form; in TB01 e GE_TB01 i collegamenti <code>MSys_TB0502_*</code>, le query e le form <code>MSys_TAB502_*</code>; in GE_TB01 nascosta la pagina 11 di <code>PROGETTI_Msys_TB01Frm00_GE_PROGETTI</code>. Tutti compilano. Backup <code>MDB\BACKUP_CLAUDE_2026_12_06_14_26_31_TOGLI_401_402_501_502</code></td></tr>
+<tr><td>06/12/2026</td><td>Regole generali R1-R7 e lista di controllo (#01b). TB12: moduli <code>Mdl97_CONTROLLO_DUPLICATI_CLASSI</code> e <code>Mdl98_REIMPORTA_UNO</code> in TB12, unico nome nuovo <code>MSys_TB12_cls05_GestioneOggettiAccess</code>; corretto <code>Mdl00_..._TEST</code> che non compilava; pulsante MASTER PLAN nella form GESTIONI</td></tr>
+<tr><td>06/12/2026</td><td>Regola "MSYS lavora da solo: ai clienti solo le classi TB12". Collaudo di tutti i database (<code>COLLAUDO_MSYS.bat</code>, MSYS_03): 34 su 35 compilano (non compila <code>MSys_DF11.mdb</code>). Elenco dei 192 collegamenti che puntano alla vecchia cartella <code>MSYS_OGGETTI</code> (MSYS_04). Tolti da MSYS gli oggetti LLPP non usati: separatore <code>CLASSE_ATTI_}...</code> (DF00, DF02, DF03, DF04), <code>CLASSE_ATTI_TB01_GESTIONE</code> (TB02, TB03, TREEVIEW), macro <code>CERCA_TABELLA_McrTb01_ATTI_DI_IMPEGNO</code> (TB06, TB07, TB08) e <code>COLLEGA_Mcr_LLPP_IMPEGNI_Tb02_ELENCO_DI_SPESA</code> (TB07, TB08), form <code>fileDialog</code> (TB12); backup in <code>MDB\BACKUP_CLAUDE_*_TOGLI_LLPP</code> di ogni microprogetto, con il testo degli oggetti tolti</td></tr>
+<tr><td>22/11/2026</td><td>Creato il master plan (v0.1) e l'inventario automatico</td></tr>
+<tr><td>22/11/2026</td><td>TB40 rinominato <code>MSys_TB40_PROG</code> (cartella e database); ricollegati GE_TB40_PROG, ATTIVA_GEST, TB99; catalogo TB99 aggiornato (<code>COD_SUB_PROGETTO_s</code> da <code>MSys_TB40N</code> a <code>MSys_TB40</code>)</td></tr>
+<tr><td>22/11/2026</td><td>TB12: distribuzione v1.3 (cancella e ricopia tutti gli oggetti TB12, ricollega le tabelle); form GESTIONI con pagine numerate e layout adattabile</td></tr>
+<tr><td>22/11/2026</td><td>Fase 3: in TB30 la nuova form di importazione (da TB99, versione del 19/11) e le altre utilita' rinominate <code>MSys_TB30_*</code>, tolte le vecchie <code>UTILITA_Msys_*</code>; TB30 riceve le classi TB12 (DISTRIBUISCI) e collega il catalogo TB99. In TB99 tolte le 8 form <code>UTILITA_Msys_*</code> e la pagina IMPORTA OGGETTI di <code>Msys_TB99_LINK_FrmM02_GE_LINK</code>: TB99 fa solo i collegamenti</td></tr>
+<tr><td>22/11/2026</td><td>Fase 4: TB99 collega anche TREEVIEW (5 tabelle), TB02_TIPO_OGGETTI (7) e TB03_ELENCO_ObjProgetti (4), con le righe nel catalogo; aggiunte le righe mancanti di <code>Msys_TB12_FILES_OGGETTI</code> e <code>_PROGETTI</code>; totale 72 collegamenti</td></tr>
+<tr><td>22/11/2026</td><td>Fase 3b: tolte le vecchie copie <code>UTILITA_Msys_Frm21/22/25</code> (35 form) e <code>UTILITA_Msys_Qry21_*</code> (150 query) da 11 database; 13 utilita' Frm22/Frm25 portate in TB30 come <code>MSys_TB30_*</code>; dal catalogo TB99 tolti 5 oggetti e 18 destinazioni delle form cancellate. Tutti i database compilano come prima</td></tr>
+<tr><td>22/11/2026</td><td>Fase 5: collegamenti rotti puliti (5 ricollegati a DF02/DF13, 18 tolti, elenco in MSYS_02); GE_TB06 ora compila (classe <code>CLASSE_GESTIONE_OGGETTI_DATABASE</code> sostituita con quella di TB30); DLL in DF13: importate <code>Msys_DF14_DLL_LIBRERIE</code> (5 righe, dal vecchio MSys_DF14) e <code>Msys_DLL_LIBRERIE</code> (7 righe, dal vecchio MSYS_N01_OGGETTI), moduli <code>UTILITA_MsysDF13*</code> -&gt; <code>MSys_DF13_*</code>, in TREEVIEW <code>UTILITA_Msys_*</code> -&gt; <code>MSys_DF13_*</code>; GE_DF13 e TB99 collegano le nuove tabelle</td></tr>
+<tr><td>22/11/2026</td><td>TREEVIEW ora compila: la causa era il codice a 32 bit (14 <code>Declare</code> senza <code>PtrSafe</code> in <code>clsFile</code> e <code>API_WINDOWS_Test_Excel</code>), aggiornati a 64 bit con <code>LongPtr</code> per handle e puntatori</td></tr>
+</tbody></table></div>
+<h2 id="13-collaudo-e-strumenti-di-controllo">13 Collaudo e strumenti di controllo</h2>
+<div class="tab"><table><thead><tr><th>Strumento</th><th>Cosa fa</th><th>Risultato</th></tr></thead><tbody>
+<tr><td><code>COLLAUDO_MSYS.bat</code> (<code>STRUMENTI\collaudo_msys.ps1</code>)</td><td>su COPIE in %TEMP%: compilazione, riferimenti VBA mancanti, <code>Declare</code> senza <code>PtrSafe</code>, collegamenti rotti, dimensione prima e dopo la compattazione</td><td><a href="MSYS_03_COLLAUDO.html">MSYS_03_COLLAUDO</a></td></tr>
+<tr><td><code>STRUMENTI\collaudo_completo.ps1</code> (lanciato da <code>COLLAUDO_MSYS.bat</code>)</td><td>procedura completa: collaudo dei database, struttura, pagine html; trascrizione in <code>08_BAT\LOG_COLLAUDO_&lt;data-ora&gt;.txt</code>, aperta a fine lavoro con il giudizio</td><td>il log</td></tr>
+<tr><td><code>STRUMENTI\collegamenti_vecchi.ps1</code></td><td>sola lettura: collegamenti che puntano fuori da MSYS e se la stessa tabella (locale) esiste dentro MSYS</td><td><a href="MSYS_04_COLLEGAMENTI_FUORI_MSYS.html">MSYS_04_COLLEGAMENTI_FUORI_MSYS</a></td></tr>
+<tr><td><code>STRUMENTI\ricollega_in_msys.ps1 -Database &lt;file&gt; [-Applica]</code></td><td>riporta dentro MSYS i collegamenti che puntano fuori, solo se la stessa tabella locale con le stesse righe esiste in MSYS; senza <code>-Applica</code> e' solo una prova; con <code>-Applica</code> fa prima il backup</td><td>elenco a video</td></tr>
+<tr><td><code>STRUMENTI\richiami_msys.py</code></td><td>scrive il blocco dei richiami (link al livello superiore + promemoria delle regole, es. R8) in tutti i master plan dei microprogetti; per un nuovo promemoria si aggiunge una riga in <code>PROMEMORIA</code></td><td>i master plan dei microprogetti</td></tr>
+<tr><td><code>STRUMENTI\struttura_msys.ps1</code></td><td>sola lettura: struttura navigabile delle cartelle (attivita' da #04, master plan, database) e collegamenti tra microprogetti</td><td><a href="MSYS_05_STRUTTURA_E_COLLEGAMENTI.html">MSYS_05_STRUTTURA_E_COLLEGAMENTI</a></td></tr>
+<tr><td><code>MSYS_GESTIONE_ATTIVITA.bat</code> (radice MSYS)</td><td>navigatore delle operazioni collettive: STATO, PULL, PUSH, MANIFESTI, MASTER PLAN, SALVATAGGI; descrizione completa in <a href="MSYS_06_OPERAZIONI_COLLETTIVE.html">MSYS_06</a></td><td>a video e <code>06_SALVATAGGI\SALVATAGGI_LOG.txt</code></td></tr>
+<tr><td><code>GENERA_MASTER_PLAN.bat</code></td><td>inventario dei database e pagine html</td><td><a href="MSYS_01_INVENTARIO.html">MSYS_01_INVENTARIO</a></td></tr>
+</tbody></table></div>
+<p><strong>MSYS e' collaudato</strong> quando: tutti i database compilano, nessun collegamento e' rotto o punta fuori da MSYS, nessun <code>Declare</code> senza <code>PtrSafe</code>, nessun riferimento VBA mancante, nessun oggetto dei macroprogetti clienti dentro MSYS. Il collaudo si lancia con Access chiuso, prima di ogni push verso GitHub: navigatore <code>M</code> poi <code>C</code>.</p>
+<p><strong>Stato al 08/12/2026 (18:44): MSYS e' collaudato.</strong> 36 database su 36 senza problemi, compresi DF11 e TB99. Spazio 130.668 KB, 106.920 KB dopo la compattazione. Rapporto dettagliato in <a href="MSYS_03_COLLAUDO.html">MSYS_03_COLLAUDO</a>. Log: <code>08_BAT\LOG_COLLAUDO_2026-12-08_184237.txt</code>.</p>
+<p><strong>Due casi particolari del collaudo:</strong></p>
+<ul>
+<li class="l0"><strong>TB99</strong> ha la macro <code>AutoExec</code>, che Access blocca nella cartella temporanea. Il collaudo apre la copia, rinomina <code>AutoExec</code> in <code>AutoExec_COLLAUDO_OFF</code> e poi compila: il file vero non viene toccato.</li>
+<li class="l0"><strong>DF11</strong>: la compilazione dava errore per la classe <code>CLASSE_ATTI_Tb01_Gestione</code>, mancante. Il riferimento è stato tolto dal form <code>Form_Msys_DF11_Frm01_M01_GE_CODICE_PROGETTI_TUTTI</code> (righe di creazione, chiamata e rilascio), con copia di sicurezza in <code>02_MODELLO_DF\MSys_DF11\MDB\BACKUP_CLAUDE_2026_12_08_PRE_CLASSE_TB01\</code>.</li>
+</ul>
+<p>Il collaudo gira nella procedura completa <code>STRUMENTI\collaudo_completo.ps1</code>, lanciata da <code>COLLAUDO_MSYS.bat</code>: collaudo, struttura e pagine html, con un solo log in <code>08_BAT</code>.</p>
+<hr>
+<h2 id="14-confronto-hash-tra-ufficio-e-casa">14 Confronto hash tra ufficio e casa</h2>
+<p>Il confronto verifica che il <strong>codice puro</strong> (<code>OBJECT\</code>) sia identico nelle due sedi. Il manifest è un elenco: un hash SHA-256 per ogni file, più un hash totale.</p>
+<p><strong>Stato al 08/12/2026</strong></p>
+<div class="tab"><table><thead><tr><th>Sede</th><th>Manifest</th><th>File</th><th>Totale</th></tr></thead><tbody>
+<tr><td>Ufficio</td><td>generato</td><td>113</td><td><code>114156cef6e94aec03217c8c97c17302181e2db86bd4963108bce169c3463588</code></td></tr>
+<tr><td>Casa</td><td>da generare</td><td>-</td><td>-</td></tr>
+</tbody></table></div>
+<p><strong>Come leggere il risultato</strong> (il menu a sinistra, voce "Confronto hash", porta alle pagine):</p>
+<ul>
+<li class="l0"><strong>IDENTICI</strong>: stesso totale, nessuna differenza. Le due sedi hanno lo stesso codice puro.</li>
+<li class="l0"><strong>DIVERSI</strong>: la pagina elenca i file con hash diverso o presenti in una sola sede.</li>
+<li class="l0"><strong>ERRORE</strong>: uno dei manifest manca o non si legge. Lo script si ferma con codice 2 e scrive il motivo a video; non viene generata nessuna pagina di confronto.</li>
+</ul>
+<p><strong>Dove sta.</strong> La cartella <code>05_HASH</code> (livello 2) è il repository GitHub <code>MSYS_HASH</code>: il manifest è il ponte tra le due sedi, e passa da GitHub come ogni altro repository. Lo script è <code>05_HASH\GENERA_MANIFEST_HASH.ps1</code>.</p>
+<p><strong>File che produce</strong> (tutti in <code>05_HASH</code>):</p>
+<div class="tab"><table><thead><tr><th>File</th><th>Cosa è</th></tr></thead><tbody>
+<tr><td><code>HASH_GIACOMO_UFFICIO.txt</code> / <code>.html</code></td><td>manifest della sede ufficio (testo per il confronto, vista per la lettura)</td></tr>
+<tr><td><code>HASH_GIACOMO_CASA.txt</code> / <code>.html</code></td><td>manifest della sede casa</td></tr>
+<tr><td><code>CONFRONTO_CASA.html</code> / <code>CONFRONTO_UFFICIO.html</code></td><td>esito dell'ultimo confronto, letto dal menu</td></tr>
+</tbody></table></div>
+<p><strong>Flusso completo</strong> (il navigatore <code>MSYS_GESTIONE_ATTIVITA.bat</code>, voci <code>G</code> e <code>M</code>):</p>
+<ol>
+<li class="l0"><strong>Casa</strong>: <code>G</code> poi <code>F</code> (manifesti), luogo CASA. Il manifest va committato nel repository <code>MSYS_HASH</code> (la voce <code>G</code> poi <code>C</code>, commit, con messaggio) e poi inviato su GitHub (<code>G</code> poi <code>U</code>, push).</li>
+<li class="l0"><strong>Ufficio</strong>: <code>G</code> poi <code>P</code> (pull) per scaricare il manifest da GitHub, poi <code>G</code> poi <code>F</code> (manifesti), luogo UFFICIO.</li>
+<li class="l0"><strong>Confronto</strong>: lanciato dalla sede che vuole il risultato, con il manifest dell'altra sede. Lo script rigenera sempre il manifest locale prima di confrontare, così un file vecchio non dà un esito falso.</li>
+</ol>
+<p>Comando diretto (dalla cartella <code>05_HASH</code>, con il manifest dell'altra sede nella stessa cartella):</p>
+<p><code>GENERA_MANIFEST_HASH.ps1 -Luogo CASA -Confronta .\HASH_GIACOMO_UFFICIO.txt</code></p>
+<p>Il risultato va in <code>CONFRONTO_CASA.html</code>, che il menu troverà automaticamente.</p>
+<p><strong>Non più in uso.</strong> <code>CONFRONTA_HASH.ps1</code> leggeva i log <code>git_HASH_PULL_*</code> e <code>git_HASH_PUSH_*</code> del vecchio salvataggio <code>DOS_ATTIVA_TUTTI_GIT.bat</code>, eliminato l'08/12/2026. Non va usato: il confronto è <code>GENERA_MANIFEST_HASH.ps1 -Confronta</code>.</p></article></main>
+<footer>generato da STRUMENTI\genera_master_plan.py il 08/12/2026 19:25 &middot; sorgente: file .md con lo stesso nome</footer>
+<script src="MSYS_MENU.js"></script>
+</body></html>

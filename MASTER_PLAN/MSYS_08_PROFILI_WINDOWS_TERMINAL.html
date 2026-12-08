@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MSYS 08 - Profili di Windows Terminal (livello 0)</title><link rel="stylesheet" href="MSYS_stile.css"></head>
+<body><header><div class="pagine"><a href="MSYS_00_ALBERO_PROGETTO.html">ALBERO PROGETTO</a><a href="MSYS_00_MASTER_PLAN.html">MASTER PLAN</a><a href="MSYS_00_REGOLE_CODIFICA.html">REGOLE CODIFICA</a><a href="MSYS_00_TABELLA_CORRISPONDENZA.html">TABELLA CORRISPONDENZA</a><a href="MSYS_01_INVENTARIO.html">INVENTARIO</a><a href="MSYS_02_COLLEGAMENTI_TOLTI.html">COLLEGAMENTI TOLTI</a><a href="MSYS_03_COLLAUDO.html">COLLAUDO</a><a href="MSYS_04_COLLEGAMENTI_FUORI_MSYS.html">COLLEGAMENTI FUORI MSYS</a><a href="MSYS_05_STRUTTURA_E_COLLEGAMENTI.html">STRUTTURA E COLLEGAMENTI</a><a href="MSYS_06_OPERAZIONI_COLLETTIVE.html">OPERAZIONI COLLETTIVE</a><a href="MSYS_07_GUIDA_CONSULTAZIONE.html">GUIDA CONSULTAZIONE</a><a href="MSYS_08_PROFILI_WINDOWS_TERMINAL.html">PROFILI WINDOWS TERMINAL</a><a href="MSYS_09_GITHUB.html">GITHUB</a></div></header>
+<main><nav class="toc"><a href="#1-cosa-sono">1 Cosa sono</a><a href="#2-dove-stanno-i-file">2 Dove stanno i file</a><a href="#3-profili-definiti">3 Profili definiti</a><a href="#4-comando-di-avvio">4 Comando di avvio</a><a href="#5-come-impostarli-prima-volta-o-dopo-una-modifica">5 Come impostarli (prima volta o dopo una modifica)</a><a href="#6-come-aggiungere-un-profilo">6 Come aggiungere un profilo</a><a href="#7-stato-al-08-12-2026">7 Stato al 08/12/2026</a></nav><article><h1 id="msys-08-profili-di-windows-terminal-livello-0">MSYS 08 - Profili di Windows Terminal (livello 0)</h1>
+<div class="nota">Sorgente: si modifica SOLO questo file <code>.md</code>, l'<code>.html</code> si rigenera con <code>GENERA_MASTER_PLAN.bat</code>.<br><strong>Ultimo aggiornamento: 08/12/2026.</strong> Descrive i profili di Windows Terminal usati per aprire ogni microprogetto con Claude Code: dove sono i file, cosa contengono, come si installano e come si aggiungono.<br>Torna al <a href="MSYS_00_MASTER_PLAN.html">Master plan generale</a> - guida per orientarsi in <a href="MSYS_07_GUIDA_CONSULTAZIONE.html">MSYS_07</a>.</div>
+<h2 id="1-cosa-sono">1 Cosa sono</h2>
+<p>Un <strong>profilo</strong> di Windows Terminal e' una voce che dice: apri una scheda con questo nome, con questo colore, nella cartella del microprogetto, e lancia <code>claude</code>. Con un profilo si apre il microprogetto giusto senza cercarlo a mano.</p>
+<p>Ogni profilo ha:</p>
+<ul>
+<li class="l0"><strong>nome</strong> (<code>name</code>, es. <code>ACCESS TB12</code>), con cui si richiama: <code>wt -p &quot;ACCESS TB12&quot;</code>;</li>
+<li class="l0"><strong>titolo della scheda</strong> (<code>tabTitle</code>), uguale al nome;</li>
+<li class="l0"><strong>colore della scheda</strong> (<code>tabColor</code>), preso dalla tavolozza dello script;</li>
+<li class="l0"><strong>cartella di partenza</strong> (<code>startingDirectory</code>), la cartella <code>MDB</code> del microprogetto;</li>
+<li class="l0"><strong>comando di avvio</strong> (<code>commandline</code>), uguale per tutti: vedi sezione 4;</li>
+<li class="l0"><strong>identificativo</strong> (<code>guid</code>), univoco: e' la chiave con cui lo script riconosce il profilo.</li>
+</ul>
+<h2 id="2-dove-stanno-i-file">2 Dove stanno i file</h2>
+<div class="tab"><table><thead><tr><th>File</th><th>Posizione</th><th>Su GitHub?</th><th>Ruolo</th></tr></thead><tbody>
+<tr><td><code>settings.json</code> di Windows Terminal</td><td><code>%LOCALAPPDATA%\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json</code></td><td>no (e' del PC)</td><td>il file che Windows Terminal legge: contiene i profili. <strong>Non modificarlo a mano</strong>: lo scrive lo script</td></tr>
+<tr><td><code>AGGIORNA_PROFILI_WT.ps1</code></td><td>08_BAT</td><td>no (radice non repository)</td><td>script che crea/aggiorna i profili. Contiene la lista <code>$defs</code> e la tavolozza <code>$colori</code></td></tr>
+<tr><td><code>AGGIORNA_PROFILI_WT.bat</code></td><td>08_BAT</td><td>no</td><td>lancia lo script con <code>powershell</code> e chiude con <code>pause</code></td></tr>
+<tr><td><code>AVVIA_CLAUDE_MSYS_ACCESS.bat</code></td><td>08_BAT</td><td>no</td><td>apre una scheda con il profilo <code>ACCESS MSYS</code> (<code>wt -p &quot;ACCESS MSYS&quot;</code>)</td></tr>
+<tr><td><code>settings.json.bak-AAAAMMGG-HHMMSS</code></td><td>accanto a <code>settings.json</code></td><td>no</td><td>copia di sicurezza creata dallo script prima di ogni scrittura</td></tr>
+</tbody></table></div>
+<h2 id="3-profili-definiti">3 Profili definiti</h2>
+<p>Lo script <code>AGGIORNA_PROFILI_WT.ps1</code> crea o aggiorna questi sette profili. La chiave e' il <code>guid</code>: lo script tocca solo i profili con questi guid e lascia gli altri.</p>
+<div class="tab"><table><thead><tr><th>Profilo (<code>name</code>)</th><th>Colore</th><th>Cartella di partenza (<code>startingDirectory</code>)</th><th>Guid</th></tr></thead><tbody>
+<tr><td><code>ACCESS TB12</code></td><td>Blu <code>#2F80ED</code></td><td><code>MSYS\03_ARCHIVI_TB\MSys_TB12_FILES\MDB</code></td><td><code>{5a7d1f20-3c4b-4e8a-9f10-7b2c3d4e5f01}</code></td></tr>
+<tr><td><code>ACCESS TB01</code></td><td>Arancio <code>#F2994A</code></td><td><code>MSYS\03_ARCHIVI_TB\MSys_TB01_PROGETTI\MDB</code></td><td><code>{5a7d1f21-3c4b-4e8a-9f10-7b2c3d4e5f02}</code></td></tr>
+<tr><td><code>ACCESS MSYS</code></td><td>Viola <code>#9B51E0</code></td><td><code>MSYS</code> (radice, nessun <code>MDB</code>)</td><td><code>{5a7d1f22-3c4b-4e8a-9f10-7b2c3d4e5f03}</code></td></tr>
+<tr><td><code>ACCESS TB30</code></td><td>Verde <code>#27AE60</code></td><td><code>MSYS\03_ARCHIVI_TB\Msys_TB30_UTIL\MDB</code></td><td><code>{5a7d1f23-3c4b-4e8a-9f10-7b2c3d4e5f04}</code></td></tr>
+<tr><td><code>ACCESS TB40</code></td><td>Rosso <code>#EB5757</code></td><td><code>MSYS\03_ARCHIVI_TB\MSys_TB40_PROG\MDB</code></td><td><code>{5a7d1f24-3c4b-4e8a-9f10-7b2c3d4e5f05}</code></td></tr>
+<tr><td><code>ACCESS TB99</code></td><td>Azzurro <code>#56CCF2</code></td><td><code>MSYS\03_ARCHIVI_TB\MSys_TB99_LINK\MDB</code></td><td><code>{5a7d1f25-3c4b-4e8a-9f10-7b2c3d4e5f06}</code></td></tr>
+<tr><td><code>ACCESS TB06</code></td><td>Rosa <code>#F06292</code></td><td><code>MSYS\03_ARCHIVI_TB\MSys_TB06_MENU\MDB</code></td><td><code>{5a7d1f26-3c4b-4e8a-9f10-7b2c3d4e5f07}</code></td></tr>
+</tbody></table></div>
+<p>Tutti i profili hanno font di dimensione 14 e non sono nascosti. Il profilo predefinito di Windows Terminal non viene toccato dallo script.</p>
+<p><strong>Regola dei percorsi.</strong> Le cartelle dei profili devono seguire la struttura di <code>struttura_repository.txt</code> (vedi <a href="MSYS_05_STRUTTURA_E_COLLEGAMENTI.html">MSYS_05</a>). Dal 08/12/2026 i microprogetti TB stanno in <code>03_ARCHIVI_TB\</code>: un percorso senza quel livello non esiste. Lo script si ferma se una cartella manca e non scrive nulla.</p>
+<h2 id="4-comando-di-avvio">4 Comando di avvio</h2>
+<p>Ogni profilo lancia:</p>
+<pre><code>%SystemRoot%\System32\cmd.exe /k chcp 65001 &gt;nul &amp; set CLAUDE_CODE_DISABLE_TERMINAL_TITLE=1 &amp; claude</code></pre>
+<ul>
+<li class="l0"><code>chcp 65001</code>: codifica UTF-8, perche' i nomi con accenti si vedano bene;</li>
+<li class="l0"><code>set CLAUDE_CODE_DISABLE_TERMINAL_TITLE=1</code>: Claude Code non cambia il titolo della scheda (resta quello del profilo);</li>
+<li class="l0"><code>claude</code>: avvia Claude Code nella cartella di partenza.</li>
+</ul>
+<h2 id="5-come-impostarli-prima-volta-o-dopo-una-modifica">5 Come impostarli (prima volta o dopo una modifica)</h2>
+<ol>
+<li class="l0">Facoltativo: chiudi le schede di Windows Terminal aperte con i profili ACCESS. Lo script tocca solo i sette guid della sezione 3 e lascia gli altri profili come sono; le schede gia' aperte non cambiano.</li>
+<li class="l0">Lancia <code>AGGIORNA_PROFILI_WT.bat</code> (doppio clic da 08_BAT, oppure dal navigatore: R, poi A). La finestra mostra:</li>
+<li class="l1">la cartella del backup creato;</li>
+<li class="l1"><code>settings.json aggiornato e valido.</code>;</li>
+<li class="l1">l'elenco dei profili con il colore.</li>
+<li class="l0">Se compare <code>CARTELLA NON TROVATA per ...</code>, lo script non ha scritto nulla: correggi il percorso in <code>$defs</code> (o sposta la cartella) e rilancia.</li>
+<li class="l0">Riapri Windows Terminal: nel menu <code>+</code> compaiono i profili <code>ACCESS ...</code>.</li>
+<li class="l0">Verifica da riga di comando: <code>wt -p &quot;ACCESS TB12&quot;</code> apre la scheda nella cartella giusta.</li>
+</ol>
+<p><strong>Sicurezza.</strong> Lo script copia <code>settings.json</code> in <code>settings.json.bak-&lt;data&gt;-&lt;ora&gt;</code> prima di scrivere. Scrive in UTF-8 senza BOM e rilegge il file: se non e' valido, ripristina il backup e segnala l'errore.</p>
+<p><strong>Ripristino a mano.</strong> Se qualcosa va storto: chiudi Windows Terminal, copia il file <code>settings.json.bak-...</code> sopra <code>settings.json</code> (con lo stesso nome) e riapri.</p>
+<h2 id="6-come-aggiungere-un-profilo">6 Come aggiungere un profilo</h2>
+<ol>
+<li class="l0">Crea o verifica la cartella del microprogetto (con la sua <code>MDB</code>) e la voce in <a href="MSYS_05_STRUTTURA_E_COLLEGAMENTI.html">MSYS_05</a>.</li>
+<li class="l0">In <code>AGGIORNA_PROFILI_WT.ps1</code> copia un blocco di <code>$defs</code> e cambia:</li>
+<li class="l1"><code>guid</code>: nuovo, univoco, nel formato <code>{xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx}</code> (si puo' generare con <code>[guid]::NewGuid()</code> in PowerShell);</li>
+<li class="l1"><code>name</code> e <code>tabTitle</code>: <code>ACCESS &lt;CODICE&gt;</code>;</li>
+<li class="l1"><code>tabColor</code>: un colore della tavolozza <code>$colori</code> (<code>$colori.Verde</code>, ...);</li>
+<li class="l1"><code>startingDirectory</code>: <code>(Join-Path $archivi &#x27;&lt;CARTELLA&gt;\MDB&#x27;)</code>.</li>
+<li class="l0">Lancia <code>AGGIORNA_PROFILI_WT.bat</code> e verifica l'elenco a video.</li>
+<li class="l0">Aggiorna questa pagina (sezione 3) con il nuovo profilo.</li>
+</ol>
+<h2 id="7-stato-al-08-12-2026">7 Stato al 08/12/2026</h2>
+<ul>
+<li class="l0">Lo script e' stato corretto: i sei profili TB ora puntano a <code>03_ARCHIVI_TB\</code>. Verificato in sola lettura: sintassi corretta e tutti e sette i percorsi esistono.</li>
+<li class="l0"><strong>Non ancora eseguito.</strong> Le impostazioni di Windows Terminal sul PC mostrano ancora i percorsi vecchi (senza <code>03_ARCHIVI_TB\</code>) per i sei profili TB. Per allinearle va lanciato <code>AGGIORNA_PROFILI_WT.bat</code> (sezione 5).</li>
+<li class="l0">Il profilo <code>ACCESS MSYS</code> era gia' corretto.</li>
+<li class="l0">Non e' stato verificato se altri bat o collegamenti citano ancora percorsi senza <code>03_ARCHIVI_TB\</code>: da controllare con una ricerca nella radice MSYS.</li>
+</ul></article></main>
+<footer>generato da STRUMENTI\genera_master_plan.py il 08/12/2026 19:25 &middot; sorgente: file .md con lo stesso nome</footer>
+<script src="MSYS_MENU.js"></script>
+</body></html>

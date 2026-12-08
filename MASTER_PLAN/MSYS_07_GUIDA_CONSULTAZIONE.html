@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MSYS 07 - Guida alla consultazione (livello 0)</title><link rel="stylesheet" href="MSYS_stile.css"></head>
+<body><header><div class="pagine"><a href="MSYS_00_ALBERO_PROGETTO.html">ALBERO PROGETTO</a><a href="MSYS_00_MASTER_PLAN.html">MASTER PLAN</a><a href="MSYS_00_REGOLE_CODIFICA.html">REGOLE CODIFICA</a><a href="MSYS_00_TABELLA_CORRISPONDENZA.html">TABELLA CORRISPONDENZA</a><a href="MSYS_01_INVENTARIO.html">INVENTARIO</a><a href="MSYS_02_COLLEGAMENTI_TOLTI.html">COLLEGAMENTI TOLTI</a><a href="MSYS_03_COLLAUDO.html">COLLAUDO</a><a href="MSYS_04_COLLEGAMENTI_FUORI_MSYS.html">COLLEGAMENTI FUORI MSYS</a><a href="MSYS_05_STRUTTURA_E_COLLEGAMENTI.html">STRUTTURA E COLLEGAMENTI</a><a href="MSYS_06_OPERAZIONI_COLLETTIVE.html">OPERAZIONI COLLETTIVE</a><a href="MSYS_07_GUIDA_CONSULTAZIONE.html">GUIDA CONSULTAZIONE</a><a href="MSYS_08_PROFILI_WINDOWS_TERMINAL.html">PROFILI WINDOWS TERMINAL</a><a href="MSYS_09_GITHUB.html">GITHUB</a></div></header>
+<main><nav class="toc"><a href="#1-da-dove-partire-domanda-pagina">1 Da dove partire: domanda -&gt; pagina</a><a href="#2-glossario-dei-codici">2 Glossario dei codici</a><a href="#3-come-nominare-un-oggetto-nuovo-checklist">3 Come nominare un oggetto nuovo (checklist)</a><a href="#4-incoerenze-aperte-da-chiudere">4 Incoerenze aperte (da chiudere)</a></nav><article><h1 id="msys-07-guida-alla-consultazione-livello-0">MSYS 07 - Guida alla consultazione (livello 0)</h1>
+<div class="nota">Sorgente: si modifica SOLO questo file <code>.md</code>, l'<code>.html</code> si rigenera con <code>GENERA_MASTER_PLAN.bat</code>.<br><strong>Ultimo aggiornamento: 08/12/2026.</strong> Pagina di partenza per chiunque (utente o assistente) debba capire il progetto. Non ripete le regole: indica dove stanno e cosa significano i codici.<br>Torna al <a href="MSYS_00_MASTER_PLAN.html">Master plan generale</a> - regole complete in <a href="MSYS_00_REGOLE_CODIFICA.html">Regole di codifica</a>.</div>
+<h2 id="1-da-dove-partire-domanda-pagina">1 Da dove partire: domanda -&gt; pagina</h2>
+<div class="tab"><table><thead><tr><th>Domanda</th><th>Dove si trova la risposta</th></tr></thead><tbody>
+<tr><td>Come si chiama un oggetto nuovo? Quali regole di nome?</td><td><a href="MSYS_00_REGOLE_CODIFICA.html">Regole di codifica</a> sez. 2 e <a href="MSYS_00_MASTER_PLAN.html#02b-regole-di-programmazione-e-i-4-livelli-di-codice">#02b</a>; codici in sezione 2 di questa pagina</td></tr>
+<tr><td>Quali regole generali valgono per tutti i microprogetti?</td><td><a href="MSYS_00_MASTER_PLAN.html#01b-regole-generali-valide-per-tutti-i-microprogetti">#01b</a>: R1-R9 e lista di controllo prima di modificare</td></tr>
+<tr><td>Come si aprono i microprogetti con Claude Code da Windows Terminal? Come si aggiunge un profilo?</td><td><a href="MSYS_08_PROFILI_WINDOWS_TERMINAL.html">MSYS_08 Profili Windows Terminal</a>, <code>AGGIORNA_PROFILI_WT.bat</code></td></tr>
+<tr><td>Cosa fa ogni bat collettivo (pull, push, salvataggi, master plan)?</td><td><a href="MSYS_06_OPERAZIONI_COLLETTIVE.html">MSYS_06 Operazioni collettive</a>, navigatore <code>MSYS_GESTIONE_ATTIVITA.bat</code></td></tr>
+<tr><td>Come si fa una modifica a un microprogetto?</td><td><a href="MSYS_00_MASTER_PLAN.html#01c-workflow-procedure-e-cartelle">#01c Workflow</a> (W1-W5)</td></tr>
+<tr><td>Chi usa un oggetto o una tabella di un altro microprogetto?</td><td><a href="MSYS_05_STRUTTURA_E_COLLEGAMENTI.html">MSYS_05 Struttura e collegamenti</a></td></tr>
+<tr><td>Quali database esistono, quanti oggetti, quali sono doppi?</td><td><a href="MSYS_01_INVENTARIO.html">MSYS_01 Inventario</a></td></tr>
+<tr><td>Il progetto compila? Ci sono collegamenti rotti?</td><td><a href="MSYS_03_COLLAUDO.html">MSYS_03 Collaudo</a>, lanciato da <code>COLLAUDO_MSYS.bat</code></td></tr>
+<tr><td>Quali collegamenti puntano fuori da MSYS?</td><td><a href="MSYS_04_COLLEGAMENTI_FUORI_MSYS.html">MSYS_04</a></td></tr>
+<tr><td>Un microprogetto fornisce un servizio a un altro?</td><td><a href="MSYS_00_MASTER_PLAN.html#01d-servizi-tra-microprogetti-come-si-offrono-e-come-si-usano">#01d Servizi tra microprogetti</a> (R8)</td></tr>
+<tr><td>Cosa posso prendere dai microprogetti e cosa no (clienti)?</td><td><a href="MSYS_00_MASTER_PLAN.html#01-finalita">#01 Finalita'</a> e W4: ai clienti solo le classi di TB12</td></tr>
+<tr><td>Quali sono le cartelle e i file di ogni livello?</td><td><a href="MSYS_00_MASTER_PLAN.html#02-struttura-cartella-master-e-microprogetti">#02 Struttura</a> e <a href="MSYS_05_STRUTTURA_E_COLLEGAMENTI.html">MSYS_05</a></td></tr>
+<tr><td>Cosa e' stato deciso, cosa e' ancora aperto?</td><td><a href="MSYS_00_MASTER_PLAN.html#11-decisioni-aperte">#11 Decisioni aperte</a> e <a href="MSYS_00_MASTER_PLAN.html#12-aggiornamenti-per-anno-e-data">#12 Aggiornamenti</a></td></tr>
+<tr><td>I manifest casa e ufficio sono uguali?</td><td><a href="MSYS_00_MASTER_PLAN.html#14-confronto-hash-tra-ufficio-e-casa">#14 Confronto hash</a></td></tr>
+<tr><td>Cosa e' il microprogetto X e a cosa serve?</td><td><a href="MSYS_00_MASTER_PLAN.html#04-mappa-dei-microprogetti">MSYS_04 mappa dei microprogetti</a> e il master plan di X, dal menu a sinistra</td></tr>
+</tbody></table></div>
+<h2 id="2-glossario-dei-codici">2 Glossario dei codici</h2>
+<h3 id="2-1-codici-di-progetto-e-microprogetto">2.1 Codici di progetto e microprogetto</h3>
+<div class="tab"><table><thead><tr><th>Codice</th><th>Significato</th><th>Esempi</th></tr></thead><tbody>
+<tr><td><code>MSY</code></td><td>progetto MSYS (primo elemento del nome degli oggetti)</td><td><code>MSY_TB30_T01FRM_M01_LAVORI</code></td></tr>
+<tr><td><code>MSys_&lt;COD&gt;</code></td><td>microprogetto: cartella di livello 2 e database <code>MSys_&lt;COD&gt;.mdb</code></td><td><code>MSys_DF14</code>, <code>MSys_TB30</code></td></tr>
+<tr><td><code>DFxx</code></td><td>definizione: valori (dizionari) che alimentano i campi dei <code>TBxx</code>; modello da copiare (<code>MSys_DF00</code>)</td><td><code>MSys_DF14</code></td></tr>
+<tr><td><code>TBxx</code></td><td>archivio di dati, numero progressivo e univoco (non serve sia sequenziale)</td><td><code>MSys_TB30</code>, <code>MSys_TB99_LINK</code></td></tr>
+<tr><td><code>UTxx</code></td><td>utilita' riusabili (ridimensionamento form, classi di servizio); non sono dati</td><td>-</td></tr>
+<tr><td><code>DEF</code></td><td>modello di riferimento per tutti i progetti: solo form master e modelli da copiare</td><td><code>MSys_DEF_FORM_MASTER</code></td></tr>
+<tr><td><code>TREEVIEW</code></td><td>microprogetto di navigazione ad albero</td><td><code>MSys_TREEVIEW</code></td></tr>
+<tr><td><code>ATTIVA_GEST</code></td><td>livello 1, applicazione MASTER con la form <code>AA_MSys_FORM_M01_GESTIONE_OGGETTI_MASTER</code></td><td><code>MSYS_ATTIVA_GEST</code></td></tr>
+<tr><td><code>GE_</code></td><td>front-end (oggetti) del microprogetto, accanto al back-end <code>MSys_&lt;COD&gt;.mdb</code></td><td><code>GE_MSys_DF14.mdb</code></td></tr>
+</tbody></table></div>
+<h3 id="2-2-schema-dei-nomi-degli-oggetti-access">2.2 Schema dei nomi degli oggetti Access</h3>
+<p>Schema: <code>&lt;PROGETTO&gt;_&lt;MICRO&gt;_T&lt;NN&gt;&lt;TIPO&gt;_&lt;RUOLO&gt;&lt;NN&gt;_&lt;NOME&gt;</code>, massimo 64 caratteri.</p>
+<div class="tab"><table><thead><tr><th>Parte</th><th>Significato</th><th>Valori</th></tr></thead><tbody>
+<tr><td><code>PROGETTO</code></td><td>progetto proprietario</td><td><code>MSY</code></td></tr>
+<tr><td><code>MICRO</code></td><td>microprogetto</td><td><code>TB30</code>, <code>DF14</code></td></tr>
+<tr><td><code>T&lt;NN&gt;</code></td><td>tabella di riferimento (2 cifre)</td><td><code>T01</code> = tabella 1 del microprogetto</td></tr>
+<tr><td><code>TIPO</code></td><td>tipo oggetto (3 lettere, maiuscolo)</td><td>vedi 2.3</td></tr>
+<tr><td><code>RUOLO</code></td><td>ruolo nella gerarchia (1 lettera)</td><td>vedi 2.4</td></tr>
+<tr><td><code>NN</code></td><td>progressivo a due cifre</td><td><code>01</code>, <code>02</code></td></tr>
+<tr><td><code>NOME</code></td><td>breve, maiuscolo, parole separate da <code>_</code></td><td><code>LAVORI</code></td></tr>
+</tbody></table></div>
+<h3 id="2-3-tipi-di-oggetto">2.3 Tipi di oggetto</h3>
+<div class="tab"><table><thead><tr><th>Tipo</th><th>Oggetto</th><th>Ruolo tipico</th></tr></thead><tbody>
+<tr><td><code>SEL</code></td><td>query di selezione</td><td><code>G</code></td></tr>
+<tr><td><code>UPD</code></td><td>query di aggiornamento</td><td><code>G</code></td></tr>
+<tr><td><code>DEL</code></td><td>query di cancellazione</td><td><code>G</code></td></tr>
+<tr><td><code>INS</code></td><td>query di inserimento</td><td><code>G</code></td></tr>
+<tr><td><code>FRM</code></td><td>form</td><td><code>M</code> o <code>S</code></td></tr>
+<tr><td><code>RPT</code></td><td>report</td><td><code>M</code> o <code>S</code></td></tr>
+<tr><td><code>MDL</code></td><td>modulo standard</td><td><code>G</code></td></tr>
+<tr><td><code>CLS</code></td><td>classe (es. classi di base TB12)</td><td><code>G</code></td></tr>
+</tbody></table></div>
+<h3 id="2-4-ruoli">2.4 Ruoli</h3>
+<div class="tab"><table><thead><tr><th>Ruolo</th><th>Significato</th><th>Usato per</th></tr></thead><tbody>
+<tr><td><code>M</code></td><td>master: oggetto principale</td><td>form, report</td></tr>
+<tr><td><code>S</code></td><td>sottoggetto: sottoform, sotto-report</td><td>form, report</td></tr>
+<tr><td><code>G</code></td><td>generico, senza gerarchia</td><td>query, moduli, classi</td></tr>
+</tbody></table></div>
+<h3 id="2-5-nomi-di-tabella">2.5 Nomi di tabella</h3>
+<p>Schema: <code>Msys_&lt;MICRO&gt;_Tbl&lt;NN&gt;_&lt;NOME&gt;</code>, numerazione progressiva nel microprogetto. Tabelle di supporto con nomi espliciti: <code>MASTER</code>, <code>OBJECT_MAPP</code>, <code>TMP</code>. Esempi: <code>Msys_TB30_Tbl01_MASTER</code>, <code>Msys_DF14_Tbl01_DLL</code>.</p>
+<h3 id="2-6-filtri-che-il-nome-permette">2.6 Filtri che il nome permette</h3>
+<div class="tab"><table><thead><tr><th>Filtro</th><th>Estrae</th></tr></thead><tbody>
+<tr><td><code>MSY_*</code></td><td>tutto il progetto MSYS</td></tr>
+<tr><td><code>MSY_TB30_*</code></td><td>tutto il microprogetto TB30</td></tr>
+<tr><td><code>*_T01*</code></td><td>tutto cio' che e' collegato alla tabella 1, di qualunque progetto</td></tr>
+<tr><td><code>*_T01SEL*</code></td><td>tutte le select della tabella 1</td></tr>
+<tr><td><code>MSY_*_T01FRM_M*</code></td><td>le form master della tabella 1 di MSYS</td></tr>
+</tbody></table></div>
+<h2 id="3-come-nominare-un-oggetto-nuovo-checklist">3 Come nominare un oggetto nuovo (checklist)</h2>
+<ol>
+<li class="l0">Decidere il microprogetto (#04) e il progetto (<code>MSY</code>).</li>
+<li class="l0">Scegliere la tabella di riferimento <code>T&lt;NN&gt;</code> e il tipo (2.3) e il ruolo (2.4).</li>
+<li class="l0">Comporre il nome con lo schema 2.2 e controllare che sia sotto 64 caratteri.</li>
+<li class="l0">Scrivere la <strong>Description</strong> dell'oggetto: nome esteso e attivita'. Senza Description non e' accettato (le regole chiedono che ogni oggetto ce l'abbia).</li>
+<li class="l0">Se e' codice: il sorgente va in testo dentro <code>OBJECT\</code> (solo <code>.cls .bas .frm .md .bat .ps1</code>).</li>
+<li class="l0">Aggiornare l'inventario e il master plan del microprogetto (generati dagli strumenti, non a mano).</li>
+</ol>
+<h2 id="4-incoerenze-aperte-da-chiudere">4 Incoerenze aperte (da chiudere)</h2>
+<p>Queste sono note: non si correggono da sole. Ogni voce dice dove sta il problema e chi decide.</p>
+<div class="tab"><table><thead><tr><th>#</th><th>Incoerenza</th><th>Dove</th><th>Azione proposta</th></tr></thead><tbody>
+<tr><td>1</td><td>Lo schema dichiara il progetto <code>MSY_</code>, ma gli oggetti reali di <code>MSys_DF14</code> usano <code>Msys_DF14_...</code></td><td><a href="MSYS_00_REGOLE_CODIFICA.html">Regole di codifica</a> sez. 6 e #02b</td><td>riallineare quando si toccano gli oggetti, con la tabella di corrispondenza (regola della sezione 2.6 delle regole)</td></tr>
+<tr><td>2</td><td>La W5 cita la cartella <code>MSys_AA_PROJECT_E_MASTER_PLAN</code>, che non esiste piu'</td><td><a href="MSYS_00_MASTER_PLAN.html#01c-workflow-procedure-e-cartelle">#01c W5</a></td><td>correggere il percorso in <code>00_PROGETTO_MASTER_PLAN\MSys_DEF_MSYS_PROJECT\</code></td></tr>
+<tr><td>3</td><td>Il master plan generale cita <code>MSYS_ATTIVA_GEST\OBJECT\MASTER_PLAN\...</code> come base di partenza; nella radice MSYS non compare una cartella con quel nome (da verificare)</td><td><a href="MSYS_00_MASTER_PLAN.html">#00 header</a></td><td>verificare il percorso attuale e aggiornare</td></tr>
+<tr><td>4</td><td>Non tutti i percorsi di <code>STRUMENTI\</code> sono aggiornati nel master plan generale dopo la riorganizzazione dell'08/12/2026</td><td><a href="MSYS_06_OPERAZIONI_COLLETTIVE.html">MSYS_06</a>, <a href="MSYS_00_MASTER_PLAN.html#13-collaudo-e-strumenti-di-controllo">#13</a></td><td>verifica periodica, con la lista di <code>STRUMENTI\</code></td></tr>
+<tr><td>5</td><td>Il bat <code>git_CANCELLA_TUTTE_LE_DIRECTORY.bat</code> (08_BAT) chiede di lanciare prima <code>DOS_ATTIVA_TUTTI_GIT.bat</code>, eliminato l'08/12/2026: il bat va riverificato prima di ogni uso</td><td><a href="MSYS_06_OPERAZIONI_COLLETTIVE.html">MSYS_06</a> sez. 3</td><td>decidere se riscriverlo o eliminarlo</td></tr>
+<tr><td>6</td><td><code>MSys_DF14</code> usa ancora i nomi del periodo precedente</td><td><a href="MSYS_00_MASTER_PLAN.html#02b-regole-di-programmazione-e-i-4-livelli-di-codice">#02b</a></td><td>riallineamento allo schema 2.2 quando si toccano gli oggetti</td></tr>
+</tbody></table></div></article></main>
+<footer>generato da STRUMENTI\genera_master_plan.py il 08/12/2026 19:25 &middot; sorgente: file .md con lo stesso nome</footer>
+<script src="MSYS_MENU.js"></script>
+</body></html>

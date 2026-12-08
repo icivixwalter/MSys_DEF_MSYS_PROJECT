@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MSYS - Tabella di corrispondenza (vecchio percorso → nuovo percorso)</title><link rel="stylesheet" href="MSYS_stile.css"></head>
+<body><header><div class="pagine"><a href="MSYS_00_ALBERO_PROGETTO.html">ALBERO PROGETTO</a><a href="MSYS_00_MASTER_PLAN.html">MASTER PLAN</a><a href="MSYS_00_REGOLE_CODIFICA.html">REGOLE CODIFICA</a><a href="MSYS_00_TABELLA_CORRISPONDENZA.html">TABELLA CORRISPONDENZA</a><a href="MSYS_01_INVENTARIO.html">INVENTARIO</a><a href="MSYS_02_COLLEGAMENTI_TOLTI.html">COLLEGAMENTI TOLTI</a><a href="MSYS_03_COLLAUDO.html">COLLAUDO</a><a href="MSYS_04_COLLEGAMENTI_FUORI_MSYS.html">COLLEGAMENTI FUORI MSYS</a><a href="MSYS_05_STRUTTURA_E_COLLEGAMENTI.html">STRUTTURA E COLLEGAMENTI</a><a href="MSYS_06_OPERAZIONI_COLLETTIVE.html">OPERAZIONI COLLETTIVE</a><a href="MSYS_07_GUIDA_CONSULTAZIONE.html">GUIDA CONSULTAZIONE</a><a href="MSYS_08_PROFILI_WINDOWS_TERMINAL.html">PROFILI WINDOWS TERMINAL</a><a href="MSYS_09_GITHUB.html">GITHUB</a></div></header>
+<main><nav class="toc"><a href="#1-livelli">1. Livelli</a><a href="#2-cartelle-di-primo-livello">2. Cartelle di primo livello</a><a href="#3-microprogetti-dfxx-02-modello-df">3. Microprogetti DFxx (<code>02_MODELLO_DF</code>)</a><a href="#4-database-mdb-in-archivi-e-utilit">4. Database <code>.mdb</code> in archivi e utilità</a><a href="#5-script-di-radice">5. Script di radice</a><a href="#6-decisioni-tutte-chiuse">6. Decisioni (tutte chiuse)</a><a href="#7-ordine-di-esecuzione-dello-spostamento">7. Ordine di esecuzione dello spostamento</a></nav><article><h1 id="msys-tabella-di-corrispondenza-vecchio-percorso-nuovo-percorso">MSYS - Tabella di corrispondenza (vecchio percorso → nuovo percorso)</h1>
+<p>Stato: <strong>decisioni chiuse, nessuna modifica applicata</strong>. Lo spostamento segue l'ordine della sezione 7.</p>
+<p>Legenda azioni: <strong>SPOSTA</strong> (cambia percorso), <strong>RINOMINA</strong> (cambia nome), <strong>INVARIATO</strong>, <strong>DECIDERE</strong> (serve una scelta), <strong>ELIMINA</strong> (dopo verifica).</p>
+<h2 id="1-livelli">1. Livelli</h2>
+<div class="tab"><table><thead><tr><th>Livello</th><th>Cartella</th></tr></thead><tbody>
+<tr><td><code>00_PROGETTO_MASTER_PLAN</code></td><td>progetto e master plan</td></tr>
+<tr><td><code>01_FORM_MASTER</code></td><td>form master generale</td></tr>
+<tr><td><code>02_MODELLO_DF</code></td><td>modelli DFxx da ricopiare con i bat</td></tr>
+<tr><td><code>03_ARCHIVI_TB</code></td><td>archivi di gestione</td></tr>
+<tr><td><code>04_TREEVIEW</code></td><td>treeview</td></tr>
+<tr><td><code>05_HASH</code></td><td>confronto hash e manifest</td></tr>
+<tr><td><code>06_SALVATAGGI</code></td><td>backup e archivi</td></tr>
+</tbody></table></div>
+<h2 id="2-cartelle-di-primo-livello">2. Cartelle di primo livello</h2>
+<div class="tab"><table><thead><tr><th>Vecchio percorso</th><th>Nuovo percorso</th><th>Azione</th><th>Note</th></tr></thead><tbody>
+<tr><td><code>MSys_DEF_MSYS_PROJECT\</code></td><td><code>00_PROGETTO_MASTER_PLAN\MSys_DEF_MSYS_PROJECT\</code></td><td>SPOSTA</td><td>contiene master plan, regole, tabella corrispondenza</td></tr>
+<tr><td><code>MSys_BASE_DEF_PROJECT\</code></td><td><code>00_PROGETTO_MASTER_PLAN\MSys_BASE_DEF_PROJECT\</code></td><td>SPOSTA</td><td><strong>vuota</strong>: regole da caricare</td></tr>
+<tr><td><code>MSYS_DEF_FORM_MASTER\</code></td><td><code>01_FORM_MASTER\MSys_DEF_FORM_MASTER\</code></td><td>SPOSTA</td><td>form master da cui partire</td></tr>
+<tr><td><code>MSYS_ATTIVA_GEST\</code></td><td>—</td><td>ELIMINA</td><td>progetto sostituito da <code>MSYS_DEF_FORM_MASTER</code>; <strong>prima</strong> verificare modifiche non su GitHub e <code>git_*.BAT</code></td></tr>
+<tr><td><code>MSys_DF00</code> … <code>MSys_DF14</code></td><td><code>02_MODELLO_DF\MSys_DFxx\</code></td><td>SPOSTA</td><td>vedi sezione 3</td></tr>
+<tr><td><code>MSys_TB01_PROGETTI\</code></td><td><code>03_ARCHIVI_TB\MSys_TB01_PROGETTI\</code></td><td>SPOSTA</td><td></td></tr>
+<tr><td><code>MSys_TB06_MENU\</code></td><td><code>03_ARCHIVI_TB\MSys_TB06_MENU\</code></td><td>SPOSTA</td><td></td></tr>
+<tr><td><code>MSys_TB40_PROG\</code></td><td><code>03_ARCHIVI_TB\MSys_TB40_PROG\</code></td><td>SPOSTA</td><td></td></tr>
+<tr><td><code>MSys_TB99_LINK\</code></td><td><code>03_ARCHIVI_TB\MSys_TB99_LINK\</code></td><td>SPOSTA</td><td>catalogo tabelle: aggiornare <strong>tutti</strong> i percorsi interni</td></tr>
+<tr><td><code>Msys_TB12_FILES\</code></td><td><code>03_ARCHIVI_TB\MSys_TB12_FILES\</code></td><td>RINOMINA + SPOSTA</td><td><code>Msys_</code> → <code>MSys_</code> per uniformità</td></tr>
+<tr><td><code>Msys_TB30_UTIL\</code></td><td><code>03_ARCHIVI_TB\Msys_TB30_UTIL\</code></td><td>SPOSTA</td><td><code>TB30</code> è un archivio: resta tra gli archivi con il codice attuale. Il nome verrà reso significativo in una fase successiva</td></tr>
+<tr><td><code>MSys_TREEVIEW\</code></td><td><code>04_TREEVIEW\MSys_TREEVIEW\</code></td><td>SPOSTA</td><td>funzionante, da completare</td></tr>
+<tr><td><code>MSYS_HASH\</code></td><td><code>05_HASH\</code></td><td>RINOMINA + SPOSTA</td><td>ricostruire con lo script di manifest</td></tr>
+<tr><td><code>AA_SALVATAGGI\</code></td><td><code>06_SALVATAGGI\</code></td><td>RINOMINA + SPOSTA</td><td>backup zip</td></tr>
+<tr><td><code>MDB\</code> (radice)</td><td>—</td><td>DECIDERE</td><td>cartella residua, nessun database</td></tr>
+<tr><td><code>TEST_SYNC\</code></td><td>—</td><td>DECIDERE</td><td>cartella di prova, 4 voci</td></tr>
+<tr><td><code>tmpmz5mpx5a\</code>, <code>a.txt</code></td><td>—</td><td>ELIMINA</td><td>residui, dopo verifica</td></tr>
+</tbody></table></div>
+<h2 id="3-microprogetti-dfxx-02-modello-df">3. Microprogetti DFxx (<code>02_MODELLO_DF</code>)</h2>
+<p>Per ogni <code>MSys_DFxx</code> il percorso cambia in <code>02_MODELLO_DF\MSys_DFxx\</code> e i file <code>.mdb</code> restano con lo stesso nome (sono già referenziati dal catalogo).</p>
+<div class="tab"><table><thead><tr><th>Microprogetto</th><th>Database presenti</th><th>Azione</th><th>Note</th></tr></thead><tbody>
+<tr><td>MSys_DF00</td><td><code>MSys_DF00.mdb</code>, <code>GE_MSys_DF00.mdb</code></td><td>SPOSTA</td><td>modello con i bat</td></tr>
+<tr><td>MSys_DF01</td><td><code>MSys_DF01.mdb</code>, <code>GE_MSys_DF01_COMANDI.mdb</code></td><td>SPOSTA</td><td></td></tr>
+<tr><td>MSys_DF02</td><td><code>MSys_DF02.mdb</code>, <code>GE_MSys_DF02.mdb</code></td><td>SPOSTA</td><td></td></tr>
+<tr><td>MSys_DF03</td><td><code>MSys_DF03.mdb</code>, <code>GE_MSys_DF03.mdb</code></td><td>SPOSTA</td><td></td></tr>
+<tr><td>MSys_DF04</td><td><code>MSys_DF04.mdb</code>, <code>GE_MSys_DF04.mdb</code></td><td>SPOSTA</td><td></td></tr>
+<tr><td>MSys_DF05</td><td><code>MSys_DF05.mdb</code>, <code>GE_MSys_DF05.mdb</code></td><td>SPOSTA</td><td></td></tr>
+<tr><td>MSys_DF06</td><td>nessuno</td><td>DECIDERE</td><td>senza database: modello incompleto?</td></tr>
+<tr><td>MSys_DF10</td><td>nessuno</td><td>DECIDERE</td><td>senza database: modello incompleto?</td></tr>
+<tr><td>MSys_DF11</td><td><code>MSys_DF11.mdb</code>, <code>GE_Msys_DF11_COD_PROGETTO.mdb</code> (2 copie: <code>MDB\</code> e <code>EXE\</code>)</td><td>SPOSTA + DECIDERE</td><td>verificare il duplicato in <code>EXE\</code></td></tr>
+<tr><td>MSys_DF12</td><td><code>MSys_DF12.mdb</code>, <code>GE_MSys_DF12.mdb</code></td><td>SPOSTA</td><td></td></tr>
+<tr><td>MSys_DF13</td><td><code>MSys_DF13.mdb</code>, <code>GE_MSys_DF13.mdb</code></td><td>SPOSTA</td><td>catalogo <code>Msys_DF14_DLL_LIBRERIE</code> punta qui: da correggere</td></tr>
+<tr><td>MSys_DF14</td><td><code>MSys_DF14.mdb</code></td><td>SPOSTA</td><td>regole di codifica già applicate</td></tr>
+</tbody></table></div>
+<h2 id="4-database-mdb-in-archivi-e-utilit">4. Database <code>.mdb</code> in archivi e utilità</h2>
+<div class="tab"><table><thead><tr><th>Vecchio percorso</th><th>Nuovo percorso</th><th>Azione</th><th>Note</th></tr></thead><tbody>
+<tr><td><code>MSYS_DEF_FORM_MASTER\MDB\MSYS_ATTIVA_GEST_OGGETTI.mdb</code></td><td><code>01_FORM_MASTER\MSys_DEF_FORM_MASTER\MDB\Msys_DEF_FORM_MASTER.mdb</code></td><td>RINOMINA</td><td>nome confermato (codice riservato <code>DEF</code>); stesso file dell'ex <code>MSYS_ATTIVA_GEST</code></td></tr>
+<tr><td><code>MSYS_ATTIVA_GEST\MDB\MSYS_ATTIVA_GEST_OGGETTI.mdb</code></td><td>—</td><td>ELIMINA</td><td>duplicato della form master, dopo verifica</td></tr>
+<tr><td><code>MSys_TB01_PROGETTI\MDB\*</code> (4 file)</td><td>invariati, sotto <code>03_ARCHIVI_TB</code></td><td>SPOSTA</td><td></td></tr>
+<tr><td><code>MSys_TB06_MENU\MDB\*</code> (4 file)</td><td>invariati, sotto <code>03_ARCHIVI_TB</code></td><td>SPOSTA</td><td></td></tr>
+<tr><td><code>MSys_TB40_PROG\MDB\*</code> (2 file)</td><td>invariati, sotto <code>03_ARCHIVI_TB</code></td><td>SPOSTA</td><td></td></tr>
+<tr><td><code>MSys_TB99_LINK\MDB\MSys_TB99_LINK.mdb</code></td><td>invariato, sotto <code>03_ARCHIVI_TB</code></td><td>SPOSTA</td><td>catalogo: aggiornare percorsi</td></tr>
+<tr><td><code>Msys_TB12_FILES\MDB\Msys_TB12_FILES.mdb</code></td><td><code>MSys_TB12_FILES\MDB\MSys_TB12_FILES.mdb</code></td><td>RINOMINA cartella</td><td></td></tr>
+<tr><td><code>Msys_TB12_FILES\MDB\OLD_2026_12\*.mdb</code></td><td><code>06_SALVATAGGI\...</code></td><td>SPOSTA</td><td>archivio</td></tr>
+<tr><td><code>Msys_TB30_UTIL\MDB\Msys_TB30_UTIL.mdb</code></td><td>invariato</td><td>SPOSTA</td><td>progetto attuale</td></tr>
+<tr><td><code>Msys_TB30_UTIL\MDB\Msys_TB30_UTIL_2026_12_08\*</code></td><td><code>06_SALVATAGGI\...</code></td><td>SPOSTA</td><td>backup datato</td></tr>
+<tr><td><code>Msys_TB30_UTIL\MDB\OLD\*</code> (5 file)</td><td><code>06_SALVATAGGI\...</code></td><td>SPOSTA</td><td>archivio, anche <code>MSYS_UTILITA.mdb</code></td></tr>
+<tr><td><code>MSys_TREEVIEW\MDB\TREEVIEW.mdb</code></td><td>invariato</td><td>SPOSTA</td><td>codice <code>UT03</code> (decisione 5)</td></tr>
+</tbody></table></div>
+<h2 id="5-script-di-radice">5. Script di radice</h2>
+<div class="tab"><table><thead><tr><th>File</th><th>Azione</th><th>Note</th></tr></thead><tbody>
+<tr><td><code>DOS_ATTIVA_*.bat</code>, <code>DOS_FOR_*.bat</code>, <code>AGGIORNA_PROFILI_WT.*</code>, <code>AVVIA_CLAUDE_MSYS_ACCESS.bat</code>, <code>CONFRONTA_HASH.ps1</code></td><td>RIVEDERE percorsi</td><td>aggiornare i percorsi interni</td></tr>
+<tr><td><code>git_*.BAT</code>, <code>git_*.txt</code></td><td>RIVEDERE</td><td>non toccare finché non si creano i repository</td></tr>
+</tbody></table></div>
+<h2 id="6-decisioni-tutte-chiuse">6. Decisioni (tutte chiuse)</h2>
+<p>Nessuna cartella o file viene eliminato: ciò che non serve va in <code>06_SALVATAGGI</code>.</p>
+<div class="tab"><table><thead><tr><th>#</th><th>Questione</th><th>Decisione</th><th>Motivo</th></tr></thead><tbody>
+<tr><td>1</td><td>Nome del database della form master</td><td><code>Msys_DEF_FORM_MASTER.mdb</code></td><td>codice riservato <code>DEF</code>, top-down</td></tr>
+<tr><td>2</td><td><code>Msys_TB30_UTIL</code></td><td>resta in <code>03_ARCHIVI_TB</code>, codice <code>TB30</code></td><td>è un archivio; il nome significativo verrà dopo</td></tr>
+<tr><td>3</td><td><code>MSys_DF06</code> e <code>MSys_DF10</code></td><td>restano in <code>02_MODELLO_DF</code>, marcati <strong>in definizione, non ricopiare</strong></td><td>contengono solo sottocartelle vuote; non si eliminano</td></tr>
+<tr><td>4</td><td>Doppia copia <code>GE_Msys_DF11_COD_PROGETTO.mdb</code></td><td><strong>non è un duplicato</strong>: i due file hanno dimensione e data diverse. Tengo <code>MDB\</code> come copia di lavoro. La copia <code>EXE\</code> va in <code>06_SALVATAGGI\MSys_DF11_EXE\</code>, dopo aver verificato che nessun bat o collegamento la usi</td><td>evita di perdere una versione</td></tr>
+<tr><td>5</td><td>Codice di <code>TREEVIEW.mdb</code></td><td><code>UT03</code> (utilità di interfaccia)</td><td>è un'applicazione riusabile, non un archivio né una definizione</td></tr>
+<tr><td>6</td><td><code>MDB\</code> radice e <code>TEST_SYNC\</code></td><td><code>MDB\</code> contiene solo <code>LOGS\</code>: va in <code>06_SALVATAGGI\MDB_RADICE_LOGS\</code>. <code>TEST_SYNC\</code> è un repository git di prova: va in <code>06_SALVATAGGI\TEST_SYNC\</code>, con il suo <code>.git</code></td><td>archiviare, non eliminare</td></tr>
+<tr><td>7</td><td>Prefissi <code>MSys_</code> / <code>Msys_</code></td><td><strong>cartelle</strong> dei microprogetti: <code>MSys_&lt;CODICE&gt;</code>. <strong>Oggetti e file</strong> <code>.mdb</code>: <code>Msys_</code> come da regole di codifica. I nomi <code>.mdb</code> esistenti restano invariati, salvo quelli espressamente indicati in questa tabella</td><td>un solo criterio per tipo di elemento</td></tr>
+</tbody></table></div>
+<p>Nota sulla cartella <code>MSYS_HASH\</code>: è un repository git. Si rinomina in <code>05_HASH\</code> mantenendo il <code>.git</code>, non si ricrea.</p>
+<h2 id="7-ordine-di-esecuzione-dello-spostamento">7. Ordine di esecuzione dello spostamento</h2>
+<p>Da eseguire solo dopo conferma esplicita. Ogni passo ha un controllo prima di passare al successivo.</p>
+<ol>
+<li class="l0"><strong>Backup</strong> di <code>.bat</code>, <code>.ps1</code>, <code>Msys_TB99_LINK.mdb</code> e del file dei link delle tabelle.</li>
+<li class="l0"><strong>Verifica riferimenti</strong>: cercare nei <code>.bat</code> e nei collegamenti i percorsi che cambiano (in particolare <code>MSys_DF11\EXE\</code>).</li>
+<li class="l0"><strong>Creazione dei livelli</strong> <code>00</code>…<code>06</code> vuoti, senza spostare nulla.</li>
+<li class="l0"><strong>Spostamento per livelli</strong>, in quest'ordine: <code>00</code> (regole e master plan), <code>06</code> (archivi residui), <code>01</code> (form master), <code>02</code> (DFxx), <code>03</code> (TBxx), <code>04</code> (TREEVIEW), <code>05</code> (hash).</li>
+<li class="l0"><strong>Aggiornamento dei riferimenti</strong>: bat, collegamenti delle tabelle, catalogo <code>Msys_TB99_LINK</code>.</li>
+<li class="l0"><strong>Verifica</strong>: aprire la form master e un microprogetto, controllare che i collegamenti funzionino, poi rigenerare l'albero.</li>
+<li class="l0"><strong>Solo dopo</strong>: creazione dei repository GitHub sui nomi definitivi.</li>
+</ol></article></main>
+<footer>generato da STRUMENTI\genera_master_plan.py il 08/12/2026 19:25 &middot; sorgente: file .md con lo stesso nome</footer>
+<script src="MSYS_MENU.js"></script>
+</body></html>

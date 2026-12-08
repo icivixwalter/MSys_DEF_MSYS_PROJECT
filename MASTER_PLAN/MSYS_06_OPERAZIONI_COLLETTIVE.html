@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MSYS 06 - Operazioni collettive (livello 0)</title><link rel="stylesheet" href="MSYS_stile.css"></head>
+<body><header><div class="pagine"><a href="MSYS_00_ALBERO_PROGETTO.html">ALBERO PROGETTO</a><a href="MSYS_00_MASTER_PLAN.html">MASTER PLAN</a><a href="MSYS_00_REGOLE_CODIFICA.html">REGOLE CODIFICA</a><a href="MSYS_00_TABELLA_CORRISPONDENZA.html">TABELLA CORRISPONDENZA</a><a href="MSYS_01_INVENTARIO.html">INVENTARIO</a><a href="MSYS_02_COLLEGAMENTI_TOLTI.html">COLLEGAMENTI TOLTI</a><a href="MSYS_03_COLLAUDO.html">COLLAUDO</a><a href="MSYS_04_COLLEGAMENTI_FUORI_MSYS.html">COLLEGAMENTI FUORI MSYS</a><a href="MSYS_05_STRUTTURA_E_COLLEGAMENTI.html">STRUTTURA E COLLEGAMENTI</a><a href="MSYS_06_OPERAZIONI_COLLETTIVE.html">OPERAZIONI COLLETTIVE</a><a href="MSYS_07_GUIDA_CONSULTAZIONE.html">GUIDA CONSULTAZIONE</a><a href="MSYS_08_PROFILI_WINDOWS_TERMINAL.html">PROFILI WINDOWS TERMINAL</a><a href="MSYS_09_GITHUB.html">GITHUB</a></div></header>
+<main><nav class="toc"><a href="#1-cosa-sono">1 Cosa sono</a><a href="#2-il-navigatore-msys-gestione-attivita-bat">2 Il navigatore <code>MSYS_GESTIONE_ATTIVITA.bat</code></a><a href="#3-dove-stanno-i-file">3 Dove stanno i file</a><a href="#4-regole-d-uso">4 Regole d'uso</a><a href="#5-sequenza-consigliata">5 Sequenza consigliata</a><a href="#6-stato-al-08-12-2026">6 Stato al 08/12/2026</a></nav><article><h1 id="msys-06-operazioni-collettive-livello-0">MSYS 06 - Operazioni collettive (livello 0)</h1>
+<div class="nota">Sorgente: si modifica SOLO questo file <code>.md</code>, l'<code>.html</code> si rigenera con <code>GENERA_MASTER_PLAN.bat</code>.<br><strong>Ultimo aggiornamento: 08/12/2026.</strong> Pagina creata per dare contezza di cosa fa ogni bat collettivo, prima dispersi tra la radice MSYS e <code>STRUMENTI\</code>.<br>Torna al <a href="MSYS_00_MASTER_PLAN.html">Master plan generale</a> - regole in <a href="MSYS_00_MASTER_PLAN.html#01b-regole-generali-valide-per-tutti-i-microprogetti">#01b</a> (R9) e <a href="MSYS_00_MASTER_PLAN.html#08-salvataggi">#08 Salvataggi</a>.</div>
+<h2 id="1-cosa-sono">1 Cosa sono</h2>
+<p>Le operazioni collettive lavorano su <strong>tutti i microprogetti insieme</strong>, senza entrare in ogni cartella. Non sostituiscono i bat dei singoli microprogetti (<code>git_*.BAT</code>, <code>Zip_N70_*</code>): li coordinano.</p>
+<p>Punto d'ingresso unico: <strong><code>MSYS_GESTIONE_ATTIVITA.bat</code></strong>, nella cartella madre MSYS. Tutti gli altri bat stanno nella cartella 08_BAT. Lavora sul disco locale C:.</p>
+<h2 id="2-il-navigatore-msys-gestione-attivita-bat">2 Il navigatore <code>MSYS_GESTIONE_ATTIVITA.bat</code></h2>
+<p>Il navigatore e' a lettere: <code>M</code> master plan, <code>G</code> git collettivo, <code>S</code> salvataggi, <code>R</code> profili Windows Terminal, <code>I</code> istruzioni d'uso; ogni voce apre un sottomenu, <code>0</code> torna al livello sopra. La tabella seguente descrive le operazioni, con i numeri della versione precedente; la corrispondenza con le lettere e':</p>
+<div class="tab"><table><thead><tr><th>Operazione</th><th>Lettere nel navigatore</th></tr></thead><tbody>
+<tr><td>STATO</td><td><code>G</code> poi <code>T</code></td></tr>
+<tr><td>PULL</td><td><code>G</code> poi <code>P</code></td></tr>
+<tr><td>COMMIT (nuovo: solo locale, messaggio e SI, nessun push)</td><td><code>G</code> poi <code>C</code></td></tr>
+<tr><td>PUSH</td><td><code>G</code> poi <code>U</code></td></tr>
+<tr><td>MANIFESTI</td><td><code>G</code> poi <code>F</code></td></tr>
+<tr><td>MASTER PLAN (apri / rigenera / microprogetti)</td><td><code>M</code> poi <code>A</code> / <code>R</code> / <code>M</code></td></tr>
+<tr><td>COLLAUDO</td><td><code>M</code> poi <code>C</code></td></tr>
+<tr><td>SALVATAGGI (tutti / un progetto)</td><td><code>S</code> poi <code>T</code> / <code>U</code></td></tr>
+<tr><td>PROFILI (aggiorna / apri ACCESS MSYS)</td><td><code>R</code> poi <code>A</code> / <code>O</code></td></tr>
+</tbody></table></div>
+<div class="tab"><table><thead><tr><th>Voce</th><th>Script richiamato</th><th>Cosa fa</th><th>Scrive</th><th>Condizioni</th><th>Log</th></tr></thead><tbody>
+<tr><td><strong>1 STATO</strong></td><td><code>STRUMENTI\AGGIORNA_TUTTO.ps1 -Azione STATO</code></td><td>per ogni repository: branch, modifiche locali, commit avanti/indietro rispetto a GitHub (dopo un fetch)</td><td>niente</td><td>nessuna</td><td>solo a video</td></tr>
+<tr><td><strong>2 PULL</strong></td><td><code>AGGIORNA_TUTTO.ps1 -Azione PULL</code></td><td><code>git pull --ff-only</code> su ogni repository; mai forzato; elenca a fine corsa quelli da risolvere a mano</td><td>copie locali dei repository</td><td>connessione a GitHub</td><td>solo a video</td></tr>
+<tr><td><strong>3 PUSH</strong></td><td><code>AGGIORNA_TUTTO.ps1 -Azione PUSH</code></td><td>invia su GitHub <strong>solo</strong> i repository con commit pendenti e senza divergenza; i divergenti sono saltati</td><td>GitHub</td><td>digitare <code>SI</code> per confermare</td><td>solo a video</td></tr>
+<tr><td><strong>4 MANIFESTI</strong></td><td><code>05_HASH\GENERA_MANIFEST_HASH.ps1 -Luogo UFFICIO</code> oppure <code>CASA</code></td><td>manifest SHA-256 del codice puro (<code>OBJECT\</code>) di ogni microprogetto e hash totale (#14)</td><td><code>05_HASH\</code></td><td>scegliere il luogo</td><td>nessuno</td></tr>
+<tr><td><strong>5 MASTER PLAN</strong></td><td><code>AGGIORNA_TUTTO.ps1 -Azione MASTERPLAN</code>, che richiama <code>STRUMENTI\GENERA_MASTER_PLAN_GENERICO.ps1</code> per ogni microprogetto con <code>OBJECT\</code></td><td>riscrive <strong>solo</strong> il blocco <code>GENERATO</code> (tabella di tabelle, query, form, report con Description) in <code>OBJECT\MASTER_PLAN\*_00_MASTER_PLAN.md</code>; il resto del file non si tocca</td><td>i <code>.md</code> dei microprogetti</td><td>database aperti in sola lettura (DAO); saltati i microprogetti senza database o senza marcatori</td><td>a video</td></tr>
+<tr><td><strong>6 SALVATAGGI</strong></td><td><code>STRUMENTI\SALVATAGGI_COLLETTIVI.ps1</code></td><td>un archivio 7z con data per microprogetto in <code>06_SALVATAGGI\&lt;sigla&gt;_SALVATAGGI\</code>; non cancella mai un archivio esistente; esclude <code>AA_SALVATAGGI</code>, <code>AA_BACKUP_GITHUB</code>, <code>BACKUP_*</code>, <code>.ldb</code>, <code>.laccdb</code>, <code>~$*</code></td><td><code>06_SALVATAGGI\</code></td><td><strong>Access chiuso</strong> (altrimenti si ferma); digitare <code>SI</code></td><td><code>06_SALVATAGGI\SALVATAGGI_LOG.txt</code></td></tr>
+</tbody></table></div>
+<p>Codici di uscita dei salvataggi: 0 = tutto salvato; 1 = alcuni errori; 2 = non eseguito (Access aperto o 7-Zip assente).</p>
+<h2 id="3-dove-stanno-i-file">3 Dove stanno i file</h2>
+<div class="tab"><table><thead><tr><th>File</th><th>Posizione</th><th>Su GitHub?</th><th>Cosa è</th></tr></thead><tbody>
+<tr><td><code>MSYS_COLLETTIVI.bat</code></td><td>eliminato 08/12/2026</td><td>sostituito dal navigatore <code>MSYS_GESTIONE_ATTIVITA.bat</code> (radice)</td></tr>
+<tr><td><code>DOS_ATTIVA_TUTTI_PULL_GIT.bat</code></td><td>08_BAT</td><td>no</td><td>scorciatoia: lancia la voce 2 PULL</td></tr>
+<tr><td><code>DOS_ATTIVA_7ZIP_INCREMENTALE_INTERNO.bat</code></td><td>08_BAT</td><td>no</td><td>scorciatoia: lancia la voce 6 SALVATAGGI</td></tr>
+<tr><td><code>DOS_ATTIVA_TUTTI_GIT.bat</code></td><td>eliminato 08/12/2026</td><td>salvataggio git per cartella con elenco fisso, non piu presente: non sostituito</td></tr>
+<tr><td><code>AGGIORNA_TUTTO.bat</code> + <code>.ps1</code></td><td><code>STRUMENTI\</code></td><td>sì</td><td>azioni 1-5 (STATO, PULL, MANIFESTI, MASTER PLAN, PUSH)</td></tr>
+<tr><td><code>SALVATAGGI_COLLETTIVI.ps1</code></td><td><code>STRUMENTI\</code></td><td>sì</td><td>salvataggi 7z (voce 6)</td></tr>
+<tr><td><code>GENERA_MASTER_PLAN_GENERICO.ps1</code></td><td><code>STRUMENTI\</code></td><td>sì</td><td>sezione generata del master plan di ogni microprogetto (voce 5)</td></tr>
+</tbody></table></div>
+<p>Le scorciatoie in 08_BAT richiamano sempre gli script versionati in <code>STRUMENTI\</code>: se cambia uno script, cambia anche il comportamento del menu.</p>
+<h2 id="4-regole-d-uso">4 Regole d'uso</h2>
+<ol>
+<li class="l0"><strong>Un solo menu.</strong> Ogni operazione che tocca più microprogetti sta nel navigatore <code>MSYS_GESTIONE_ATTIVITA.bat</code> e in questa pagina. Un nuovo bat collettivo si aggiunge qui (con cosa fa, dove scrive, condizioni, log) e nel menu, nello stesso giorno.</li>
+<li class="l0"><strong>Mai forzare.</strong> Il pull è solo <code>--ff-only</code>. Un repository divergente si risolve a mano, con una decisione esplicita (R7 e #08).</li>
+<li class="l0"><strong>Push solo con conferma.</strong> Il PUSH chiede <code>SI</code> e invia solo i repository con commit pendenti e senza divergenza.</li>
+<li class="l0"><strong>Access chiuso</strong> prima di collaudo e salvataggi (<code>MSACCESS</code> in esecuzione: lo script si ferma).</li>
+<li class="l0"><strong>Nessuna cancellazione.</strong> I salvataggi aggiungono archivi con progressivo (<code>_2</code>, <code>_3</code>); non sovrascrivono.</li>
+<li class="l0"><strong>Casa = sviluppo, ufficio = uso</strong> (R7). All'ufficio solo STATO, PULL e MANIFESTI UFFICIO; mai PUSH, mai salvataggi di sviluppo.</li>
+<li class="l0"><strong>Log.</strong> Solo i salvataggi scrivono un log (<code>SALVATAGGI_LOG.txt</code>). Le altre voci mostrano l'esito a video: da completare con un log se servono tracce.</li>
+</ol>
+<h2 id="5-sequenza-consigliata">5 Sequenza consigliata</h2>
+<p><strong>A casa, prima di lavorare:</strong> voce 1 STATO, poi voce 2 PULL.</p>
+<p><strong>A casa, dopo le modifiche:</strong></p>
+<ol>
+<li class="l0">voce 5 MASTER PLAN (se sono cambiati oggetti di un microprogetto);</li>
+<li class="l0">chiudere Access e lanciare <code>COLLAUDO_MSYS.bat</code> (#13);</li>
+<li class="l0">voce 4 MANIFESTI con luogo CASA (#14);</li>
+<li class="l0">voce 3 PUSH, con <code>SI</code>;</li>
+<li class="l0">voce 6 SALVATAGGI a fine giornata o prima di un intervento rischioso, con <code>SI</code>.</li>
+</ol>
+<p><strong>All'ufficio:</strong> voce 2 PULL, poi voce 4 MANIFESTI con luogo UFFICIO per il confronto (#14). Nessun PUSH e nessun salvataggio di sviluppo.</p>
+<h2 id="6-stato-al-08-12-2026">6 Stato al 08/12/2026</h2>
+<ul>
+<li class="l0">Ultimo salvataggio collettivo registrato: 08/12/2026 13:07, <strong>solo DF14</strong> (3 archivi in <code>06_SALVATAGGI\DF14_SALVATAGGI\</code>). <strong>Non risulta ancora un salvataggio completo di tutti i microprogetti.</strong></li>
+<li class="l0">Manifest ufficio generato (113 file); manifest casa da generare (#14).</li>
+<li class="l0">La voce 5 MASTER PLAN e la voce 6 SALVATAGGI non sono ancora state rilanciate dopo la riorganizzazione dell'8/12/2026.</li>
+</ul></article></main>
+<footer>generato da STRUMENTI\genera_master_plan.py il 08/12/2026 19:25 &middot; sorgente: file .md con lo stesso nome</footer>
+<script src="MSYS_MENU.js"></script>
+</body></html>

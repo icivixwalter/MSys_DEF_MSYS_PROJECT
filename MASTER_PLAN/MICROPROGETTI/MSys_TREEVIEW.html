@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MSys_TREEVIEW - Note</title><link rel="stylesheet" href="../MSYS_stile.css"></head>
+<body><header><div class="pagine"><a href="../MSYS_00_MASTER_PLAN.html">MASTER PLAN</a><a href="../MSYS_01_INVENTARIO.html">INVENTARIO</a><a href="../MSYS_02_COLLEGAMENTI_TOLTI.html">COLLEGAMENTI TOLTI</a><a href="../MSYS_03_COLLAUDO.html">COLLAUDO</a><a href="../MSYS_04_COLLEGAMENTI_FUORI_MSYS.html">COLLEGAMENTI FUORI MSYS</a><a href="../MSYS_05_STRUTTURA_E_COLLEGAMENTI.html">STRUTTURA E COLLEGAMENTI</a></div></header>
+<main><nav class="toc"></nav><article><div class="richiami-msys" style="border:1px solid #c9a227;border-radius:6px;padding:8px 12px;margin:10px 0;font-size:14px"><strong>Livello superiore (top down)</strong>: <a href="../../../MSys_AA_PROJECT_E_MASTER_PLAN/MASTER_PLAN/MSYS_00_MASTER_PLAN.html">Master plan generale MSYS</a> - regole valide per tutti i microprogetti · <a href="../../../MSys_AA_PROJECT_E_MASTER_PLAN/MASTER_PLAN/MSYS_05_STRUTTURA_E_COLLEGAMENTI.html">Struttura delle cartelle e collegamenti</a> · <a href="../../../MSys_AA_PROJECT_E_MASTER_PLAN/MASTER_PLAN/MSYS_00_MASTER_PLAN.html#12-aggiornamenti-per-anno-e-data">Aggiornamenti</a><br><strong>Promemoria R6 - Documentazione e navigazione</strong>: il master plan generale da&#x27; la vista dall&#x27;alto e la macro struttura, questo master plan il dettaglio e la micro struttura del microprogetto (menu MSYS a sinistra &gt; microprogetto &gt; Struttura della cartella); ogni spiegazione sta in un solo posto, altrove solo il link. <a href="../../../MSys_AA_PROJECT_E_MASTER_PLAN/MASTER_PLAN/MSYS_00_MASTER_PLAN.html#r6-documentazione-di-ogni-microprogetto">Istruzioni e spiegazione</a><br><strong>Promemoria R8 - Servizi tra microprogetti</strong>: per usare dati, classi o form di un altro microprogetto non si copia niente: dati collegati, classi TB12, oppure si apre il proprietario come programma separato con un parametro (es. navigare con TB99 dentro DF13); guida per il cliente e per il proprietario e catalogo dei servizi. <a href="../../../MSys_AA_PROJECT_E_MASTER_PLAN/MASTER_PLAN/MSYS_00_MASTER_PLAN.html#01d-servizi-tra-microprogetti-come-si-offrono-e-come-si-usano">Istruzioni e spiegazione</a></div><div class="nota">Il microprogetto <code>MSys_TREEVIEW</code> non ha ancora un master plan: questa scheda e' generata dal suo README (<code>MSys_TREEVIEW\README_MSys_TREEVIEW.md</code>).</div><p>README.md</p>
+<h1 id="note">Note</h1>
+<p>progetto Treeview</p>
+<h1 id="librerie-necessarie">LIBRERIE NECESSARIE</h1>
+<p>ERRORI se manca la libreia ado:</p>
+<p>'// ERRORE <em>*</em> = MANCA LA LIBRERIA ADO occorre fare riferimento ad ADO: _</p>
+<ol>
+<li class="l1">Verifica se ADO è installato sul tuo sistema _</li>
+</ol>
+<p>In genere, le librerie ADO sono già presenti su Windows, ma se non riesci a trovarle, potrebbe esserci un problema con la registrazione. Le versioni più comuni di ADO dovrebbero trovarsi nei seguenti percorsi: _ ADO 6.1: C:\Program Files\Common Files\System\ado\msado15.dll _ ADO 2.8: C:\Program Files (x86)\Common Files\System\ado\msado15.dll (su sistemi a 64 bit). _</p>
+<p>CARICARE_LA_LBRERIA_ADO Per caricare  la libreria ADO si trova qui: c:\CASA\LINGUAGGI\ACCESS\PROGETTI_MDB\MSYS_OGGETTI\MDB\DLL_LIBRERIE\MSCOMCTL.OCX</p>
+<p>TREEVIEW_REGISTRAZIONE_LIBRERIA_ADO In caso di errore perchè manca la libreria ado</p>
+<h1 id="giornale-delle-revisioni">GIORNALE_DELLE_REVISIONI</h1>
+<p>01 FORM TreeView_FrmS01_GE_TREEVIEW 2024.07.21 ho modicato la combinata cmb_01 impostando al momento del caricamento della form il valore "&gt;&gt;" e all'impostazione null della combinata, in modo da far capire che le doppie virgolette angolari hanno l'evento doppio click dove si puo aprire la tabella Tree_DF01_COMANDI</p>
+<p>vedi codice ----&gt; @01_modifica_cmb_01</p>
+<p>01.02 Inserito help nella form denominato HELP_OGGETTO_TREE</p>
+<p>vedi codice ----&gt; @01.02_HELP_OGGETTO_TREE</p>
+<p>01.03 Riordinato tutti gli eventi della casella combinata 01 cmb_01 in un unico posto. vedi codice ----&gt; @cmb_01.03.@eventi</p>
+<p>01.04 Creato ed riordinato gli eventi della casella combinata 02 cmb_02 in unico posto. vedi codice ----&gt; @cmb_02.04.@eventi</p>
+<p>02 FORM TreeView_Tb01Frm01_M01_GE_ALBERO 02.01 Reimposto la combinata all'evento load della form . vedi codice ----&gt; @02.01.cmb_02.@eventi</p>
+<p>'//IMPOSTO IL VALORE DEFINITO DELLA COMBINATA 02 - '//@02.01.cmb_02.@eventi	 = quando la combinata è nulla imposta il valore di default &gt;&gt;</p>
+<p>02.02 IMPOSTO IL VALORE DEFINITO DELLA COMBINATA 02 SE NULL vedi codice ----&gt; @02.2_modifica_cmb_02	 = quando la combinata è nulla imposta il valore di default &gt;&gt;</p>
+<p>2024_07_24_TREVIEW = AGGIORNATO macro e creata la TREVIEW_Mcr02_STAMPA_LIBRERIE_ATTIVE che permette di stampare le librerie attive e funzionanti per il treeview con la funzione</p></article></main>
+<footer>generato da STRUMENTI\genera_master_plan.py il 06/12/2026 14:44 &middot; sorgente: MSYS\MSys_TREEVIEW\README_MSys_TREEVIEW.md</footer>
+<script src="../MSYS_MENU.js"></script>
+</body></html>
