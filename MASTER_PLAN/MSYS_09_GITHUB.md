@@ -1,13 +1,13 @@
 # Repository MSYS su GitHub
 
-> File GENERATO da `STRUMENTI\genera_github_msys.ps1` il 09/12/2026 10:22: non modificarlo a mano. Dati locali dall'ultimo fetch (lanciando `G` poi `T` nel navigatore si aggiornano).
+> File GENERATO da `STRUMENTI\genera_github_msys.ps1` il 09/12/2026 12:29: non modificarlo a mano. Dati locali dall'ultimo fetch (lanciando `G` poi `T` nel navigatore si aggiornano).
 
 ## 1. Repository locali (in MSYS)
 
 | Repository GitHub | Cartella | Ramo locale | Ramo predefinito su GitHub | Stato | Modificati | Non tracciati | Ultimo commit |
 |---|---|---|---|---|---|---|---|
 | `MSYS_08_BAT` | `08_BAT` | main | main | **allineato** | 0 | 0 | 08/12/2026 |
-| `MSys_DEF_MSYS_PROJECT` | `00_PROGETTO_MASTER_PLAN\MSys_DEF_MSYS_PROJECT` | main | main | **DA INVIARE (1 commit)** | 0 | 0 | 09/12/2026 |
+| `MSys_DEF_MSYS_PROJECT` | `00_PROGETTO_MASTER_PLAN\MSys_DEF_MSYS_PROJECT` | main | main | **DA INVIARE (2 commit)** | 0 | 1 | 09/12/2026 |
 | `MSys_DF00` | `02_MODELLO_DF\MSys_DF00` | main | main | **allineato** | 0 | 0 | 09/12/2026 |
 | `MSys_DF01` | `02_MODELLO_DF\MSys_DF01` | main | main | **allineato** | 0 | 0 | 09/12/2026 |
 | `MSys_DF02` | `02_MODELLO_DF\MSys_DF02` | main | main | **allineato** | 0 | 0 | 09/12/2026 |
@@ -24,17 +24,17 @@
 | `MSYS_RADICE` | `.` | main | main | **allineato** | 0 | 0 | 09/12/2026 |
 | `MSys_TB01_PROGETTI` | `03_ARCHIVI_TB\MSys_TB01_PROGETTI` | main | main | **allineato** | 0 | 0 | 09/12/2026 |
 | `MSys_TB06_MENU` | `03_ARCHIVI_TB\MSys_TB06_MENU` | main | main | **allineato** | 0 | 0 | 09/12/2026 |
-| `Msys_TB12_FILES` | `03_ARCHIVI_TB\MSys_TB12_FILES` | main | main | **allineato** | 0 | 0 | 09/12/2026 |
-| `Msys_TB30_UTIL` | `03_ARCHIVI_TB\Msys_TB30_UTIL` | main | main | **allineato** | 0 | 0 | 09/12/2026 |
+| `Msys_TB12_FILES` | `03_ARCHIVI_TB\MSys_TB12_FILES` | main | main | **modifiche non committate** | 0 | 9 | 09/12/2026 |
+| `Msys_TB30_UTIL` | `03_ARCHIVI_TB\Msys_TB30_UTIL` | main | main | **modifiche non committate** | 0 | 1 | 09/12/2026 |
 | `MSys_TB40_PROG` | `03_ARCHIVI_TB\MSys_TB40_PROG` | main | main | **allineato** | 0 | 0 | 09/12/2026 |
 | `MSys_TB99_LINK` | `03_ARCHIVI_TB\MSys_TB99_LINK` | main | main | **allineato** | 0 | 0 | 09/12/2026 |
 | `MSys_TREEVIEW` | `04_TREEVIEW\MSys_TREEVIEW` | main | main | **allineato** | 0 | 0 | 09/12/2026 |
 
-Repository locali: 23. Da sistemare: 2.
+Repository locali: 23. Da sistemare: 4.
 
 ## 2. Repository MSYS su GitHub non presenti in locale
 
-Elenco letto da GitHub il 09/12/2026 10:22 (sola lettura). Repository MSYS pubblici: 27, di cui non presenti in locale: 4.
+Elenco letto da GitHub il 09/12/2026 12:29 (sola lettura). Repository MSYS pubblici: 27, di cui non presenti in locale: 4.
 
 | Repository | Ramo predefinito | Ultimo push | Nota |
 |---|---|---|---|
