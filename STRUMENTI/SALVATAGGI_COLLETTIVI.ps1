@@ -169,6 +169,33 @@ foreach ($p in $progetti) {
 }
 if ($senzaGit -gt 0) { Write-Output ("Microprogetti senza .git (metadati non salvati): " + $senzaGit) }
 
+# manifest hash CASA (sezione 7, punto 4): dopo i commit, poi commit di 05_HASH e copia in 06_SALVATAGGI\HASH_SALVATAGGI
+$hashScript = Join-Path $root '05_HASH\GENERA_MANIFEST_HASH.ps1'
+if (Test-Path -LiteralPath $hashScript) {
+    try {
+        & powershell -NoProfile -ExecutionPolicy Bypass -File $hashScript -Luogo CASA | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw ('exit ' + $LASTEXITCODE) }
+        Passo 'manifest hash CASA rigenerato'
+        Commit-Automatico (Join-Path $root '05_HASH') '05_HASH'
+        $cartellaHash = Join-Path $salv 'HASH_SALVATAGGI'
+        New-Item -ItemType Directory -Force -Path $cartellaHash | Out-Null
+        foreach ($f in @('HASH_GIACOMO_CASA.txt', 'HASH_GIACOMO_CASA.html')) {
+            $src = Join-Path $root ('05_HASH\' + $f)
+            if (-not (Test-Path -LiteralPath $src)) { continue }
+            $stem = [IO.Path]::GetFileNameWithoutExtension($f); $ext = [IO.Path]::GetExtension($f)
+            $dst = Join-Path $cartellaHash ("{0}_{1}{2}" -f $stem, $data, $ext); $n = 2
+            while (Test-Path -LiteralPath $dst) { $dst = Join-Path $cartellaHash ("{0}_{1}_{2}{3}" -f $stem, $data, $n, $ext); $n++ }
+            Copy-Item -LiteralPath $src -Destination $dst
+            Write-Output ('OK  HASH  ' + $dst.Replace($root + '\', ''))
+            Write-Log ('OK HASH ' + $dst.Replace($root + '\', ''))
+        }
+    } catch {
+        $errori++
+        Write-Output ('ERRORE manifest hash CASA: ' + $_.Exception.Message)
+        Write-Log ('ERRORE manifest hash CASA: ' + $_.Exception.Message)
+    }
+}
+
 # CLAUDE.md (regole di programmazione, radice MSYS): copia nei salvataggi con progressivo, mai sovrascritta
 $claudeMd = Join-Path $root 'CLAUDE.md'
 if (Test-Path -LiteralPath $claudeMd) {

@@ -169,7 +169,7 @@ Codice puro in OBJECT\  ──►  hash di confronto in 05_HASH  ──►  GitH
 <li class="l1">Il livello 01 (<code>01_FORM_MASTER</code>) non ha ancora un repository: finché non viene creato, non c'è nulla da pubblicare per quel livello.</li>
 <li class="l0"><strong>Salvataggi</strong>: <code>S</code> (salvataggi collettivi) con Access chiuso, dopo che il codice è committato.</li>
 <li class="l0"><strong>Master plan</strong>: si rigenerano il master plan generale e i micro master plan con <code>STRUMENTI\genera_master_plan.py</code> (e <code>richiami_msys.py</code> / <code>menu_msys.py</code> se cambiano i richiami o il menu).</li>
-<li class="l0"><strong>Hash (<code>05_HASH</code>)</strong>: si rigenerano i manifest del codice puro con <code>05_HASH\GENERA_MANIFEST_HASH.ps1</code> (<code>HASH_GIACOMO_CASA</code> e <code>HASH_GIACOMO_UFFICIO</code>) e si rifà il confronto con <code>05_HASH\CONFRONTA_HASH.ps1</code> (<code>CONFRONTO_CASA.html</code>). Il manifest deve riflettere il codice committato, non quello prima della modifica.</li>
+<li class="l0"><strong>Hash (<code>05_HASH</code>)</strong>: si rigenerano i manifest del codice puro con <code>05_HASH\GENERA_MANIFEST_HASH.ps1</code> (<code>HASH_GIACOMO_CASA</code> e <code>HASH_GIACOMO_UFFICIO</code>) e si rifà il confronto con <code>05_HASH\CONFRONTA_HASH.ps1</code> (<code>CONFRONTO_CASA.html</code>). Il manifest deve riflettere il codice committato, non quello prima della modifica. <code>S</code> lo fa in automatico per CASA, dopo i commit: rigenera il manifest, committa <code>05_HASH</code> e copia i manifest in <code>06_SALVATAGGI\HASH_SALVATAGGI</code> (con progressivo). Il manifest UFFICIO si genera solo in ufficio.</li>
 </ol>
 <p>Dopo i quattro passi <code>git status</code> deve essere pulito, oppure l'utente deve sapere perché non lo è.</p>
 <h2 id="8-regole-generali-r1-r9">8. Regole generali R1–R9</h2>
@@ -329,7 +329,8 @@ End Sub</code></pre>
 <li class="l0"><strong>Ogni microprogetto</strong>: i salvataggi locali stanno in <code>AA_SALVATAGGI</code> dentro la cartella del microprogetto. Lì il salvataggio copia <code>.git</code> e <code>.gitignore</code> del microprogetto. <code>AA_SALVATAGGI</code> non va mai su GitHub.</li>
 <li class="l0">Il <code>.git</code> non si cancella e non si sovrascrive: ogni salvataggio è una copia nuova con data.</li>
 <li class="l0">Il salvataggio dei metadati non sostituisce quello di GitHub: si fanno entrambi (il punto 1 della sezione 7 resta valido).</li>
-<li class="l0">In locale si salvano: la cartella <code>.git</code> e il <code>.gitignore</code> di ogni repository, più l'esito di <code>git status</code> di ogni repository nel log del salvataggio. Su GitHub vanno solo i file del repository, incluso il <code>.gitignore</code>: la cartella <code>.git</code> non si carica come file.</li>
+<li class="l0">In locale si salvano: la cartella <code>.git</code> e il <code>.gitignore</code> di ogni repository, più l'esito di <code>git status</code> di ogni repository nel log del salvataggio.</li>
+<li class="l0"><strong>Manifest hash</strong>: ogni salvataggio copia i manifest CASA (<code>HASH_GIACOMO_CASA.txt</code> e <code>.html</code>) in <code>06_SALVATAGGI\HASH_SALVATAGGI</code>, con data e progressivo, senza sovrascrivere. Il manifest UFFICIO non passa da qui: si genera in ufficio. Su GitHub vanno solo i file del repository, incluso il <code>.gitignore</code>: la cartella <code>.git</code> non si carica come file.</li>
 </ul>
 <p><strong>Stato di attuazione</strong>: queste regole sono scritte qui; il navigatore e gli script di salvataggio non le fanno ancora tutte. Finché non lo fanno, va dichiarato all'utente.</p>
 <h2 id="11-indice-delle-regole-generato">11. Indice delle regole (generato)</h2>
@@ -536,6 +537,6 @@ End Sub</code></pre>
 <ul>
 <li class="l0"><a href="#4-navigatore-e-salvataggi">Z</a> - parola chiave, sezione: Navigatore e salvataggi</li>
 </ul></article></main>
-<footer>generato da STRUMENTI\genera_master_plan.py il 09/12/2026 10:17 &middot; sorgente: CLAUDE.md (radice MSYS)</footer>
+<footer>generato da STRUMENTI\genera_master_plan.py il 09/12/2026 10:19 &middot; sorgente: CLAUDE.md (radice MSYS)</footer>
 <script src="MSYS_MENU.js"></script>
 </body></html>
