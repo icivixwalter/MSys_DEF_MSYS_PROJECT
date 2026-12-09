@@ -7,7 +7,7 @@
 | Repository GitHub | Cartella | Ramo locale | Ramo predefinito su GitHub | Stato | Modificati | Non tracciati | Ultimo commit |
 |---|---|---|---|---|---|---|---|
 | `MSYS_08_BAT` | `08_BAT` | main | main | **allineato** | 0 | 0 | 08/12/2026 |
-| `MSys_DEF_MSYS_PROJECT` | `00_PROGETTO_MASTER_PLAN\MSys_DEF_MSYS_PROJECT` | main | main | **DA INVIARE (1 commit)** | 0 | 0 | 09/12/2026 |
+| `MSys_DEF_MSYS_PROJECT` | `00_PROGETTO_MASTER_PLAN\MSys_DEF_MSYS_PROJECT` | main | main | **DA INVIARE (2 commit)** | 0 | 0 | 09/12/2026 |
 | `MSys_DF00` | `02_MODELLO_DF\MSys_DF00` | main | main | **allineato** | 0 | 0 | 09/12/2026 |
 | `MSys_DF01` | `02_MODELLO_DF\MSys_DF01` | main | main | **allineato** | 0 | 0 | 09/12/2026 |
 | `MSys_DF02` | `02_MODELLO_DF\MSys_DF02` | main | main | **allineato** | 0 | 0 | 09/12/2026 |
