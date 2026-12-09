@@ -34,6 +34,8 @@ function Finisci([int]$codice, [string]$giudizio) {
     Write-Output ('Log di questa esecuzione: ' + $logRun)
     # la pagina GitHub del master plan si aggiorna a ogni salvataggio, anche con errori
     try { & (Join-Path $PSScriptRoot 'genera_github_msys.ps1') } catch { Write-Output ('Pagina GitHub non aggiornata: ' + $_.Exception.Message) }
+    # la pagina GitHub e' l'ultimo file generato: committata anche lei, se il repository 00 esiste gia' come funzione
+    if (Get-Command Commit-Automatico -ErrorAction SilentlyContinue) { Commit-Automatico (Join-Path $root '00_PROGETTO_MASTER_PLAN\MSys_DEF_MSYS_PROJECT') 'MSys_DEF_MSYS_PROJECT' }
     Stop-Transcript | Out-Null
     Start-Process notepad.exe -ArgumentList ('"' + $logRun + '"')
     exit $codice
