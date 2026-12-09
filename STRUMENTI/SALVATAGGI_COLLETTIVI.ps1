@@ -112,6 +112,42 @@ foreach ($p in $progetti) {
         Write-Log ("ERRORE codice {0} {1}" -f $codice, $p.FullName.Replace($root + '\', ''))
     }
 }
+# pagine generate e indice regole: rigenerate prima dei commit, cosi' i commit contengono la versione aggiornata
+$strum = Join-Path $root '00_PROGETTO_MASTER_PLAN\MSys_DEF_MSYS_PROJECT\STRUMENTI'
+foreach ($gen in @('genera_master_plan.py', 'menu_msys.py')) {
+    try { & python (Join-Path $strum $gen) | Out-Null; Passo ('generato: ' + $gen + ' (exit ' + $LASTEXITCODE + ')') }
+    catch { $errori++; Write-Output ('ERRORE ' + $gen + ': ' + $_.Exception.Message); Write-Log ('ERRORE ' + $gen) }
+}
+try { & (Join-Path $strum 'GENERA_INDICE_REGOLE.ps1') | Out-Null; Passo 'generato: indice regole' }
+catch { $errori++; Write-Output ('ERRORE indice regole: ' + $_.Exception.Message); Write-Log 'ERRORE indice regole' }
+
+# commit automatici: un commit per repository con modifiche, messaggio standard. Mai push, mai --force.
+function Commit-Automatico([string]$percorso, [string]$etichetta) {
+    if (-not (Test-Path -LiteralPath (Join-Path $percorso '.git'))) { return }
+    $sporco = @(& git -C $percorso status --short)
+    if ($sporco.Count -eq 0) { return }
+    & git -C $percorso add -A | Out-Null
+    $msg = "Aggiornamento automatico $data (salvataggi S)`n`nCo-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>"
+    $msg | & git -C $percorso commit -q -F -
+    if ($LASTEXITCODE -eq 0) {
+        Write-Output ("OK  COMMIT  {0}: {1} file" -f $etichetta, $sporco.Count)
+        Write-Log ("OK COMMIT {0} {1} file" -f $etichetta, $sporco.Count)
+    } else {
+        $script:errori++
+        Write-Output ("ERRORE commit " + $etichetta)
+        Write-Log ("ERRORE commit " + $etichetta)
+    }
+}
+$repoCommit = @('.', '00_PROGETTO_MASTER_PLAN\MSys_DEF_MSYS_PROJECT', '02_MODELLO_DF', '03_ARCHIVI_TB', '04_TREEVIEW', '05_HASH', '08_BAT')
+foreach ($r in $repoCommit) {
+    $etich = if ($r -eq '.') { 'RADICE_MSYS' } else { Split-Path $r -Leaf }
+    Commit-Automatico (Join-Path $root $r) $etich
+}
+foreach ($p in $progetti) {
+    if ($p.Name -eq 'MSys_DEF_MSYS_PROJECT') { continue }   # gia' committato come repository 00 sopra
+    Commit-Automatico $p.FullName $p.Name
+}
+
 # metadati git della cartella madre: sempre, anche con -Solo
 $repoMadre = @('.', '00_PROGETTO_MASTER_PLAN\MSys_DEF_MSYS_PROJECT', '02_MODELLO_DF', '03_ARCHIVI_TB', '04_TREEVIEW', '05_HASH', '08_BAT')
 foreach ($r in $repoMadre) {
@@ -124,6 +160,7 @@ foreach ($r in $repoMadre) {
 # metadati git dei microprogetti che sono un repository: in AA_SALVATAGGI, mai su GitHub
 $senzaGit = 0
 foreach ($p in $progetti) {
+    if ($p.Name -eq 'MSys_DEF_MSYS_PROJECT') { continue }   # repository 00: gia' nella cartella madre
     if (-not (Test-Path -LiteralPath (Join-Path $p.FullName '.git'))) { $senzaGit++; continue }
     try { Salva-Metadati $p.FullName (Join-Path $p.FullName 'AA_SALVATAGGI\GIT_METADATI') $p.Name }
     catch { $errori++; Write-Output ("ERRORE metadati " + $p.Name + ": " + $_.Exception.Message); Write-Log ("ERRORE metadati " + $p.Name) }

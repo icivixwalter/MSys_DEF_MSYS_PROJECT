@@ -153,13 +153,14 @@ Codice puro in OBJECT\  ──►  hash di confronto in 05_HASH  ──►  GitH
 </ul>
 <h2 id="6-git">6. Git</h2>
 <ul>
-<li class="l0">Nessun commit e nessun push senza richiesta esplicita dell'utente.</li>
+<li class="l0"><strong>Commit automatici</strong>: <code>S</code> committa ogni repository che ha modifiche, un commit per repository, con messaggio standard e la riga Co-Authored-By. Non si committa a mano codice o regole senza richiesta.</li>
+<li class="l0"><strong>Push manuale</strong>: il push su GitHub si fa solo con <code>SI</code> (R9). Mai <code>--force</code>.</li>
 <li class="l0">Prima di ogni modifica si controlla lo stato (<code>git status</code>) e si dice all'utente cosa cambia.</li>
 </ul>
 <h2 id="7-allineamento-dopo-ogni-modifica">7. Allineamento dopo ogni modifica</h2>
 <p>Ogni modifica ed ogni aggiornamento deve allineare, nell'ordine:</p>
 <ol>
-<li class="l0"><strong>GitHub</strong>: allineati i livelli che hanno un repository: 00 (<code>MSys_DEF_MSYS_PROJECT</code>), 02 (<code>02_MODELLO_DF</code>), 03 (<code>03_ARCHIVI_TB</code>), 04 (<code>04_TREEVIEW</code>), 05 (<code>05_HASH</code>), 08 (<code>08_BAT</code>), e i file liberi della radice MSYS (repository <code>MSYS_RADICE</code>). I commit locali sono committati e, su richiesta, pubblicati.</li>
+<li class="l0"><strong>GitHub</strong>: allineati i livelli che hanno un repository: 00 (<code>MSys_DEF_MSYS_PROJECT</code>), 02 (<code>02_MODELLO_DF</code>), 03 (<code>03_ARCHIVI_TB</code>), 04 (<code>04_TREEVIEW</code>), 05 (<code>05_HASH</code>), 08 (<code>08_BAT</code>), e i file liberi della radice MSYS (repository <code>MSYS_RADICE</code>). I commit li fa <code>S</code> in automatico; la pubblicazione su GitHub (push) solo con <code>SI</code>.</li>
 <li class="l1"><strong>Tutti i microprogetti</strong> sono salvati su GitHub, <strong>compresi i file liberi</strong> nella cartella del microprogetto (readme, <code>.md</code>, <code>.bat</code>, <code>.ps1</code>, progetti Sublime), escluse le sottocartelle di salvataggio <code>AA_SALVATAGGI</code>, <code>AA_BACKUP_GITHUB</code> e <code>BACKUP_*</code>, che restano solo in locale.</li>
 <li class="l1"><strong>Il livello 06 (<code>06_SALVATAGGI</code>) non va mai su GitHub</strong>: resta solo in locale, come archivio di recupero.</li>
 <li class="l1"><strong>Cartelle locali di ogni microprogetto</strong>: <code>AA_SALVATAGGI</code>, <code>AA_BACKUP_GITHUB</code> e <code>BACKUP_*</code> vanno nel <code>.gitignore</code> di <strong>tutti</strong> i microprogetti (DFxx, TBxx, UTxx, DEF e progetti cliente), e restano solo in locale. Un microprogetto nuovo parte con queste righe nel <code>.gitignore</code>.</li>
@@ -535,6 +536,6 @@ End Sub</code></pre>
 <ul>
 <li class="l0"><a href="#4-navigatore-e-salvataggi">Z</a> - parola chiave, sezione: Navigatore e salvataggi</li>
 </ul></article></main>
-<footer>generato da STRUMENTI\genera_master_plan.py il 09/12/2026 10:14 &middot; sorgente: CLAUDE.md (radice MSYS)</footer>
+<footer>generato da STRUMENTI\genera_master_plan.py il 09/12/2026 10:17 &middot; sorgente: CLAUDE.md (radice MSYS)</footer>
 <script src="MSYS_MENU.js"></script>
 </body></html>
