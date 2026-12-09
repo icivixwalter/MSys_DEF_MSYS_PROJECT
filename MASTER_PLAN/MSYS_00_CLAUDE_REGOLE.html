@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MSYS - regole di programmazione (CLAUDE.md)</title><link rel="stylesheet" href="MSYS_stile.css"></head>
-<body><header><div class="pagine"><a href="MSYS_00_ALBERO_PROGETTO.html">ALBERO PROGETTO</a><a href="MSYS_00_MASTER_PLAN.html">MASTER PLAN</a><a href="MSYS_00_TABELLA_CORRISPONDENZA.html">TABELLA CORRISPONDENZA</a><a href="MSYS_01_INVENTARIO.html">INVENTARIO</a><a href="MSYS_02_COLLEGAMENTI_TOLTI.html">COLLEGAMENTI TOLTI</a><a href="MSYS_03_COLLAUDO.html">COLLAUDO</a><a href="MSYS_04_COLLEGAMENTI_FUORI_MSYS.html">COLLEGAMENTI FUORI MSYS</a><a href="MSYS_05_STRUTTURA_E_COLLEGAMENTI.html">STRUTTURA E COLLEGAMENTI</a><a href="MSYS_06_OPERAZIONI_COLLETTIVE.html">OPERAZIONI COLLETTIVE</a><a href="MSYS_07_GUIDA_CONSULTAZIONE.html">GUIDA CONSULTAZIONE</a><a href="MSYS_08_PROFILI_WINDOWS_TERMINAL.html">PROFILI WINDOWS TERMINAL</a><a href="MSYS_09_GITHUB.html">GITHUB</a><a href="MSYS_00_CLAUDE_REGOLE.html">REGOLE DI PROGRAMMAZIONE</a></div></header>
+<body><header><div class="pagine"><a href="MSYS_00_ALBERO_PROGETTO.html">ALBERO PROGETTO</a><a href="MSYS_00_MASTER_PLAN.html">MASTER PLAN</a><a href="MSYS_00_TABELLA_CORRISPONDENZA.html">TABELLA CORRISPONDENZA</a><a href="MSYS_01_INVENTARIO.html">INVENTARIO</a><a href="MSYS_02_COLLEGAMENTI_TOLTI.html">COLLEGAMENTI TOLTI</a><a href="MSYS_03_COLLAUDO.html">COLLAUDO</a><a href="MSYS_04_COLLEGAMENTI_FUORI_MSYS.html">COLLEGAMENTI FUORI MSYS</a><a href="MSYS_05_STRUTTURA_E_COLLEGAMENTI.html">STRUTTURA E COLLEGAMENTI</a><a href="MSYS_06_OPERAZIONI_COLLETTIVE.html">OPERAZIONI COLLETTIVE</a><a href="MSYS_07_GUIDA_CONSULTAZIONE.html">GUIDA CONSULTAZIONE</a><a href="MSYS_08_PROFILI_WINDOWS_TERMINAL.html">PROFILI WINDOWS TERMINAL</a><a href="MSYS_09_GITHUB.html">GITHUB</a><a href="MSYS_00_CLAUDE_REGOLE.html">REGOLE DI PROGRAMMAZIONE</a><a href="MSYS_00_INDICE_ALFABETICO.html">INDICE ALFABETICO</a></div></header>
 <main><nav class="toc"><a href="#0-indice-e-parole-chiave">0. Indice e parole chiave</a><a href="#1-solo-a-64-bit">1. Solo a 64 bit</a><a href="#2-nomi-codici-e-struttura">2. Nomi, codici e struttura</a><a href="#3-codice-in-testo-e-hash">3. Codice in testo e hash</a><a href="#4-navigatore-e-salvataggi">4. Navigatore e salvataggi</a><a href="#5-master-plan-e-file-generati">5. Master plan e file generati</a><a href="#6-git">6. Git</a><a href="#7-allineamento-dopo-ogni-modifica">7. Allineamento dopo ogni modifica</a><a href="#8-regole-generali-r1-r9">8. Regole generali R1–R9</a><a href="#9-esempi-di-costruzione-microprogetto-msys-df14">9. Esempi di costruzione (microprogetto MSys_DF14)</a><a href="#10-salvataggi-di-git-e-gitignore">10. Salvataggi di <code>.git</code> e <code>.gitignore</code></a><a href="#11-indice-delle-regole-generato">11. Indice delle regole (generato)</a></nav><article><h1 id="msys-regole-di-programmazione-claude-md">MSYS - regole di programmazione (CLAUDE.md)</h1>
 <p>Questo file è l'<strong>unica definizione</strong> delle regole di MSYS. Valgono per tutti i microprogetti (DFxx, TBxx, UTxx, DEF e progetti cliente) e per ogni modifica: codice Access, bat, script, master plan, hash e git. Il master plan non contiene regole: mostra questo file come pagina navigabile, nel menu <strong>REGOLE DI PROGRAMMAZIONE</strong>. Prima di ogni modifica si leggono le sezioni che la riguardano, e la lista di controllo della sezione 8.</p>
 <h2 id="0-indice-e-parole-chiave">0. Indice e parole chiave</h2>
@@ -17,6 +17,7 @@
 <tr><td>Regole generali R1-R9</td><td>R1, R2, R3, R4, R5, R6, R7, R8, R9, proprietario, dipendenze, servizi, operazioni collettive</td><td><a href="#8-regole-generali-r1-r9">8</a></td></tr>
 <tr><td>Esempi di costruzione</td><td>esempio, DF14, query, form, sottoform, report</td><td><a href="#9-esempi-di-costruzione-microprogetto-msys-df14">9</a></td></tr>
 <tr><td>Salvataggi di .git e .gitignore</td><td>.git, gitignore, metadati, AA_SALVATAGGI</td><td><a href="#10-salvataggi-di-git-e-gitignore">10</a></td></tr>
+<tr><td>Indice finale</td><td>indice, alfabetico, sommario, sommario gerarchico</td><td><a href="#11-indice-delle-regole-generato">11</a></td></tr>
 </tbody></table></div>
 <h2 id="1-solo-a-64-bit">1. Solo a 64 bit</h2>
 <ul>
@@ -146,7 +147,7 @@ Codice puro in OBJECT\  ──►  hash di confronto in 05_HASH  ──►  GitH
 <h2 id="5-master-plan-e-file-generati">5. Master plan e file generati</h2>
 <ul>
 <li class="l0">Dopo ogni modifica al master plan si rigenerano le pagine con <code>STRUMENTI\genera_master_plan.py</code>. <code>.md</code> e <code>.html</code> restano allineati.</li>
-<li class="l0">L'indice finale di questa pagina (sezione 11: sommario gerarchico e indice alfabetico) si rigenera con <code>STRUMENTI\GENERA_INDICE_REGOLE.ps1</code> dopo ogni modifica di <code>CLAUDE.md</code>, poi con <code>genera_master_plan.py</code>. Non si ripete nel master plan: il master plan rinvia a questa pagina.</li>
+<li class="l0">L'indice finale di questa pagina (sezione 11: sommario gerarchico e indice alfabetico) si rigenera con <code>STRUMENTI\GENERA_INDICE_REGOLE.ps1</code> dopo ogni modifica di <code>CLAUDE.md</code>, poi con <code>genera_master_plan.py</code>. Il master plan generale lo ripete come ultima pagina (<code>MSYS_00_INDICE_ALFABETICO</code>), copiandolo da questa sezione: la fonte resta questa.</li>
 <li class="l0">Non si modificano a mano i file generati: <code>MSYS_0*.html</code>, <code>MSYS_01_INVENTARIO.md</code>, <code>MSYS_03_COLLAUDO.md</code>, <code>MSYS_09_GITHUB.md</code>, <code>MSYS_MENU.js</code>.</li>
 <li class="l0">Il master plan <strong>non contiene regole</strong>: se una regola cambia, si cambia qui, e il master plan la mostra come pagina.</li>
 </ul>
@@ -161,6 +162,9 @@ Codice puro in OBJECT\  ──►  hash di confronto in 05_HASH  ──►  GitH
 <li class="l0"><strong>GitHub</strong>: allineati i livelli che hanno un repository: 00 (<code>MSys_DEF_MSYS_PROJECT</code>), 02 (<code>02_MODELLO_DF</code>), 03 (<code>03_ARCHIVI_TB</code>), 04 (<code>04_TREEVIEW</code>), 05 (<code>05_HASH</code>), 08 (<code>08_BAT</code>), e i file liberi della radice MSYS (repository <code>MSYS_RADICE</code>). I commit locali sono committati e, su richiesta, pubblicati.</li>
 <li class="l1"><strong>Tutti i microprogetti</strong> sono salvati su GitHub, <strong>compresi i file liberi</strong> nella cartella del microprogetto (readme, <code>.md</code>, <code>.bat</code>, <code>.ps1</code>, progetti Sublime), escluse le sottocartelle di salvataggio <code>AA_SALVATAGGI</code>, <code>AA_BACKUP_GITHUB</code> e <code>BACKUP_*</code>, che restano solo in locale.</li>
 <li class="l1"><strong>Il livello 06 (<code>06_SALVATAGGI</code>) non va mai su GitHub</strong>: resta solo in locale, come archivio di recupero.</li>
+<li class="l1"><strong>Cartelle locali di ogni microprogetto</strong>: <code>AA_SALVATAGGI</code>, <code>AA_BACKUP_GITHUB</code> e <code>BACKUP_*</code> vanno nel <code>.gitignore</code> di <strong>tutti</strong> i microprogetti (DFxx, TBxx, UTxx, DEF e progetti cliente), e restano solo in locale. Un microprogetto nuovo parte con queste righe nel <code>.gitignore</code>.</li>
+<li class="l1"><strong>File dei repository</strong>: su GitHub vanno i file di progetto e il <code>.gitignore</code> e il <code>.gitattributes</code>, che sono file tracciati. La cartella <code>.git</code> non si carica come file: è il repository stesso, e il suo contenuto arriva su GitHub con i commit.</li>
+<li class="l1"><strong><code>git status</code></strong>: prima di ogni allineamento e di ogni salvataggio si controlla <code>git status</code> di ogni repository. Pulito oppure con modifiche: l'esito va scritto nel log del salvataggio, e le modifiche non committate si dichiarano all'utente.</li>
 <li class="l1">Il livello 01 (<code>01_FORM_MASTER</code>) non ha ancora un repository: finché non viene creato, non c'è nulla da pubblicare per quel livello.</li>
 <li class="l0"><strong>Salvataggi</strong>: <code>S</code> (salvataggi collettivi) con Access chiuso, dopo che il codice è committato.</li>
 <li class="l0"><strong>Master plan</strong>: si rigenerano il master plan generale e i micro master plan con <code>STRUMENTI\genera_master_plan.py</code> (e <code>richiami_msys.py</code> / <code>menu_msys.py</code> se cambiano i richiami o il menu).</li>
@@ -324,6 +328,7 @@ End Sub</code></pre>
 <li class="l0"><strong>Ogni microprogetto</strong>: i salvataggi locali stanno in <code>AA_SALVATAGGI</code> dentro la cartella del microprogetto. Lì il salvataggio copia <code>.git</code> e <code>.gitignore</code> del microprogetto. <code>AA_SALVATAGGI</code> non va mai su GitHub.</li>
 <li class="l0">Il <code>.git</code> non si cancella e non si sovrascrive: ogni salvataggio è una copia nuova con data.</li>
 <li class="l0">Il salvataggio dei metadati non sostituisce quello di GitHub: si fanno entrambi (il punto 1 della sezione 7 resta valido).</li>
+<li class="l0">In locale si salvano: la cartella <code>.git</code> e il <code>.gitignore</code> di ogni repository, più l'esito di <code>git status</code> di ogni repository nel log del salvataggio. Su GitHub vanno solo i file del repository, incluso il <code>.gitignore</code>: la cartella <code>.git</code> non si carica come file.</li>
 </ul>
 <p><strong>Stato di attuazione</strong>: queste regole sono scritte qui; il navigatore e gli script di salvataggio non le fanno ancora tutte. Finché non lo fanno, va dichiarato all'utente.</p>
 <h2 id="11-indice-delle-regole-generato">11. Indice delle regole (generato)</h2>
@@ -372,6 +377,7 @@ End Sub</code></pre>
 <ul>
 <li class="l0"><a href="#10-salvataggi-di-git-e-gitignore">AA_SALVATAGGI</a> - parola chiave, sezione: Salvataggi di .git e .gitignore</li>
 <li class="l0"><a href="#4-navigatore-e-salvataggi">Access chiuso</a> - parola chiave, sezione: Navigatore e salvataggi</li>
+<li class="l0"><a href="#11-indice-delle-regole-generato">alfabetico</a> - parola chiave, sezione: Indice finale</li>
 <li class="l0"><a href="#7-allineamento-dopo-ogni-modifica">allinea</a> - parola chiave, sezione: Allineamento dopo ogni modifica</li>
 <li class="l0"><a href="#7-allineamento-dopo-ogni-modifica">Allineamento dopo ogni modifica</a> - sezione</li>
 </ul>
@@ -421,6 +427,7 @@ End Sub</code></pre>
 </ul>
 <p><strong>I</strong></p>
 <ul>
+<li class="l0"><a href="#11-indice-delle-regole-generato">indice</a> - parola chiave, sezione: Indice finale</li>
 <li class="l0"><a href="#0-indice-e-parole-chiave">Indice e parole chiave</a> - sezione</li>
 </ul>
 <p><strong>L</strong></p>
@@ -499,6 +506,8 @@ End Sub</code></pre>
 <li class="l0"><a href="#8-regole-generali-r1-r9">servizi</a> - parola chiave, sezione: Regole generali R1-R9</li>
 <li class="l0"><a href="#6-git">SI</a> - parola chiave, sezione: Git</li>
 <li class="l0"><a href="#1-solo-a-64-bit">Solo a 64 bit</a> - sezione</li>
+<li class="l0"><a href="#11-indice-delle-regole-generato">sommario</a> - parola chiave, sezione: Indice finale</li>
+<li class="l0"><a href="#11-indice-delle-regole-generato">sommario gerarchico</a> - parola chiave, sezione: Indice finale</li>
 <li class="l0"><a href="#9-esempi-di-costruzione-microprogetto-msys-df14">sottoform</a> - parola chiave, sezione: Esempi di costruzione</li>
 <li class="l0"><a href="#3-codice-in-testo-e-hash">sublime</a> - parola chiave, sezione: Codice in testo e hash</li>
 </ul>
@@ -526,6 +535,6 @@ End Sub</code></pre>
 <ul>
 <li class="l0"><a href="#4-navigatore-e-salvataggi">Z</a> - parola chiave, sezione: Navigatore e salvataggi</li>
 </ul></article></main>
-<footer>generato da STRUMENTI\genera_master_plan.py il 09/12/2026 09:45 &middot; sorgente: CLAUDE.md (radice MSYS)</footer>
+<footer>generato da STRUMENTI\genera_master_plan.py il 09/12/2026 10:09 &middot; sorgente: CLAUDE.md (radice MSYS)</footer>
 <script src="MSYS_MENU.js"></script>
 </body></html>

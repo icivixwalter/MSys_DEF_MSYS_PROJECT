@@ -5,6 +5,10 @@
 #   06_SALVATAGGI\DF01_SALVATAGGI\DF01_2026_12_08.7z
 #   se esiste gia' il giorno: DF01_2026_12_08_2.7z, _3, ...
 #
+# Metadati git (sezione 10 di CLAUDE.md): .git e .gitignore copiati, con git status nel file git_status.txt:
+#   cartella madre:  06_SALVATAGGI\GIT_METADATI\<repository>_<data>\   (radice, 00, 02, 03, 04, 05, 08 - sempre)
+#   microprogetti:   <microprogetto>\AA_SALVATAGGI\GIT_METADATI\<microprogetto>_<data>\   (solo se ha un .git)
+#
 # Sono recovery delle microstrutture: 06_SALVATAGGI non appartiene a nessun repository,
 # quindi NON va su GitHub. Non cancella mai un archivio esistente.
 #
@@ -58,6 +62,27 @@ $log = Join-Path $salv 'SALVATAGGI_LOG.txt'
 New-Item -ItemType Directory -Force -Path $salv | Out-Null
 function Write-Log([string]$t) { Add-Content -LiteralPath $log -Value ("{0}  {1}" -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'), $t) -Encoding UTF8 }
 
+# copia .git e .gitignore/.gitattributes in una cartella nuova (con progressivo, mai sovrascritta) + git status
+function Salva-Metadati([string]$percorso, [string]$destBase, [string]$etichetta) {
+    New-Item -ItemType Directory -Force -Path $destBase | Out-Null
+    $dest = Join-Path $destBase ("{0}_{1}" -f $etichetta, $data)
+    $n = 2
+    while (Test-Path -LiteralPath $dest) { $dest = Join-Path $destBase ("{0}_{1}_{2}" -f $etichetta, $data, $n); $n++ }
+    New-Item -ItemType Directory -Force -Path $dest | Out-Null
+    Copy-Item -LiteralPath (Join-Path $percorso '.git') -Destination (Join-Path $dest '.git') -Recurse -Force
+    foreach ($f in @('.gitignore', '.gitattributes')) {
+        $src = Join-Path $percorso $f
+        if (Test-Path -LiteralPath $src) { Copy-Item -LiteralPath $src -Destination (Join-Path $dest $f) -Force }
+    }
+    $stato = @()
+    try { $stato = @(& git -C $percorso status --short) } catch { $stato = @('git non eseguibile: ' + $_.Exception.Message) }
+    if ($stato.Count -eq 0) { $stato = @('pulito') }
+    Set-Content -LiteralPath (Join-Path $dest 'git_status.txt') -Value $stato -Encoding UTF8
+    $esito = if ($stato[0] -eq 'pulito') { 'pulito' } else { 'con ' + $stato.Count + ' righe in git status (non committate)' }
+    Write-Output ("OK  GIT  {0}: {1}" -f $etichetta, $esito)
+    Write-Log ("OK GIT {0} {1} -> {2}" -f $etichetta, $esito, $dest.Replace($root + '\', ''))
+}
+
 $errori = 0
 foreach ($p in $progetti) {
     if ($p.Name -match '^(?i)MSys_([A-Z]{2}\d{2})') { $sigla = $Matches[1].ToUpperInvariant() }
@@ -87,6 +112,24 @@ foreach ($p in $progetti) {
         Write-Log ("ERRORE codice {0} {1}" -f $codice, $p.FullName.Replace($root + '\', ''))
     }
 }
+# metadati git della cartella madre: sempre, anche con -Solo
+$repoMadre = @('.', '00_PROGETTO_MASTER_PLAN\MSys_DEF_MSYS_PROJECT', '02_MODELLO_DF', '03_ARCHIVI_TB', '04_TREEVIEW', '05_HASH', '08_BAT')
+foreach ($r in $repoMadre) {
+    $percorso = Join-Path $root $r
+    $etich = if ($r -eq '.') { 'RADICE_MSYS' } else { Split-Path $r -Leaf }
+    if (-not (Test-Path -LiteralPath (Join-Path $percorso '.git'))) { Write-Output ("SALTATO  nessun .git: " + $etich); continue }
+    try { Salva-Metadati $percorso (Join-Path $salv 'GIT_METADATI') $etich }
+    catch { $errori++; Write-Output ("ERRORE metadati " + $etich + ": " + $_.Exception.Message); Write-Log ("ERRORE metadati " + $etich) }
+}
+# metadati git dei microprogetti che sono un repository: in AA_SALVATAGGI, mai su GitHub
+$senzaGit = 0
+foreach ($p in $progetti) {
+    if (-not (Test-Path -LiteralPath (Join-Path $p.FullName '.git'))) { $senzaGit++; continue }
+    try { Salva-Metadati $p.FullName (Join-Path $p.FullName 'AA_SALVATAGGI\GIT_METADATI') $p.Name }
+    catch { $errori++; Write-Output ("ERRORE metadati " + $p.Name + ": " + $_.Exception.Message); Write-Log ("ERRORE metadati " + $p.Name) }
+}
+if ($senzaGit -gt 0) { Write-Output ("Microprogetti senza .git (metadati non salvati): " + $senzaGit) }
+
 # CLAUDE.md (regole di programmazione, radice MSYS): copia nei salvataggi con progressivo, mai sovrascritta
 $claudeMd = Join-Path $root 'CLAUDE.md'
 if (Test-Path -LiteralPath $claudeMd) {

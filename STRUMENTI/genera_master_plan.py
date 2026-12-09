@@ -292,8 +292,10 @@ def main():
     # CLAUDE.md (regole per chi modifica MSYS, nella radice) diventa una pagina del master plan
     CLAUDE_MD = os.path.join(MSYS_DIR, "CLAUDE.md")
     CLAUDE_HTML = "MSYS_00_CLAUDE_REGOLE.html"
+    INDICE_HTML = "MSYS_00_INDICE_ALFABETICO.html"
     if os.path.isfile(CLAUDE_MD):
         altre.append((CLAUDE_HTML, "REGOLE DI PROGRAMMAZIONE"))
+        altre.append((INDICE_HTML, "INDICE ALFABETICO"))
     for f in mds:
         titolo, indice, corpo = md_a_html(open(os.path.join(CARTELLA_MP, f), encoding="utf-8-sig").read())
         open(os.path.join(CARTELLA_MP, f[:-3] + ".html"), "w", encoding="utf-8").write(pagina(titolo or f, indice, corpo, altre))
@@ -303,6 +305,14 @@ def main():
         open(os.path.join(CARTELLA_MP, CLAUDE_HTML), "w", encoding="utf-8").write(
             pagina(titolo or "Regole MSYS", indice, corpo, altre, sorgente="CLAUDE.md (radice MSYS)"))
         print("html:", CLAUDE_HTML)
+        # ultima pagina del master plan generale: indice A-Z e sommario, copiati (non riscritti) dalla sezione 11 di CLAUDE.md
+        testo_c = open(CLAUDE_MD, encoding="utf-8-sig").read()
+        k = testo_c.find("## 11. Indice delle regole")
+        if k >= 0:
+            _, indice_i, corpo_i = md_a_html(testo_c[k:])
+            open(os.path.join(CARTELLA_MP, INDICE_HTML), "w", encoding="utf-8").write(
+                pagina("Indice delle regole A-Z", indice_i, corpo_i, altre, sorgente="CLAUDE.md, sezione 11 (generato)"))
+            print("html:", INDICE_HTML)
     # schede dei microprogetti senza master plan (dal README specifico)
     if SCHEDE:
         os.makedirs(os.path.join(CARTELLA_MP, CARTELLA_SCHEDE), exist_ok=True)

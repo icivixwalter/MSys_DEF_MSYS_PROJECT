@@ -100,6 +100,33 @@ def pagina_con_sezioni(testo, percorso, nota="", regole=False):
         if rr: figli.insert(0, nodo("Regole generali R1-R%d" % len(rr), u + "#" + rr[0][1], [nodo(t, u + "#" + a) for t, a in rr]))
     return nodo(testo, u, figli, nota)
 
+def parole_chiave():
+    """Tabella della sezione 0 di CLAUDE.md: ancora della sezione -> parole chiave (R1..R9 escluse: le regole hanno le loro)."""
+    out = {}
+    p = os.path.join(MSYS, "CLAUDE.md")
+    if not os.path.isfile(p): return out
+    dentro = False
+    for r in open(p, encoding="utf-8-sig").read().splitlines():
+        if r.startswith("## "): dentro = r.startswith("## 0.")
+        if dentro and r.startswith("|") and "(#" in r:
+            cel = r.strip().strip("|").split("|")
+            m = re.search(r"\(#([^)]+)\)", cel[2]) if len(cel) >= 3 else None
+            if not m: continue
+            toks = [x.strip().lower() for x in cel[1].split(",") if x.strip()]
+            out.setdefault(m.group(1), []).extend(x for x in toks if not re.match(r"r\d+$", x))
+    return out
+
+def applica(n, f, par):
+    """Campo p (parole precise) su ogni voce della pagina f: le sezioni dalla tabella, ogni regola R<n> da sola."""
+    u = n.get("u", "")
+    if (f + "#") in u:
+        anc = u.split("#", 1)[1]
+        if re.match(r"r\d+-", anc) and not n.get("c"):
+            n["p"] = re.match(r"(r\d+)-", anc).group(1)
+        elif anc in par:
+            n["p"] = " ".join(par[anc])
+    for c in n.get("c", []): applica(c, f, par)
+
 def albero():
     gen = os.path.join(MP, "MSYS_00_MASTER_PLAN.html")
     l0 = [pagina_con_sezioni("Master plan generale", gen, "vista dall'alto")]
@@ -118,14 +145,18 @@ def albero():
         if s: voce.setdefault("c", []).insert(0, s)
         (l1 if cod == "L1" else l2).append(voce)
     testa = []
+    PAROLE = parole_chiave()
     for f, t, nota in (("MSYS_00_ALBERO_PROGETTO.html", "Albero del progetto", "struttura a 4 livelli di tutto MSYS"),
-                       ("MSYS_00_CLAUDE_REGOLE.html", "REGOLE DI PROGRAMMAZIONE (CLAUDE.md)", "regole generali R1-R9, codice, nomi, 64 bit, hash, navigatore")):
+                       ("MSYS_00_CLAUDE_REGOLE.html", "REGOLE DI PROGRAMMAZIONE (CLAUDE.md)", "regole generali R1-R9, codice, nomi, 64 bit, hash, navigatore"),
+                       ("MSYS_00_INDICE_ALFABETICO.html", "INDICE ALFABETICO", "indice A-Z e sommario delle regole, da CLAUDE.md, sezione 11")):
         p = os.path.join(MP, f)
         if os.path.isfile(p):
             testa.append(pagina_con_sezioni(t, p, nota, regole=(f == "MSYS_00_CLAUDE_REGOLE.html")))
+            applica(testa[-1], f, PAROLE)
             if f == "MSYS_00_CLAUDE_REGOLE.html":
-                testa[-1]["k"] = ("regole di programmazione regole claude claude regole regole generali "
-                                  "r1 r2 r3 r4 r5 r6 r7 r8 r9 64 bit hash git navigatore salvataggi indice")
+                testa[-1]["k"] = "regole di programmazione regole claude regole generali"
+            if f == "MSYS_00_INDICE_ALFABETICO.html":
+                testa[-1]["k"] = "indice alfabetico indice sommario indice delle regole a-z regole claude"
     # confronto hash ufficio/casa: manifest e esiti (pagine generate in 05_HASH da GENERA_MANIFEST_HASH.ps1)
     hd = os.path.join(MSYS, "05_HASH")
     voci = []
@@ -182,9 +213,10 @@ JS = r"""/* MSYS_MENU.js - GENERATO da STRUMENTI\menu_msys.py: non modificare a 
     var a = n.u ? '<a href="' + base + n.u + '"' + (n.n ? ' title="' + n.n.replace(/"/g, "&quot;") + '"' : "")
       + (stessaPagina(n.u) && n.u.indexOf("#") < 0 ? ' class="qui"' : "") + ">" + n.t + "</a>" : n.t;
     var k = n.k ? ' data-k="' + n.k.replace(/"/g, "&quot;") + '"' : "";
-    if (!n.c) return '<span class="foglia"' + k + ">" + a + "</span>";
+    var pz = n.p ? ' data-p="' + n.p.replace(/"/g, "&quot;") + '"' : "";
+    if (!n.c) return '<span class="foglia"' + k + pz + ">" + a + "</span>";
     var aperto = liv === 0 || contieneQui(n);
-    return "<details" + k + (aperto ? " open data-o='1'" : "") + "><summary" + (liv === 0 ? ' class="liv"' : "") + ">" + a
+    return "<details" + k + pz + (aperto ? " open data-o='1'" : "") + "><summary" + (liv === 0 ? ' class="liv"' : "") + ">" + a
       + "</summary>" + n.c.map(function (f) { return crea(f, liv + 1); }).join("") + "</details>";
   }
   var nav = document.createElement("nav"); nav.id = "msysmenu";
@@ -193,12 +225,16 @@ JS = r"""/* MSYS_MENU.js - GENERATO da STRUMENTI\menu_msys.py: non modificare a 
   var filtro = nav.querySelector("#msysfiltro");
   function testoNodo(el) { var s = el.tagName === "DETAILS" ? el.querySelector(":scope > summary") : el; return ((s ? s.textContent : "") + " " + (el.getAttribute("data-k") || "")).toLowerCase(); }
   // mostra un ramo se il suo titolo o un discendente contiene q; con q vuoto ripristina lo stato iniziale
+  // ogni parola della ricerca (separata da spazi o virgole) deve comparire, in qualsiasi ordine
+  function corrisponde(el, q) { var s = testoNodo(el); return q.replace(/,/g, " ").split(" ").every(function (w) { return !w || s.indexOf(w) >= 0; }); }
+  function precisa(el, q) { var s = (el.getAttribute("data-p") || "").toLowerCase(); return q.replace(/,/g, " ").split(" ").every(function (w) { return !w || s.indexOf(w) >= 0; }); }
   function filtra(el, q, forzato) {
-    var own = !q || testoNodo(el).indexOf(q) >= 0;
-    if (el.tagName !== "DETAILS") { var ok = forzato || own; el.style.display = ok ? "" : "none"; return ok; }
-    var kids = false, dentro = forzato || (q && own);
+    var own = !q || corrisponde(el, q);
+    var pre = !!q && el.hasAttribute("data-p") && precisa(el, q);
+    if (el.tagName !== "DETAILS") { var ok = forzato || own || pre; el.style.display = ok ? "" : "none"; return ok; }
+    var kids = false, dentro = forzato || (q && (own || pre));
     Array.prototype.forEach.call(el.children, function (c) { if (c.tagName !== "SUMMARY" && filtra(c, q, dentro)) kids = true; });
-    var vis = forzato || own || kids; el.style.display = vis ? "" : "none";
+    var vis = forzato || own || pre || kids; el.style.display = vis ? "" : "none";
     el.open = q ? vis : el.hasAttribute("data-o");
     return vis;
   }

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indice delle regole A-Z</title><link rel="stylesheet" href="MSYS_stile.css"></head>
+<body><header><div class="pagine"><a href="MSYS_00_ALBERO_PROGETTO.html">ALBERO PROGETTO</a><a href="MSYS_00_MASTER_PLAN.html">MASTER PLAN</a><a href="MSYS_00_TABELLA_CORRISPONDENZA.html">TABELLA CORRISPONDENZA</a><a href="MSYS_01_INVENTARIO.html">INVENTARIO</a><a href="MSYS_02_COLLEGAMENTI_TOLTI.html">COLLEGAMENTI TOLTI</a><a href="MSYS_03_COLLAUDO.html">COLLAUDO</a><a href="MSYS_04_COLLEGAMENTI_FUORI_MSYS.html">COLLEGAMENTI FUORI MSYS</a><a href="MSYS_05_STRUTTURA_E_COLLEGAMENTI.html">STRUTTURA E COLLEGAMENTI</a><a href="MSYS_06_OPERAZIONI_COLLETTIVE.html">OPERAZIONI COLLETTIVE</a><a href="MSYS_07_GUIDA_CONSULTAZIONE.html">GUIDA CONSULTAZIONE</a><a href="MSYS_08_PROFILI_WINDOWS_TERMINAL.html">PROFILI WINDOWS TERMINAL</a><a href="MSYS_09_GITHUB.html">GITHUB</a><a href="MSYS_00_CLAUDE_REGOLE.html">REGOLE DI PROGRAMMAZIONE</a><a href="MSYS_00_INDICE_ALFABETICO.html">INDICE ALFABETICO</a></div></header>
+<main><nav class="toc"><a href="#11-indice-delle-regole-generato">11. Indice delle regole (generato)</a></nav><article><h2 id="11-indice-delle-regole-generato">11. Indice delle regole (generato)</h2>
+<p>Generato da <code>00_PROGETTO_MASTER_PLAN\MSys_DEF_MSYS_PROJECT\STRUMENTI\GENERA_INDICE_REGOLE.ps1</code>: non modificare a mano. Dopo ogni modifica di questo file si rigenera con lo script, poi con <code>genera_master_plan.py</code>.</p>
+<p><strong>Sommario gerarchico</strong></p>
+<ul>
+<li class="l0"><strong><a href="#0-indice-e-parole-chiave">0. Indice e parole chiave</a></strong></li>
+<li class="l0"><strong><a href="#1-solo-a-64-bit">1. Solo a 64 bit</a></strong></li>
+<li class="l0"><strong><a href="#2-nomi-codici-e-struttura">2. Nomi, codici e struttura</a></strong></li>
+<li class="l2"><a href="#2-1-regole-d-oro">2.1 Regole d'oro</a></li>
+<li class="l2"><a href="#2-2-progetto-e-microprogetto">2.2 Progetto e microprogetto</a></li>
+<li class="l2"><a href="#2-3-schema-del-nome">2.3 Schema del nome</a></li>
+<li class="l2"><a href="#2-4-tabelle">2.4 Tabelle</a></li>
+<li class="l2"><a href="#2-5-flusso-di-lavoro">2.5 Flusso di lavoro</a></li>
+<li class="l0"><strong><a href="#3-codice-in-testo-e-hash">3. Codice in testo e hash</a></strong></li>
+<li class="l0"><strong><a href="#4-navigatore-e-salvataggi">4. Navigatore e salvataggi</a></strong></li>
+<li class="l0"><strong><a href="#5-master-plan-e-file-generati">5. Master plan e file generati</a></strong></li>
+<li class="l0"><strong><a href="#6-git">6. Git</a></strong></li>
+<li class="l0"><strong><a href="#7-allineamento-dopo-ogni-modifica">7. Allineamento dopo ogni modifica</a></strong></li>
+<li class="l0"><strong><a href="#8-regole-generali-r1-r9">8. Regole generali R1–R9</a></strong></li>
+<li class="l2"><a href="#r1-responsabilita-e-proprietario">R1 Responsabilita' e proprietario</a></li>
+<li class="l2"><a href="#r2-dipendenze-in-una-sola-direzione">R2 Dipendenze in una sola direzione</a></li>
+<li class="l2"><a href="#r3-dati-collegati-codice-trasferito">R3 Dati collegati, codice trasferito</a></li>
+<li class="l2"><a href="#r4-classi-della-base-comune-tb12">R4 Classi della base comune (TB12)</a></li>
+<li class="l2"><a href="#r5-controllo-prima-dell-uso">R5 Controllo prima dell'uso</a></li>
+<li class="l2"><a href="#r6-documentazione-di-ogni-microprogetto">R6 Documentazione di ogni microprogetto</a></li>
+<li class="l2"><a href="#r7-nomi-64-bit-salvataggi">R7 Nomi, 64 bit, salvataggi</a></li>
+<li class="l2"><a href="#r8-servizi-tra-microprogetti">R8 Servizi tra microprogetti</a></li>
+<li class="l2"><a href="#r9-operazioni-collettive">R9 Operazioni collettive</a></li>
+<li class="l2"><a href="#lista-di-controllo-prima-di-modificare-un-microprogetto">Lista di controllo prima di modificare un microprogetto</a></li>
+<li class="l0"><strong><a href="#9-esempi-di-costruzione-microprogetto-msys-df14">9. Esempi di costruzione (microprogetto MSys_DF14)</a></strong></li>
+<li class="l2"><a href="#9-1-esempio-1-query-di-selezione-di-servizio">9.1 Esempio 1 - Query di selezione di servizio</a></li>
+<li class="l2"><a href="#9-2-esempio-2-form-master-con-sottoform">9.2 Esempio 2 - Form master con sottoform</a></li>
+<li class="l2"><a href="#9-3-esempio-3-report-con-sotto-report">9.3 Esempio 3 - Report con sotto-report</a></li>
+<li class="l0"><strong><a href="#10-salvataggi-di-git-e-gitignore">10. Salvataggi di .git e .gitignore</a></strong></li>
+</ul>
+<p><strong>Indice alfabetico</strong></p>
+<p><strong>0-9</strong></p>
+<ul>
+<li class="l0"><a href="#10-salvataggi-di-git-e-gitignore">.git</a> - parola chiave, sezione: Salvataggi di .git e .gitignore</li>
+<li class="l0"><a href="#1-solo-a-64-bit">32 bit</a> - parola chiave, sezione: Solo a 64 bit</li>
+<li class="l0"><a href="#1-solo-a-64-bit">64 bit</a> - parola chiave, sezione: Solo a 64 bit</li>
+<li class="l0"><a href="#2-nomi-codici-e-struttura">64 caratteri</a> - parola chiave, sezione: Nomi e struttura</li>
+</ul>
+<p><strong>A</strong></p>
+<ul>
+<li class="l0"><a href="#10-salvataggi-di-git-e-gitignore">AA_SALVATAGGI</a> - parola chiave, sezione: Salvataggi di .git e .gitignore</li>
+<li class="l0"><a href="#4-navigatore-e-salvataggi">Access chiuso</a> - parola chiave, sezione: Navigatore e salvataggi</li>
+<li class="l0"><a href="#11-indice-delle-regole-generato">alfabetico</a> - parola chiave, sezione: Indice finale</li>
+<li class="l0"><a href="#7-allineamento-dopo-ogni-modifica">allinea</a> - parola chiave, sezione: Allineamento dopo ogni modifica</li>
+<li class="l0"><a href="#7-allineamento-dopo-ogni-modifica">Allineamento dopo ogni modifica</a> - sezione</li>
+</ul>
+<p><strong>C</strong></p>
+<ul>
+<li class="l0"><a href="#4-navigatore-e-salvataggi">cestino</a> - parola chiave, sezione: Navigatore e salvataggi</li>
+<li class="l0"><a href="#3-codice-in-testo-e-hash">Codice in testo e hash</a> - sezione</li>
+<li class="l0"><a href="#2-nomi-codici-e-struttura">codici</a> - parola chiave, sezione: Nomi e struttura</li>
+<li class="l0"><a href="#1-solo-a-64-bit">collaudo</a> - parola chiave, sezione: Solo a 64 bit</li>
+<li class="l0"><a href="#6-git">commit</a> - parola chiave, sezione: Git</li>
+</ul>
+<p><strong>D</strong></p>
+<ul>
+<li class="l0"><a href="#2-nomi-codici-e-struttura">Description</a> - parola chiave, sezione: Nomi e struttura</li>
+<li class="l0"><a href="#2-nomi-codici-e-struttura">DF</a> - parola chiave, sezione: Nomi e struttura</li>
+<li class="l0"><a href="#9-esempi-di-costruzione-microprogetto-msys-df14">DF14</a> - parola chiave, sezione: Esempi di costruzione</li>
+<li class="l0"><a href="#8-regole-generali-r1-r9">dipendenze</a> - parola chiave, sezione: Regole generali R1-R9</li>
+</ul>
+<p><strong>E</strong></p>
+<ul>
+<li class="l0"><a href="#9-esempi-di-costruzione-microprogetto-msys-df14">Esempi di costruzione (microprogetto MSys_DF14)</a> - sezione</li>
+<li class="l0"><a href="#9-esempi-di-costruzione-microprogetto-msys-df14">esempio</a> - parola chiave, sezione: Esempi di costruzione</li>
+<li class="l0"><a href="#9-1-esempio-1-query-di-selezione-di-servizio">Esempio 1 - Query di selezione di servizio</a> - paragrafo</li>
+<li class="l0"><a href="#9-2-esempio-2-form-master-con-sottoform">Esempio 2 - Form master con sottoform</a> - paragrafo</li>
+<li class="l0"><a href="#9-3-esempio-3-report-con-sotto-report">Esempio 3 - Report con sotto-report</a> - paragrafo</li>
+</ul>
+<p><strong>F</strong></p>
+<ul>
+<li class="l0"><a href="#2-nomi-codici-e-struttura">filtri</a> - parola chiave, sezione: Nomi e struttura</li>
+<li class="l0"><a href="#3-codice-in-testo-e-hash">fine riga</a> - parola chiave, sezione: Codice in testo e hash</li>
+<li class="l0"><a href="#2-5-flusso-di-lavoro">Flusso di lavoro</a> - paragrafo</li>
+<li class="l0"><a href="#9-esempi-di-costruzione-microprogetto-msys-df14">form</a> - parola chiave, sezione: Esempi di costruzione</li>
+</ul>
+<p><strong>G</strong></p>
+<ul>
+<li class="l0"><a href="#5-master-plan-e-file-generati">genera_master_plan</a> - parola chiave, sezione: Master plan e file generati</li>
+<li class="l0"><a href="#5-master-plan-e-file-generati">generati</a> - parola chiave, sezione: Master plan e file generati</li>
+<li class="l0"><a href="#6-git">git</a> - parola chiave, sezione: Git</li>
+<li class="l0"><a href="#7-allineamento-dopo-ogni-modifica">GitHub</a> - parola chiave, sezione: Allineamento dopo ogni modifica</li>
+<li class="l0"><a href="#10-salvataggi-di-git-e-gitignore">gitignore</a> - parola chiave, sezione: Salvataggi di .git e .gitignore</li>
+</ul>
+<p><strong>H</strong></p>
+<ul>
+<li class="l0"><a href="#3-codice-in-testo-e-hash">hash</a> - parola chiave, sezione: Codice in testo e hash</li>
+<li class="l0"><a href="#7-allineamento-dopo-ogni-modifica">hash</a> - parola chiave, sezione: Allineamento dopo ogni modifica</li>
+<li class="l0"><a href="#5-master-plan-e-file-generati">html</a> - parola chiave, sezione: Master plan e file generati</li>
+</ul>
+<p><strong>I</strong></p>
+<ul>
+<li class="l0"><a href="#11-indice-delle-regole-generato">indice</a> - parola chiave, sezione: Indice finale</li>
+<li class="l0"><a href="#0-indice-e-parole-chiave">Indice e parole chiave</a> - sezione</li>
+</ul>
+<p><strong>L</strong></p>
+<ul>
+<li class="l0"><a href="#lista-di-controllo-prima-di-modificare-un-microprogetto">Lista di controllo prima di modificare un microprogetto</a> - paragrafo</li>
+<li class="l0"><a href="#7-allineamento-dopo-ogni-modifica">livelli</a> - parola chiave, sezione: Allineamento dopo ogni modifica</li>
+<li class="l0"><a href="#1-solo-a-64-bit">LongPtr</a> - parola chiave, sezione: Solo a 64 bit</li>
+</ul>
+<p><strong>M</strong></p>
+<ul>
+<li class="l0"><a href="#3-codice-in-testo-e-hash">manifest</a> - parola chiave, sezione: Codice in testo e hash</li>
+<li class="l0"><a href="#5-master-plan-e-file-generati">master plan</a> - parola chiave, sezione: Master plan e file generati</li>
+<li class="l0"><a href="#7-allineamento-dopo-ogni-modifica">master plan</a> - parola chiave, sezione: Allineamento dopo ogni modifica</li>
+<li class="l0"><a href="#5-master-plan-e-file-generati">Master plan e file generati</a> - sezione</li>
+<li class="l0"><a href="#3-codice-in-testo-e-hash">mdb</a> - parola chiave, sezione: Codice in testo e hash</li>
+<li class="l0"><a href="#5-master-plan-e-file-generati">menu</a> - parola chiave, sezione: Master plan e file generati</li>
+<li class="l0"><a href="#10-salvataggi-di-git-e-gitignore">metadati</a> - parola chiave, sezione: Salvataggi di .git e .gitignore</li>
+<li class="l0"><a href="#4-navigatore-e-salvataggi">MSYS2</a> - parola chiave, sezione: Navigatore e salvataggi</li>
+</ul>
+<p><strong>N</strong></p>
+<ul>
+<li class="l0"><a href="#4-navigatore-e-salvataggi">navigatore</a> - parola chiave, sezione: Navigatore e salvataggi</li>
+<li class="l0"><a href="#4-navigatore-e-salvataggi">Navigatore e salvataggi</a> - sezione</li>
+<li class="l0"><a href="#2-nomi-codici-e-struttura">nomi</a> - parola chiave, sezione: Nomi e struttura</li>
+<li class="l0"><a href="#2-nomi-codici-e-struttura">Nomi, codici e struttura</a> - sezione</li>
+</ul>
+<p><strong>O</strong></p>
+<ul>
+<li class="l0"><a href="#3-codice-in-testo-e-hash">OBJECT</a> - parola chiave, sezione: Codice in testo e hash</li>
+<li class="l0"><a href="#8-regole-generali-r1-r9">operazioni collettive</a> - parola chiave, sezione: Regole generali R1-R9</li>
+</ul>
+<p><strong>P</strong></p>
+<ul>
+<li class="l0"><a href="#2-2-progetto-e-microprogetto">Progetto e microprogetto</a> - paragrafo</li>
+<li class="l0"><a href="#8-regole-generali-r1-r9">proprietario</a> - parola chiave, sezione: Regole generali R1-R9</li>
+<li class="l0"><a href="#1-solo-a-64-bit">PtrSafe</a> - parola chiave, sezione: Solo a 64 bit</li>
+<li class="l0"><a href="#6-git">pull</a> - parola chiave, sezione: Git</li>
+<li class="l0"><a href="#6-git">push</a> - parola chiave, sezione: Git</li>
+</ul>
+<p><strong>Q</strong></p>
+<ul>
+<li class="l0"><a href="#9-esempi-di-costruzione-microprogetto-msys-df14">query</a> - parola chiave, sezione: Esempi di costruzione</li>
+</ul>
+<p><strong>R</strong></p>
+<ul>
+<li class="l0"><a href="#8-regole-generali-r1-r9">R1</a> - parola chiave, sezione: Regole generali R1-R9</li>
+<li class="l0"><a href="#r1-responsabilita-e-proprietario">R1 Responsabilita' e proprietario</a> - paragrafo</li>
+<li class="l0"><a href="#8-regole-generali-r1-r9">R2</a> - parola chiave, sezione: Regole generali R1-R9</li>
+<li class="l0"><a href="#r2-dipendenze-in-una-sola-direzione">R2 Dipendenze in una sola direzione</a> - paragrafo</li>
+<li class="l0"><a href="#8-regole-generali-r1-r9">R3</a> - parola chiave, sezione: Regole generali R1-R9</li>
+<li class="l0"><a href="#r3-dati-collegati-codice-trasferito">R3 Dati collegati, codice trasferito</a> - paragrafo</li>
+<li class="l0"><a href="#8-regole-generali-r1-r9">R4</a> - parola chiave, sezione: Regole generali R1-R9</li>
+<li class="l0"><a href="#r4-classi-della-base-comune-tb12">R4 Classi della base comune (TB12)</a> - paragrafo</li>
+<li class="l0"><a href="#8-regole-generali-r1-r9">R5</a> - parola chiave, sezione: Regole generali R1-R9</li>
+<li class="l0"><a href="#r5-controllo-prima-dell-uso">R5 Controllo prima dell'uso</a> - paragrafo</li>
+<li class="l0"><a href="#8-regole-generali-r1-r9">R6</a> - parola chiave, sezione: Regole generali R1-R9</li>
+<li class="l0"><a href="#r6-documentazione-di-ogni-microprogetto">R6 Documentazione di ogni microprogetto</a> - paragrafo</li>
+<li class="l0"><a href="#8-regole-generali-r1-r9">R7</a> - parola chiave, sezione: Regole generali R1-R9</li>
+<li class="l0"><a href="#r7-nomi-64-bit-salvataggi">R7 Nomi, 64 bit, salvataggi</a> - paragrafo</li>
+<li class="l0"><a href="#8-regole-generali-r1-r9">R8</a> - parola chiave, sezione: Regole generali R1-R9</li>
+<li class="l0"><a href="#r8-servizi-tra-microprogetti">R8 Servizi tra microprogetti</a> - paragrafo</li>
+<li class="l0"><a href="#8-regole-generali-r1-r9">R9</a> - parola chiave, sezione: Regole generali R1-R9</li>
+<li class="l0"><a href="#r9-operazioni-collettive">R9 Operazioni collettive</a> - paragrafo</li>
+<li class="l0"><a href="#2-1-regole-d-oro">Regole d'oro</a> - paragrafo</li>
+<li class="l0"><a href="#8-regole-generali-r1-r9">Regole generali R1–R9</a> - sezione</li>
+<li class="l0"><a href="#9-esempi-di-costruzione-microprogetto-msys-df14">report</a> - parola chiave, sezione: Esempi di costruzione</li>
+</ul>
+<p><strong>S</strong></p>
+<ul>
+<li class="l0"><a href="#4-navigatore-e-salvataggi">S</a> - parola chiave, sezione: Navigatore e salvataggi</li>
+<li class="l0"><a href="#4-navigatore-e-salvataggi">salvataggi</a> - parola chiave, sezione: Navigatore e salvataggi</li>
+<li class="l0"><a href="#7-allineamento-dopo-ogni-modifica">salvataggi</a> - parola chiave, sezione: Allineamento dopo ogni modifica</li>
+<li class="l0"><a href="#10-salvataggi-di-git-e-gitignore">Salvataggi di .git e .gitignore</a> - sezione</li>
+<li class="l0"><a href="#2-nomi-codici-e-struttura">schema</a> - parola chiave, sezione: Nomi e struttura</li>
+<li class="l0"><a href="#2-3-schema-del-nome">Schema del nome</a> - paragrafo</li>
+<li class="l0"><a href="#8-regole-generali-r1-r9">servizi</a> - parola chiave, sezione: Regole generali R1-R9</li>
+<li class="l0"><a href="#6-git">SI</a> - parola chiave, sezione: Git</li>
+<li class="l0"><a href="#1-solo-a-64-bit">Solo a 64 bit</a> - sezione</li>
+<li class="l0"><a href="#11-indice-delle-regole-generato">sommario</a> - parola chiave, sezione: Indice finale</li>
+<li class="l0"><a href="#11-indice-delle-regole-generato">sommario gerarchico</a> - parola chiave, sezione: Indice finale</li>
+<li class="l0"><a href="#9-esempi-di-costruzione-microprogetto-msys-df14">sottoform</a> - parola chiave, sezione: Esempi di costruzione</li>
+<li class="l0"><a href="#3-codice-in-testo-e-hash">sublime</a> - parola chiave, sezione: Codice in testo e hash</li>
+</ul>
+<p><strong>T</strong></p>
+<ul>
+<li class="l0"><a href="#2-4-tabelle">Tabelle</a> - paragrafo</li>
+<li class="l0"><a href="#2-nomi-codici-e-struttura">tabelle</a> - parola chiave, sezione: Nomi e struttura</li>
+<li class="l0"><a href="#2-nomi-codici-e-struttura">TB</a> - parola chiave, sezione: Nomi e struttura</li>
+<li class="l0"><a href="#2-nomi-codici-e-struttura">Tbl</a> - parola chiave, sezione: Nomi e struttura</li>
+<li class="l0"><a href="#3-codice-in-testo-e-hash">testo</a> - parola chiave, sezione: Codice in testo e hash</li>
+</ul>
+<p><strong>U</strong></p>
+<ul>
+<li class="l0"><a href="#2-nomi-codici-e-struttura">UT</a> - parola chiave, sezione: Nomi e struttura</li>
+</ul>
+<p><strong>V</strong></p>
+<ul>
+<li class="l0"><a href="#1-solo-a-64-bit">VBA7</a> - parola chiave, sezione: Solo a 64 bit</li>
+</ul>
+<p><strong>W</strong></p>
+<ul>
+<li class="l0"><a href="#1-solo-a-64-bit">Win64</a> - parola chiave, sezione: Solo a 64 bit</li>
+</ul>
+<p><strong>Z</strong></p>
+<ul>
+<li class="l0"><a href="#4-navigatore-e-salvataggi">Z</a> - parola chiave, sezione: Navigatore e salvataggi</li>
+</ul></article></main>
+<footer>generato da STRUMENTI\genera_master_plan.py il 09/12/2026 10:09 &middot; sorgente: CLAUDE.md, sezione 11 (generato)</footer>
+<script src="MSYS_MENU.js"></script>
+</body></html>
