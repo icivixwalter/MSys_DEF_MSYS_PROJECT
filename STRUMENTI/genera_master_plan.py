@@ -289,10 +289,20 @@ def main():
         t = open(os.path.join(CARTELLA_MP, f), encoding="utf-8-sig").read()
         tit = next((l[2:].strip() for l in t.splitlines() if l.startswith("# ")), f)
         altre.append((f[:-3] + ".html", re.sub(r"^MSYS_\d+_", "", f[:-3]).replace("_", " ")))
+    # CLAUDE.md (regole per chi modifica MSYS, nella radice) diventa una pagina del master plan
+    CLAUDE_MD = os.path.join(MSYS_DIR, "CLAUDE.md")
+    CLAUDE_HTML = "MSYS_00_CLAUDE_REGOLE.html"
+    if os.path.isfile(CLAUDE_MD):
+        altre.append((CLAUDE_HTML, "REGOLE DI PROGRAMMAZIONE"))
     for f in mds:
         titolo, indice, corpo = md_a_html(open(os.path.join(CARTELLA_MP, f), encoding="utf-8-sig").read())
         open(os.path.join(CARTELLA_MP, f[:-3] + ".html"), "w", encoding="utf-8").write(pagina(titolo or f, indice, corpo, altre))
         print("html:", f[:-3] + ".html")
+    if os.path.isfile(CLAUDE_MD):
+        titolo, indice, corpo = md_a_html(open(CLAUDE_MD, encoding="utf-8-sig").read())
+        open(os.path.join(CARTELLA_MP, CLAUDE_HTML), "w", encoding="utf-8").write(
+            pagina(titolo or "Regole MSYS", indice, corpo, altre, sorgente="CLAUDE.md (radice MSYS)"))
+        print("html:", CLAUDE_HTML)
     # schede dei microprogetti senza master plan (dal README specifico)
     if SCHEDE:
         os.makedirs(os.path.join(CARTELLA_MP, CARTELLA_SCHEDE), exist_ok=True)

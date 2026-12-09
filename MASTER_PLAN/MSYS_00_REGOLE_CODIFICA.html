@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MSYS - Regole di programmazione Access (livello 00)</title><link rel="stylesheet" href="MSYS_stile.css"></head>
-<body><header><div class="pagine"><a href="MSYS_00_ALBERO_PROGETTO.html">ALBERO PROGETTO</a><a href="MSYS_00_MASTER_PLAN.html">MASTER PLAN</a><a href="MSYS_00_REGOLE_CODIFICA.html">REGOLE CODIFICA</a><a href="MSYS_00_TABELLA_CORRISPONDENZA.html">TABELLA CORRISPONDENZA</a><a href="MSYS_01_INVENTARIO.html">INVENTARIO</a><a href="MSYS_02_COLLEGAMENTI_TOLTI.html">COLLEGAMENTI TOLTI</a><a href="MSYS_03_COLLAUDO.html">COLLAUDO</a><a href="MSYS_04_COLLEGAMENTI_FUORI_MSYS.html">COLLEGAMENTI FUORI MSYS</a><a href="MSYS_05_STRUTTURA_E_COLLEGAMENTI.html">STRUTTURA E COLLEGAMENTI</a><a href="MSYS_06_OPERAZIONI_COLLETTIVE.html">OPERAZIONI COLLETTIVE</a><a href="MSYS_07_GUIDA_CONSULTAZIONE.html">GUIDA CONSULTAZIONE</a><a href="MSYS_08_PROFILI_WINDOWS_TERMINAL.html">PROFILI WINDOWS TERMINAL</a><a href="MSYS_09_GITHUB.html">GITHUB</a></div></header>
-<main><nav class="toc"><a href="#0-sintesi-leggere-prima">0. Sintesi (leggere prima)</a><a href="#1-progetto-e-microprogetto">1. Progetto e microprogetto</a><a href="#2-nome-degli-oggetti-access">2. Nome degli oggetti Access</a><a href="#3-tabelle">3. Tabelle</a><a href="#4-sorgenti-di-testo-codice-puro">4. Sorgenti di testo (codice puro)</a><a href="#5-hash-di-confronto-05-hash">5. Hash di confronto (<code>05_HASH</code>)</a><a href="#6-esempio-di-riferimento">6. Esempio di riferimento</a><a href="#7-esempi-pratici-di-costruzione">7. Esempi pratici di costruzione</a></nav><article><h1 id="msys-regole-di-programmazione-access-livello-00">MSYS - Regole di programmazione Access (livello 00)</h1>
+<body><header><div class="pagine"><a href="MSYS_00_ALBERO_PROGETTO.html">ALBERO PROGETTO</a><a href="MSYS_00_MASTER_PLAN.html">MASTER PLAN</a><a href="MSYS_00_REGOLE_CODIFICA.html">REGOLE CODIFICA</a><a href="MSYS_00_TABELLA_CORRISPONDENZA.html">TABELLA CORRISPONDENZA</a><a href="MSYS_01_INVENTARIO.html">INVENTARIO</a><a href="MSYS_02_COLLEGAMENTI_TOLTI.html">COLLEGAMENTI TOLTI</a><a href="MSYS_03_COLLAUDO.html">COLLAUDO</a><a href="MSYS_04_COLLEGAMENTI_FUORI_MSYS.html">COLLEGAMENTI FUORI MSYS</a><a href="MSYS_05_STRUTTURA_E_COLLEGAMENTI.html">STRUTTURA E COLLEGAMENTI</a><a href="MSYS_06_OPERAZIONI_COLLETTIVE.html">OPERAZIONI COLLETTIVE</a><a href="MSYS_07_GUIDA_CONSULTAZIONE.html">GUIDA CONSULTAZIONE</a><a href="MSYS_08_PROFILI_WINDOWS_TERMINAL.html">PROFILI WINDOWS TERMINAL</a><a href="MSYS_09_GITHUB.html">GITHUB</a><a href="MSYS_00_CLAUDE_REGOLE.html">REGOLE DI PROGRAMMAZIONE</a></div></header>
+<main><nav class="toc"><a href="#0-sintesi-leggere-prima">0. Sintesi (leggere prima)</a><a href="#1-progetto-e-microprogetto">1. Progetto e microprogetto</a><a href="#2-nome-degli-oggetti-access">2. Nome degli oggetti Access</a><a href="#3-tabelle">3. Tabelle</a><a href="#4-sorgenti-di-testo-codice-puro">4. Sorgenti di testo (codice puro)</a><a href="#4b-codice-a-64-bit">4b. Codice a 64 bit</a><a href="#5-hash-di-confronto-05-hash">5. Hash di confronto (<code>05_HASH</code>)</a><a href="#6-esempio-di-riferimento">6. Esempio di riferimento</a><a href="#7-esempi-pratici-di-costruzione">7. Esempi pratici di costruzione</a></nav><article><h1 id="msys-regole-di-programmazione-access-livello-00">MSYS - Regole di programmazione Access (livello 00)</h1>
 <p>Queste regole valgono per tutti i progetti della famiglia MSYS (microprogetti DFxx, TBxx, UTxx e progetti cliente). Sono le regole d'oro: tutto il resto deve conformarsi a queste.</p>
 <hr>
 <h2 id="0-sintesi-leggere-prima">0. Sintesi (leggere prima)</h2>
@@ -12,6 +12,7 @@
 <li class="l0"><strong>Le tabelle</strong> usano lo schema <code>Tbl</code> (vedi sezione 3).</li>
 <li class="l0"><strong>Il codice va in testo puro</strong>: solo <code>.cls .bas .frm .md .bat .ps1</code> in <code>OBJECT\</code>. Niente <code>.mdb</code>, <code>LOGS</code>, <code>BACKUP</code>, <code>.ldb</code> nel versionamento e nell'hash.</li>
 <li class="l0"><strong>Lunghezza massima 64 caratteri</strong>: il nome lungo va nel tab NOTE o nella documentazione.</li>
+<li class="l0"><strong>Solo a 64 bit.</strong> Ogni <code>Declare</code> ha <code>PtrSafe</code>; handle e puntatori sono <code>LongPtr</code>. Il collaudo non prova il codice a 32 bit (sezione 4b).</li>
 </ol>
 <h3 id="flusso-di-lavoro-in-sintesi">Flusso di lavoro in sintesi</h3>
 <pre><code>DFxx (valori di definizione)
@@ -117,6 +118,15 @@ Codice puro in OBJECT\  ──►  hash di confronto in 05_HASH  ──►  GitH
 <p>Restano fuori dal versionamento e dall'hash: <code>.mdb</code>, <code>LOGS\</code>, <code>BACKUP_*</code>, <code>.ldb</code>.</p>
 <p>Ogni microprogetto ha anche il suo <strong>progetto Sublime Text</strong> nella radice della cartella (<code>Project_&lt;CARTELLA&gt;.sublime-project</code>), per tenere i readme e i file <code>.md</code> locali. Non e' codice: sta fuori da <code>OBJECT\</code>.</p>
 <hr>
+<h2 id="4b-codice-a-64-bit">4b. Codice a 64 bit</h2>
+<p>Office e' a 64 bit: il codice si scrive e si modifica <strong>solo a 64 bit</strong>.</p>
+<ul>
+<li class="l0">Ogni <code>Declare</code> verso le API di Windows ha <code>PtrSafe</code>. Senza, la compilazione di <strong>tutto</strong> il database fallisce.</li>
+<li class="l0">Handle e puntatori (hWnd, hFile, VarPtr...) sono <code>LongPtr</code>, anche nelle variabili che li contengono.</li>
+<li class="l0">Il ramo <code>#If VBA7</code> / <code>#Win64</code> e' quello compilato. Il ramo <code>#Else</code> (32 bit) non si tocca e non si testa.</li>
+<li class="l0">Il collaudo (<code>M</code> poi <code>C</code>) non prova il 32 bit: un <code>Declare</code> senza <code>PtrSafe</code> fuori dai blocchi <code>#If</code> e' codice a 32 bit puro, il database viene <strong>escluso</strong> dalla compilazione e segnalato a parte in <code>MSYS_03_COLLAUDO</code>.</li>
+<li class="l0">Ogni modifica al codice segue queste regole e il controllo del collaudo a 64 bit.</li>
+</ul>
 <h2 id="5-hash-di-confronto-05-hash">5. Hash di confronto (<code>05_HASH</code>)</h2>
 <ul>
 <li class="l0">Calcolato solo sui file della sezione 4.</li>
@@ -171,6 +181,6 @@ Codice puro in OBJECT\  ──►  hash di confronto in 05_HASH  ──►  GitH
 <tr><td>4</td><td>Controllo: anteprima di stampa con due o tre librerie, verificando che il dettaglio sia sotto ciascuna</td></tr>
 </tbody></table></div>
 <p>Se la stampa serve anche ad altri microprogetti, non si copia il report: si decide nel proprietario (R1) e si usa il servizio (R8).</p></article></main>
-<footer>generato da STRUMENTI\genera_master_plan.py il 08/12/2026 21:34 &middot; sorgente: file .md con lo stesso nome</footer>
+<footer>generato da STRUMENTI\genera_master_plan.py il 09/12/2026 09:24 &middot; sorgente: file .md con lo stesso nome</footer>
 <script src="MSYS_MENU.js"></script>
 </body></html>

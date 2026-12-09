@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MSYS - regole per chi modifica il progetto (anche Claude)</title><link rel="stylesheet" href="MSYS_stile.css"></head>
+<body><header><div class="pagine"><a href="MSYS_00_ALBERO_PROGETTO.html">ALBERO PROGETTO</a><a href="MSYS_00_MASTER_PLAN.html">MASTER PLAN</a><a href="MSYS_00_REGOLE_CODIFICA.html">REGOLE CODIFICA</a><a href="MSYS_00_TABELLA_CORRISPONDENZA.html">TABELLA CORRISPONDENZA</a><a href="MSYS_01_INVENTARIO.html">INVENTARIO</a><a href="MSYS_02_COLLEGAMENTI_TOLTI.html">COLLEGAMENTI TOLTI</a><a href="MSYS_03_COLLAUDO.html">COLLAUDO</a><a href="MSYS_04_COLLEGAMENTI_FUORI_MSYS.html">COLLEGAMENTI FUORI MSYS</a><a href="MSYS_05_STRUTTURA_E_COLLEGAMENTI.html">STRUTTURA E COLLEGAMENTI</a><a href="MSYS_06_OPERAZIONI_COLLETTIVE.html">OPERAZIONI COLLETTIVE</a><a href="MSYS_07_GUIDA_CONSULTAZIONE.html">GUIDA CONSULTAZIONE</a><a href="MSYS_08_PROFILI_WINDOWS_TERMINAL.html">PROFILI WINDOWS TERMINAL</a><a href="MSYS_09_GITHUB.html">GITHUB</a><a href="MSYS_00_CLAUDE_REGOLE.html">REGOLE DI PROGRAMMAZIONE</a></div></header>
+<main><nav class="toc"><a href="#1-solo-a-64-bit">1. Solo a 64 bit</a><a href="#2-nomi-e-struttura-regole-d-oro">2. Nomi e struttura (regole d'oro)</a><a href="#3-navigatore-e-salvataggi">3. Navigatore e salvataggi</a><a href="#4-master-plan-e-file-generati">4. Master plan e file generati</a><a href="#5-git">5. Git</a></nav><article><h1 id="msys-regole-per-chi-modifica-il-progetto-anche-claude">MSYS - regole per chi modifica il progetto (anche Claude)</h1>
+<p>Queste regole valgono per ogni modifica: codice Access, bat, script, master plan e regole. Il dettaglio sta nel master plan (<code>00_PROGETTO_MASTER_PLAN\MSys_DEF_MSYS_PROJECT\MASTER_PLAN\</code>): sezione 02b di <code>MSYS_00_MASTER_PLAN.md</code>, <code>MSYS_00_REGOLE_CODIFICA.md</code>, <code>MSYS_06_OPERAZIONI_COLLETTIVE.md</code>, sezione 00b NAVIGATORE. Qui ci sono le regole da rispettare sempre.</p>
+<h2 id="1-solo-a-64-bit">1. Solo a 64 bit</h2>
+<ul>
+<li class="l0">Office è a 64 bit, sia a casa sia in ufficio. Si lavora e si collauda solo a 64 bit.</li>
+<li class="l0">Ogni <code>Declare</code> verso le API di Windows ha <code>PtrSafe</code>. Senza, la compilazione di <strong>tutto</strong> il database fallisce.</li>
+<li class="l0">Handle e puntatori (hWnd, hFile, VarPtr...) sono <code>LongPtr</code>, anche nelle variabili che li contengono.</li>
+<li class="l0">Il ramo <code>#If VBA7</code> / <code>#Win64</code> è quello compilato. Il ramo <code>#Else</code> (32 bit) non si scrive, non si modifica e non si testa.</li>
+<li class="l0">Il collaudo (<code>M</code> poi <code>C</code>) non prova il 32 bit. Un <code>Declare</code> senza <code>PtrSafe</code> fuori dai blocchi <code>#If</code> è codice a 32 bit puro: il database viene <strong>escluso</strong> dalla compilazione e segnalato a parte in <code>MSYS_03_COLLAUDO</code>.</li>
+</ul>
+<h2 id="2-nomi-e-struttura-regole-d-oro">2. Nomi e struttura (regole d'oro)</h2>
+<ol>
+<li class="l0">Ogni oggetto appartiene a un progetto e a un microprogetto: il nome lo dice sempre.</li>
+<li class="l0">Un solo schema di nome: <code>&lt;PROGETTO&gt;_&lt;MICRO&gt;_T&lt;NN&gt;&lt;TIPO&gt;_&lt;RUOLO&gt;&lt;NN&gt;_&lt;NOME&gt;</code>, massimo 64 caratteri. Esempio: <code>MSY_TB30_T01FRM_M01_LAVORI</code>.</li>
+<li class="l0">Tabelle: <code>Msys_&lt;MICRO&gt;_Tbl&lt;NN&gt;_&lt;NOME&gt;</code>.</li>
+<li class="l0">Il codice vive in testo dentro <code>OBJECT\</code> (solo <code>.cls .bas .frm .md .bat .ps1</code>). <code>.mdb</code>, <code>LOGS\</code>, <code>BACKUP_*</code> e <code>.ldb</code> restano fuori dal versionamento e dall'hash.</li>
+<li class="l0">Ogni oggetto ha la Description: nome esteso e attività.</li>
+<li class="l0">Le dipendenze vanno in una sola direzione (R2); i dati si collegano, il codice si trasferisce (R3).</li>
+<li class="l0">Niente date o <code>_OLD</code> nei nomi degli oggetti in uso: le versioni stanno in git.</li>
+</ol>
+<h2 id="3-navigatore-e-salvataggi">3. Navigatore e salvataggi</h2>
+<ul>
+<li class="l0">Il navigatore <code>MSYS_GESTIONE_ATTIVITA.bat</code> sta fuori da MSYS (in <code>PROGETTI_MDB</code> o in una cartella di prova). Dentro MSYS la voce <code>Z</code> si blocca.</li>
+<li class="l0"><code>Z</code> ricostruisce sempre <code>C:\CASA\LINGUAGGI\ACCESS\PROGETTI_MDB\MSYS</code>. Prima l'utente rinomina a mano la MSYS originale in <code>MSYS2</code> e crea una MSYS vuota. <code>Z</code> non rinomina nulla.</li>
+<li class="l0">Non si cancella mai. I salvataggi aggiungono archivi con progressivo; la vecchia cartella si manda nel cestino solo a mano.</li>
+<li class="l0">Access chiuso prima di collaudo e salvataggi.</li>
+</ul>
+<h2 id="4-master-plan-e-file-generati">4. Master plan e file generati</h2>
+<ul>
+<li class="l0">Dopo ogni modifica al master plan si rigenerano le pagine con <code>STRUMENTI\genera_master_plan.py</code>. <code>.md</code> e <code>.html</code> restano allineati.</li>
+<li class="l0">Non si modificano a mano i file generati: <code>MSYS_0*.html</code>, <code>MSYS_01_INVENTARIO.md</code>, <code>MSYS_03_COLLAUDO.md</code>, <code>MSYS_09_GITHUB.md</code>.</li>
+</ul>
+<h2 id="5-git">5. Git</h2>
+<ul>
+<li class="l0">Nessun commit e nessun push senza richiesta esplicita dell'utente.</li>
+<li class="l0">Prima di ogni modifica si controlla lo stato (<code>git status</code>) e si dice all'utente cosa cambia.</li>
+</ul></article></main>
+<footer>generato da STRUMENTI\genera_master_plan.py il 09/12/2026 09:24 &middot; sorgente: CLAUDE.md (radice MSYS)</footer>
+<script src="MSYS_MENU.js"></script>
+</body></html>

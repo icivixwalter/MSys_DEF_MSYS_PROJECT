@@ -22,16 +22,50 @@
 
 > **Caso 1 - la cartella MSYS c'e' gia' (aggiornamento):** nel navigatore `MSYS_GESTIONE_ATTIVITA.bat` scegli `G` poi `P` (pull collettivo). Aggiorna la radice (navigatore e file liberi) e ogni repository dei microprogetti in `02_MODELLO_DF`, `03_ARCHIVI_TB`, `04_TREEVIEW`, `05_HASH`, `08_BAT`. Crea le cartelle di livello mancanti. Non cancella niente.
 
-> **Caso 2 - ricostruzione da zero con il navigatore (voce `Z`):** il navigatore `MSYS_GESTIONE_ATTIVITA.bat` si scarica da GitHub (`MSYS_RADICE`) e si lancia da qualunque cartella, anche il desktop. Con `Z` mostra l'aiuto con tutti i passi e chiede il doppio SI. Se la cartella MSYS esiste, la rinomina in `MSYS_OLD` (non cancella nulla); se il navigatore gira dentro MSYS, si copia in una cartella temporanea e continua da li'. Se la ricostruzione fallisce, la cartella torna com'era. `MSYS_OLD` va nel cestino solo a mano, quando sei sicuro.
->
-> I passi a mano, se preferisci farli uno per uno, sono questi:
-> 1. Crea una cartella MSYS vuota, per esempio `C:\CASA\LINGUAGGI\ACCESS\PROGETTI_MDB\MSYS`.
-> 2. Dalla cartella padre, clona la radice: `git clone https://github.com/icivixwalter/MSYS_RADICE.git MSYS` (repository `MSYS_RADICE`, ramo `main`).
-> 3. Nella cartella MSYS lancia `MSYS_RICOSTRUISCI_DA_ZERO.bat`. Clona `MSys_DEF_MSYS_PROJECT` (lo script di ricostruzione sta li') e poi tutti gli altri repository di `struttura_repository.txt`, e crea i livelli.
-> 4. **Attenzione: i database `.mdb` NON sono su GitHub** (regola R7). Dopo la ricostruzione vanno ripristinati dagli archivi di `06_SALVATAGGI` (uno per microprogetto), che a loro volta non sono su GitHub: se li hai copiati altrove, riportali in `06_SALVATAGGI`.
-> 5. Lancia il collaudo (`M` poi `C`) e controlla la pagina GitHub (`G` poi `T`).
+> **Caso 2 - ricostruzione da zero (voce `Z` del navigatore):** tutta la procedura, passo per passo, e' nella sezione **00b NAVIGATORE** qui sotto.
 
 **Cosa torna da GitHub** in entrambi i casi: codice, bat, master plan generati, manifest hash, navigatore. **Cosa non torna**: database `.mdb`, archivi `.7z`, log `LOG_*.txt`, cartelle `LOGS` e `BACKUP_*`.
+
+## 00b NAVIGATORE: ricostruzione di tutto da GitHub
+
+Questa sezione descrive la procedura completa per ricostruire la cartella MSYS da zero, sia sul PC di casa sia su quello dell'ufficio. Il navigatore e' il file `MSYS_GESTIONE_ATTIVITA.bat`; la voce da usare e' **Z - RICOSTRUZIONE DA ZERO**.
+
+**Cosa serve**: Access chiuso; Git installato; accesso a GitHub (`icivixwalter`).
+
+**Dove deve stare il navigatore**: fuori dalla cartella MSYS. Sono ammessi due posti:
+1. `C:\CASA\LINGUAGGI\ACCESS\PROGETTI_MDB\` (la cartella che contiene MSYS);
+2. una cartella qualunque di prova, per esempio `tmp` o il desktop.
+
+Dentro la cartella MSYS (anche in una sottocartella) la voce Z si blocca e non fa nulla.
+
+**Passi che fai tu, a mano, PRIMA di Z** (il navigatore non rinomina niente):
+1. rinomina la cartella MSYS originale `C:\CASA\LINGUAGGI\ACCESS\PROGETTI_MDB\MSYS` in **MSYS2**;
+2. crea una cartella nuova e **vuota** chiamata `MSYS`, nella stessa `PROGETTI_MDB`.
+
+Se la cartella MSYS non c'e' o non e' vuota, Z si blocca e ti dice cosa fare. Nessun file viene toccato.
+
+**Lancio**: apri il navigatore, scegli `Z`, leggi l'aiuto e digita `SI` due volte. Il navigatore fa, in ordine:
+1. controlla che Access sia chiuso;
+2. clona il repository `MSYS_RADICE` dentro la cartella MSYS vuota (navigatore, file liberi, questa pagina);
+3. clona `MSys_DEF_MSYS_PROJECT` (script e master plan) in `00_PROGETTO_MASTER_PLAN\MSys_DEF_MSYS_PROJECT`;
+4. con lo script `RICOSTRUISCI_LIVELLI.ps1` clona tutti gli altri repository elencati in `struttura_repository.txt` e crea i livelli di cartelle;
+5. se tutto va bene, la nuova MSYS e' pronta.
+
+**Se qualcosa fallisce**: la cartella nuova diventa `MSYS_FALLITA_data-ora` (puoi cancellarla a mano). Per tornare com'era rinomina **MSYS2** di nuovo in **MSYS**, a mano.
+
+**Dopo la ricostruzione** (passi a mano):
+1. copia nella nuova MSYS i database `.mdb` e gli archivi `06_SALVATAGGI` che hai in `MSYS2`: da GitHub **non tornano**;
+2. lancia il collaudo: navigatore `M` poi `C`;
+3. controlla che tutto sia allineato a GitHub: navigatore `G` poi `T`;
+4. quando sei sicuro che sia tutto a posto, manda `MSYS2` nel cestino **a mano**. Il navigatore non la cancella mai.
+
+**Cosa torna da GitHub**: codice, bat, master plan generati, manifest hash, navigatore.
+**Cosa non torna**: database `.mdb`, archivi `.7z`, log `LOG_*.txt`, cartelle `LOGS` e `BACKUP_*`.
+
+Se preferisci fare i passi uno per uno senza il navigatore:
+1. crea la cartella MSYS vuota (dopo aver rinominato l'originale in MSYS2);
+2. dalla cartella `PROGETTI_MDB` clona la radice: `git clone https://github.com/icivixwalter/MSYS_RADICE.git MSYS`;
+3. dentro MSYS lancia `MSYS_RICOSTRUISCI_DA_ZERO.bat`, che clona `MSys_DEF_MSYS_PROJECT` e poi gli altri repository.
 
 ## 01 Finalita'
 
@@ -445,6 +479,8 @@ Dentro ogni microprogetto:
 
 ## 02b Regole di programmazione e i 4 livelli di codice
 
+> **Le regole di programmazione si trovano in `CLAUDE.md`** (radice MSYS). Sono visibili come pagina del menu: [REGOLE DI PROGRAMMAZIONE](MSYS_00_CLAUDE_REGOLE.html). Vanno lette prima di ogni modifica al codice, ai bat, agli script e al master plan.
+
 Le regole complete stanno in [Regole di codifica](MSYS_00_REGOLE_CODIFICA.md). Qui il riassunto operativo, con gli esempi.
 
 ### Regole d'oro
@@ -454,6 +490,7 @@ Le regole complete stanno in [Regole di codifica](MSYS_00_REGOLE_CODIFICA.md). Q
 3. **Il codice vive in testo** dentro `OBJECT\` (solo `.cls .bas .frm .md .bat .ps1`). `.mdb`, `LOGS\`, `BACKUP_*` e `.ldb` restano fuori dal versionamento e dall'hash.
 4. **Ogni oggetto ha la Description**: nome esteso e attività. Il master plan del microprogetto si genera dal database, non si scrive a mano.
 5. **Le dipendenze vanno in una sola direzione** (R2), i dati si collegano e il codice si trasferisce (R3).
+6. **Solo a 64 bit**: ogni `Declare` ha `PtrSafe`, handle e puntatori sono `LongPtr`. Il collaudo non prova il 32 bit: il codice a 32 bit puro viene escluso e segnalato (dettaglio in [Regole di codifica](MSYS_00_REGOLE_CODIFICA.md), sezione 4b).
 
 ### I 4 livelli
 
@@ -723,6 +760,8 @@ Il piu' recente e' in alto. L'ultimo aggiornamento e' riportato anche in testa a
 **MSYS e' collaudato** quando: tutti i database compilano, nessun collegamento e' rotto o punta fuori da MSYS, nessun
 `Declare` senza `PtrSafe`, nessun riferimento VBA mancante, nessun oggetto dei macroprogetti clienti dentro MSYS.
 Il collaudo si lancia con Access chiuso, prima di ogni push verso GitHub: navigatore `M` poi `C`.
+
+**Solo a 64 bit.** Il collaudo non modifica il codice: apre copie dei database e le compila con Access a 64 bit. Il ramo `#If VBA7` / `#Win64` e' quello compilato, il ramo `#Else` (32 bit) no. I database con codice a 32 bit puro (`Declare` senza `PtrSafe` fuori dai blocchi `#If`) vengono **esclusi** dalla compilazione e segnalati in una riga a parte di [MSYS_03_COLLAUDO](MSYS_03_COLLAUDO.md): non risultano ne' OK ne' errore.
 
 **Stato al 08/12/2026 (18:44): MSYS e' collaudato.** 36 database su 36 senza problemi, compresi DF11 e TB99. Spazio 130.668 KB, 106.920 KB dopo la compattazione. Rapporto dettagliato in [MSYS_03_COLLAUDO](MSYS_03_COLLAUDO.md). Log: `08_BAT\LOG_COLLAUDO_2026-12-08_184237.txt`.
 

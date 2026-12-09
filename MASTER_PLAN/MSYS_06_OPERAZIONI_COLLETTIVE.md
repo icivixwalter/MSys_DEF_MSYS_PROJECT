@@ -22,7 +22,7 @@ Il navigatore e' a lettere: `M` master plan, `G` git collettivo, `S` salvataggi,
 | PUSH | `G` poi `U` |
 | MANIFESTI | `G` poi `F` |
 | MASTER PLAN (apri / rigenera / microprogetti) | `M` poi `A` / `R` / `M` |
-| COLLAUDO | `M` poi `C` |
+| COLLAUDO (solo a 64 bit: i database con codice a 32 bit puro sono esclusi e segnalati a parte) | `M` poi `C` |
 | SALVATAGGI (tutti / un progetto) | `S` poi `T` / `U` |
 | PROFILI (aggiorna / apri ACCESS MSYS) | `R` poi `A` / `O` |
 
@@ -59,6 +59,7 @@ Le scorciatoie in 08_BAT richiamano sempre gli script versionati in `STRUMENTI\`
 4. **Access chiuso** prima di collaudo e salvataggi (`MSACCESS` in esecuzione: lo script si ferma).
 5. **Nessuna cancellazione.** I salvataggi aggiungono archivi con progressivo (`_2`, `_3`); non sovrascrivono.
 6. **Casa = sviluppo, ufficio = uso** (R7). All'ufficio solo STATO, PULL e MANIFESTI UFFICIO; mai PUSH, mai salvataggi di sviluppo.
+8. **Collaudo solo a 64 bit.** La voce `C` (collaudo) non prova nulla a 32 bit: il ramo `#If VBA7` / `#Win64` e' quello compilato. I database con codice a 32 bit puro (`Declare` senza `PtrSafe` fuori dai blocchi `#If`) non vengono compilati: compaiono in una riga a parte di `MSYS_03_COLLAUDO`.
 7. **Log.** Solo i salvataggi scrivono un log (`SALVATAGGI_LOG.txt`). Le altre voci mostrano l'esito a video: da completare con un log se servono tracce.
 
 ## 5 Sequenza consigliata

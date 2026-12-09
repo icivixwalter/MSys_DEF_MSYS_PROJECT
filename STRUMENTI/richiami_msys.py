@@ -96,11 +96,15 @@ def aggiorna_html(rel, su):
 
 def main():
     for rel, su, cart in MD:
+        if not os.path.isfile(os.path.join(MSYS, rel)):      # file non presente in questa copia di MSYS: salta, senza fermarsi
+            print("SALTATO (file non trovato):", rel); continue
         aggiorna_md(rel, su)
         if cart:
             subprocess.run([sys.executable, os.path.join(MSYS, cart, "STRUMENTI", "md2html.py"), os.path.join(MSYS, cart)],
                            stdout=subprocess.DEVNULL)
     for rel, su in HTML_A_MANO:
+        if not os.path.isfile(os.path.join(MSYS, rel)):
+            print("SALTATO (file non trovato):", rel); continue
         aggiorna_html(rel, su)
 
 if __name__ == "__main__":

@@ -114,7 +114,11 @@ W "(dettaglio in [MSYS_04](MSYS_04_COLLEGAMENTI_FUORI_MSYS.md))."
 W ""
 W "| Microprogetto | Prende tabelle da | Fuori MSYS |"
 W "|---|---|---|"
-$dao = New-Object -ComObject DAO.DBEngine.120
+$dao = $null
+foreach ($nomeDao in 'DAO.DBEngine.120', 'DAO.DBEngine.36', 'DAO.DBEngine.35') {
+    try { $dao = New-Object -ComObject $nomeDao; break } catch { }
+}
+if (-not $dao) { throw 'nessun motore DAO registrato su questo PC (provati DBEngine.120, .36, .35)' }
 $archi = @{}
 foreach ($c in $cartelle) {
     $da = @{}; $fuori = 0

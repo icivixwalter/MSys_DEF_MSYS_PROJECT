@@ -5,6 +5,7 @@ rem   1) STRUMENTI\collaudo_msys.ps1: su COPIE in %TEMP% (i database veri non si
 rem      collegamenti rotti, riferimenti VBA mancanti, Declare senza PtrSafe, compilazione
 rem      -> MDB\INPUTS\collaudo.json  e  MASTER_PLAN\MSYS_03_COLLAUDO.md
 rem   2) pagine html del master plan
+rem  Solo a 64 bit: i database con codice a 32 bit sono esclusi e segnalati (non collaudati).
 rem  Chiudere Access prima di lanciarlo. Dura alcuni minuti.
 rem ==========================================================================
 cd /d "%~dp0"

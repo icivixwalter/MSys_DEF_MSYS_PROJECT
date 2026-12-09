@@ -1,5 +1,7 @@
 # ==================================================================================================
 #  collaudo_msys.ps1 - COLLAUDO di tutti i database dei microprogetti MSYS (lo lancia COLLAUDO_MSYS.bat)
+#  SOLO A 64 BIT: i database con codice a 32 bit (Declare senza PtrSafe) sono ESCLUSI dal collaudo:
+#  non si compilano, compaiono in una sezione a parte del report.
 #  LAVORA SOLO SU COPIE in %TEMP%\MSYS_COLLAUDO: i database veri non vengono aperti da Access.
 #  Nelle copie: tolta la form di avvio (StartupForm) e rinominata la macro AutoExec, cosi' non parte niente.
 #  Per ogni database controlla:
@@ -54,9 +56,13 @@ New-Item -ItemType Directory -Force $TMP | Out-Null
 $risultati = @()
 Passo ('cartella MSYS: ' + $MSYS + ' - database da collaudare: ' + @($dbs).Count + ' (copie in ' + $TMP + ')')
 if (@($dbs).Count -eq 0) { Write-Host "ERRORE: nessun database trovato sotto $MSYS. Il collaudo si ferma, nessun risultato scritto."; exit 2 }
-Passo 'creo oggetto DAO.DBEngine.120'
-$dao = New-Object -ComObject DAO.DBEngine.120
-Passo ('motore DAO versione ' + $dao.Version)
+Passo 'creo oggetto DAO (DBEngine.120, poi .36, poi .35)'
+$dao = $null; $daoNome = ''
+foreach ($nomeDao in 'DAO.DBEngine.120', 'DAO.DBEngine.36', 'DAO.DBEngine.35') {
+    try { $dao = New-Object -ComObject $nomeDao; $daoNome = $nomeDao; break } catch { }
+}
+if (-not $dao) { Write-Host 'ERRORE: nessun motore DAO registrato su questo PC (provati DBEngine.120, .36, .35).'; exit 3 }
+Passo ('motore ' + $daoNome + ' versione ' + $dao.Version)
 
 foreach ($f in $dbs) {
     $rel = $f.FullName.Substring($MSYS.Length + 1)
@@ -122,6 +128,10 @@ foreach ($f in $dbs) {
             }
         }
 
+        if ($r.declare_senza_ptrsafe.Count -gt 0) {
+            $r.compila = "ESCLUSO 32 BIT"
+            Passo ('escluso dal collaudo a 64 bit: codice a 32 bit (' + $r.declare_senza_ptrsafe.Count + ' Declare senza PtrSafe)')
+        } else {
         Passo 'compilo (Debug > Compila)'
         try { $acc.RunCommand(126) } catch {}
         if ($acc.IsCompiled) { $r.compila = "OK" }
@@ -139,6 +149,7 @@ foreach ($f in $dbs) {
                 $r.modulo = $pane.CodeModule.Parent.Name
                 $r.riga = ("" + $sl + ": " + $pane.CodeModule.Lines($sl, 1).Trim())
             } catch {}
+        }
         }
         $acc.CloseCurrentDatabase(); $acc.Quit()
     } catch {
@@ -162,13 +173,15 @@ New-Item -ItemType Directory -Force (Split-Path $JSON) | Out-Null
 [IO.File]::WriteAllText($JSON, ($risultati | ConvertTo-Json -Depth 4), (New-Object Text.UTF8Encoding $false))
 
 $ok = @($risultati | Where-Object { $_.compila -eq "OK" -and $_.collegamenti_rotti.Count -eq 0 -and $_.riferimenti_rotti.Count -eq 0 -and $_.declare_senza_ptrsafe.Count -eq 0 }).Count
+$esclusi = @($risultati | Where-Object { $_.compila -eq "ESCLUSO 32 BIT" }).Count
+$testati = $risultati.Count - $esclusi
 $sb = New-Object Text.StringBuilder
 [void]$sb.AppendLine("# Collaudo dei microprogetti MSYS")
 [void]$sb.AppendLine("")
 [void]$sb.AppendLine("> File GENERATO da ``STRUMENTI\collaudo_msys.ps1`` il $ora" + $(if ($Solo) { " (solo: $Solo)" } else { "" }) + ": non modificarlo a mano.")
 [void]$sb.AppendLine("> Per rifarlo: ``COLLAUDO_MSYS.bat``. Lavora su copie in %TEMP%: i database veri non vengono aperti. Il master plan e' in [MSYS_00_MASTER_PLAN](MSYS_00_MASTER_PLAN.md).")
 [void]$sb.AppendLine("")
-[void]$sb.AppendLine("**Database senza problemi: $ok su $($risultati.Count).** Spazio: $(($risultati | Measure-Object kb -Sum).Sum) KB, dopo la compattazione $(($risultati | Measure-Object kb_compattato -Sum).Sum) KB.")
+[void]$sb.AppendLine("**Collaudo a 64 bit - database senza problemi: $ok su $testati.** Esclusi perche' a 32 bit (non collaudati, vedi sotto): $esclusi.** Spazio: $(($risultati | Measure-Object kb -Sum).Sum) KB, dopo la compattazione $(($risultati | Measure-Object kb_compattato -Sum).Sum) KB.")
 [void]$sb.AppendLine("")
 [void]$sb.AppendLine("| Database | Compila | Collegate | Collegamenti rotti | Riferimenti rotti | Declare senza PtrSafe | KB | KB compattato |")
 [void]$sb.AppendLine("|---|---|---|---|---|---|---|---|")
@@ -182,7 +195,8 @@ foreach ($x in $risultati) {
 $nessuno = $true
 foreach ($x in $risultati) {
     $righe = @()
-    if ($x.compila -ne "OK") { $righe += "- Compilazione: **$($x.compila)** $($x.errore)" + $(if ($x.modulo) { " - modulo ``$($x.modulo)``, riga ``$($x.riga.Replace('|','\|'))``" } else { "" }) }
+    if ($x.compila -eq "ESCLUSO 32 BIT") { $righe += "- Escluso dal collaudo a 64 bit: codice a 32 bit (Declare senza PtrSafe), non compilato" }
+    elseif ($x.compila -ne "OK") { $righe += "- Compilazione: **$($x.compila)** $($x.errore)" + $(if ($x.modulo) { " - modulo ``$($x.modulo)``, riga ``$($x.riga.Replace('|','\|'))``" } else { "" }) }
     foreach ($y in $x.collegamenti_rotti) { $righe += "- Collegamento rotto: ``$y``" }
     foreach ($y in $x.riferimenti_rotti) { $righe += "- Riferimento VBA mancante: ``$y``" }
     foreach ($y in $x.declare_senza_ptrsafe) { $righe += "- Declare senza PtrSafe: ``$y``" }

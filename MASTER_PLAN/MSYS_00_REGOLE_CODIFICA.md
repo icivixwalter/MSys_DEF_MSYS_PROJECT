@@ -12,6 +12,7 @@ Queste regole valgono per tutti i progetti della famiglia MSYS (microprogetti DF
 3. **Le tabelle** usano lo schema `Tbl` (vedi sezione 3).
 4. **Il codice va in testo puro**: solo `.cls .bas .frm .md .bat .ps1` in `OBJECT\`. Niente `.mdb`, `LOGS`, `BACKUP`, `.ldb` nel versionamento e nell'hash.
 5. **Lunghezza massima 64 caratteri**: il nome lungo va nel tab NOTE o nella documentazione.
+6. **Solo a 64 bit.** Ogni `Declare` ha `PtrSafe`; handle e puntatori sono `LongPtr`. Il collaudo non prova il codice a 32 bit (sezione 4b).
 
 ### Flusso di lavoro in sintesi
 
@@ -145,6 +146,16 @@ Restano fuori dal versionamento e dall'hash: `.mdb`, `LOGS\`, `BACKUP_*`, `.ldb`
 Ogni microprogetto ha anche il suo **progetto Sublime Text** nella radice della cartella (`Project_<CARTELLA>.sublime-project`), per tenere i readme e i file `.md` locali. Non e' codice: sta fuori da `OBJECT\`.
 
 ---
+
+## 4b. Codice a 64 bit
+
+Office e' a 64 bit: il codice si scrive e si modifica **solo a 64 bit**.
+
+- Ogni `Declare` verso le API di Windows ha `PtrSafe`. Senza, la compilazione di **tutto** il database fallisce.
+- Handle e puntatori (hWnd, hFile, VarPtr...) sono `LongPtr`, anche nelle variabili che li contengono.
+- Il ramo `#If VBA7` / `#Win64` e' quello compilato. Il ramo `#Else` (32 bit) non si tocca e non si testa.
+- Il collaudo (`M` poi `C`) non prova il 32 bit: un `Declare` senza `PtrSafe` fuori dai blocchi `#If` e' codice a 32 bit puro, il database viene **escluso** dalla compilazione e segnalato a parte in `MSYS_03_COLLAUDO`.
+- Ogni modifica al codice segue queste regole e il controllo del collaudo a 64 bit.
 
 ## 5. Hash di confronto (`05_HASH`)
 
