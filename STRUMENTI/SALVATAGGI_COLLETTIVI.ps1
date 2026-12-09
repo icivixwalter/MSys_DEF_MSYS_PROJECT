@@ -87,6 +87,26 @@ foreach ($p in $progetti) {
         Write-Log ("ERRORE codice {0} {1}" -f $codice, $p.FullName.Replace($root + '\', ''))
     }
 }
+# CLAUDE.md (regole di programmazione, radice MSYS): copia nei salvataggi con progressivo, mai sovrascritta
+$claudeMd = Join-Path $root 'CLAUDE.md'
+if (Test-Path -LiteralPath $claudeMd) {
+    $cartellaClaude = Join-Path $salv 'RADICE_SALVATAGGI'
+    New-Item -ItemType Directory -Force -Path $cartellaClaude | Out-Null
+    $destClaude = Join-Path $cartellaClaude ("CLAUDE_$data.md")
+    $n = 2
+    while (Test-Path -LiteralPath $destClaude) { $destClaude = Join-Path $cartellaClaude ("CLAUDE_{0}_{1}.md" -f $data, $n); $n++ }
+    try {
+        Copy-Item -LiteralPath $claudeMd -Destination $destClaude
+        Write-Output ("OK  CLAUDE.md  " + $destClaude.Replace($root + '', ''))
+        Write-Log ("OK CLAUDE.md " + $destClaude.Replace($root + '', ''))
+    } catch {
+        $errori++
+        Write-Output ("ERRORE copia CLAUDE.md: " + $_.Exception.Message)
+        Write-Log ("ERRORE copia CLAUDE.md: " + $_.Exception.Message)
+    }
+} else {
+    Write-Output 'CLAUDE.md non trovato nella radice MSYS: non copiato.'
+}
 Write-Output "Progetti: $($progetti.Count)   errori: $errori   log: $log"
 if ($errori -gt 0) { Finisci 1 ('ESITO CON ERRORI: ' + $errori + ' progetti non salvati, vedere le righe ERRORE.') }
 else { Finisci 0 ('ESITO BUONO: ' + $progetti.Count + ' progetti salvati, nessun errore.') }
