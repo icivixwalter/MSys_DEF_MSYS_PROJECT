@@ -2,13 +2,13 @@
 
 > Sorgente: si modifica SOLO questo file `.md`, l'`.html` si rigenera con `GENERA_MASTER_PLAN.bat`.
 > **Ultimo aggiornamento: 08/12/2026.** Pagina di partenza per chiunque (utente o assistente) debba capire il progetto. Non ripete le regole: indica dove stanno e cosa significano i codici.
-> Torna al [Master plan generale](MSYS_00_MASTER_PLAN.md) - regole complete in [Regole di codifica](MSYS_00_REGOLE_CODIFICA.md).
+> Torna al [Master plan generale](MSYS_00_MASTER_PLAN.md) - regole complete in [REGOLE DI PROGRAMMAZIONE](MSYS_00_CLAUDE_REGOLE.html).
 
 ## 1 Da dove partire: domanda -> pagina
 
 | Domanda | Dove si trova la risposta |
 |---|---|
-| Come si chiama un oggetto nuovo? Quali regole di nome? | [Regole di codifica](MSYS_00_REGOLE_CODIFICA.md) sez. 2 e [#02b](MSYS_00_MASTER_PLAN.md#02b-regole-di-programmazione-e-i-4-livelli-di-codice); codici in sezione 2 di questa pagina |
+| Come si chiama un oggetto nuovo? Quali regole di nome? | [REGOLE DI PROGRAMMAZIONE](MSYS_00_CLAUDE_REGOLE.html) sez. 2 e [#02b](MSYS_00_MASTER_PLAN.md#02b-regole-di-programmazione-e-i-4-livelli-di-codice); codici in sezione 2 di questa pagina |
 | Quali regole generali valgono per tutti i microprogetti? | [#01b](MSYS_00_MASTER_PLAN.md#01b-regole-generali-valide-per-tutti-i-microprogetti): R1-R9 e lista di controllo prima di modificare |
 | Come si aprono i microprogetti con Claude Code da Windows Terminal? Come si aggiunge un profilo? | [MSYS_08 Profili Windows Terminal](MSYS_08_PROFILI_WINDOWS_TERMINAL.md), `AGGIORNA_PROFILI_WT.bat` |
 | Cosa fa ogni bat collettivo (pull, push, salvataggi, master plan)? | [MSYS_06 Operazioni collettive](MSYS_06_OPERAZIONI_COLLETTIVE.md), navigatore `MSYS_GESTIONE_ATTIVITA.bat` |
@@ -104,7 +104,7 @@ Queste sono note: non si correggono da sole. Ogni voce dice dove sta il problema
 
 | # | Incoerenza | Dove | Azione proposta |
 |---|---|---|---|
-| 1 | Lo schema dichiara il progetto `MSY_`, ma gli oggetti reali di `MSys_DF14` usano `Msys_DF14_...` | [Regole di codifica](MSYS_00_REGOLE_CODIFICA.md) sez. 6 e #02b | riallineare quando si toccano gli oggetti, con la tabella di corrispondenza (regola della sezione 2.6 delle regole) |
+| 1 | Lo schema dichiara il progetto `MSY_`, ma gli oggetti reali di `MSys_DF14` usano `Msys_DF14_...` | [REGOLE DI PROGRAMMAZIONE](MSYS_00_CLAUDE_REGOLE.html) sez. 6 e #02b | riallineare quando si toccano gli oggetti, con la tabella di corrispondenza (regola della sezione 2.6 delle regole) |
 | 2 | La W5 cita la cartella `MSys_AA_PROJECT_E_MASTER_PLAN`, che non esiste piu' | [#01c W5](MSYS_00_MASTER_PLAN.md#01c-workflow-procedure-e-cartelle) | correggere il percorso in `00_PROGETTO_MASTER_PLAN\MSys_DEF_MSYS_PROJECT\` |
 | 3 | Il master plan generale cita `MSYS_ATTIVA_GEST\OBJECT\MASTER_PLAN\...` come base di partenza; nella radice MSYS non compare una cartella con quel nome (da verificare) | [#00 header](MSYS_00_MASTER_PLAN.md) | verificare il percorso attuale e aggiornare |
 | 4 | Non tutti i percorsi di `STRUMENTI\` sono aggiornati nel master plan generale dopo la riorganizzazione dell'08/12/2026 | [MSYS_06](MSYS_06_OPERAZIONI_COLLETTIVE.md), [#13](MSYS_00_MASTER_PLAN.md#13-collaudo-e-strumenti-di-controllo) | verifica periodica, con la lista di `STRUMENTI\` |

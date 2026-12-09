@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MSYS 06 - Operazioni collettive (livello 0)</title><link rel="stylesheet" href="MSYS_stile.css"></head>
-<body><header><div class="pagine"><a href="MSYS_00_ALBERO_PROGETTO.html">ALBERO PROGETTO</a><a href="MSYS_00_MASTER_PLAN.html">MASTER PLAN</a><a href="MSYS_00_REGOLE_CODIFICA.html">REGOLE CODIFICA</a><a href="MSYS_00_TABELLA_CORRISPONDENZA.html">TABELLA CORRISPONDENZA</a><a href="MSYS_01_INVENTARIO.html">INVENTARIO</a><a href="MSYS_02_COLLEGAMENTI_TOLTI.html">COLLEGAMENTI TOLTI</a><a href="MSYS_03_COLLAUDO.html">COLLAUDO</a><a href="MSYS_04_COLLEGAMENTI_FUORI_MSYS.html">COLLEGAMENTI FUORI MSYS</a><a href="MSYS_05_STRUTTURA_E_COLLEGAMENTI.html">STRUTTURA E COLLEGAMENTI</a><a href="MSYS_06_OPERAZIONI_COLLETTIVE.html">OPERAZIONI COLLETTIVE</a><a href="MSYS_07_GUIDA_CONSULTAZIONE.html">GUIDA CONSULTAZIONE</a><a href="MSYS_08_PROFILI_WINDOWS_TERMINAL.html">PROFILI WINDOWS TERMINAL</a><a href="MSYS_09_GITHUB.html">GITHUB</a><a href="MSYS_00_CLAUDE_REGOLE.html">REGOLE DI PROGRAMMAZIONE</a></div></header>
+<body><header><div class="pagine"><a href="MSYS_00_ALBERO_PROGETTO.html">ALBERO PROGETTO</a><a href="MSYS_00_MASTER_PLAN.html">MASTER PLAN</a><a href="MSYS_00_TABELLA_CORRISPONDENZA.html">TABELLA CORRISPONDENZA</a><a href="MSYS_01_INVENTARIO.html">INVENTARIO</a><a href="MSYS_02_COLLEGAMENTI_TOLTI.html">COLLEGAMENTI TOLTI</a><a href="MSYS_03_COLLAUDO.html">COLLAUDO</a><a href="MSYS_04_COLLEGAMENTI_FUORI_MSYS.html">COLLEGAMENTI FUORI MSYS</a><a href="MSYS_05_STRUTTURA_E_COLLEGAMENTI.html">STRUTTURA E COLLEGAMENTI</a><a href="MSYS_06_OPERAZIONI_COLLETTIVE.html">OPERAZIONI COLLETTIVE</a><a href="MSYS_07_GUIDA_CONSULTAZIONE.html">GUIDA CONSULTAZIONE</a><a href="MSYS_08_PROFILI_WINDOWS_TERMINAL.html">PROFILI WINDOWS TERMINAL</a><a href="MSYS_09_GITHUB.html">GITHUB</a><a href="MSYS_00_CLAUDE_REGOLE.html">REGOLE DI PROGRAMMAZIONE</a></div></header>
 <main><nav class="toc"><a href="#1-cosa-sono">1 Cosa sono</a><a href="#2-il-navigatore-msys-gestione-attivita-bat">2 Il navigatore <code>MSYS_GESTIONE_ATTIVITA.bat</code></a><a href="#3-dove-stanno-i-file">3 Dove stanno i file</a><a href="#4-regole-d-uso">4 Regole d'uso</a><a href="#5-sequenza-consigliata">5 Sequenza consigliata</a><a href="#6-stato-al-08-12-2026">6 Stato al 08/12/2026</a></nav><article><h1 id="msys-06-operazioni-collettive-livello-0">MSYS 06 - Operazioni collettive (livello 0)</h1>
 <div class="nota">Sorgente: si modifica SOLO questo file <code>.md</code>, l'<code>.html</code> si rigenera con <code>GENERA_MASTER_PLAN.bat</code>.<br><strong>Ultimo aggiornamento: 08/12/2026.</strong> Pagina creata per dare contezza di cosa fa ogni bat collettivo, prima dispersi tra la radice MSYS e <code>STRUMENTI\</code>.<br>Torna al <a href="MSYS_00_MASTER_PLAN.html">Master plan generale</a> - regole in <a href="MSYS_00_MASTER_PLAN.html#01b-regole-generali-valide-per-tutti-i-microprogetti">#01b</a> (R9) e <a href="MSYS_00_MASTER_PLAN.html#08-salvataggi">#08 Salvataggi</a>.</div>
 <h2 id="1-cosa-sono">1 Cosa sono</h2>
@@ -48,7 +48,7 @@
 <li class="l0"><strong>Access chiuso</strong> prima di collaudo e salvataggi (<code>MSACCESS</code> in esecuzione: lo script si ferma).</li>
 <li class="l0"><strong>Nessuna cancellazione.</strong> I salvataggi aggiungono archivi con progressivo (<code>_2</code>, <code>_3</code>); non sovrascrivono.</li>
 <li class="l0"><strong>Casa = sviluppo, ufficio = uso</strong> (R7). All'ufficio solo STATO, PULL e MANIFESTI UFFICIO; mai PUSH, mai salvataggi di sviluppo.</li>
-<li class="l0"><strong>Collaudo solo a 64 bit.</strong> La voce <code>C</code> (collaudo) non prova nulla a 32 bit: il ramo <code>#If VBA7</code> / <code>#Win64</code> e' quello compilato. I database con codice a 32 bit puro (<code>Declare</code> senza <code>PtrSafe</code> fuori dai blocchi <code>#If</code>) non vengono compilati: compaiono in una riga a parte di <code>MSYS_03_COLLAUDO</code>.</li>
+<li class="l0"><strong>Collaudo solo a 64 bit</strong>: definizione unica in <code>CLAUDE.md</code> (radice MSYS), sezione 1.</li>
 <li class="l0"><strong>Log.</strong> Solo i salvataggi scrivono un log (<code>SALVATAGGI_LOG.txt</code>). Le altre voci mostrano l'esito a video: da completare con un log se servono tracce.</li>
 </ol>
 <h2 id="5-sequenza-consigliata">5 Sequenza consigliata</h2>
@@ -68,6 +68,6 @@
 <li class="l0">Manifest ufficio generato (113 file); manifest casa da generare (#14).</li>
 <li class="l0">La voce 5 MASTER PLAN e la voce 6 SALVATAGGI non sono ancora state rilanciate dopo la riorganizzazione dell'8/12/2026.</li>
 </ul></article></main>
-<footer>generato da STRUMENTI\genera_master_plan.py il 09/12/2026 09:24 &middot; sorgente: file .md con lo stesso nome</footer>
+<footer>generato da STRUMENTI\genera_master_plan.py il 09/12/2026 09:45 &middot; sorgente: file .md con lo stesso nome</footer>
 <script src="MSYS_MENU.js"></script>
 </body></html>

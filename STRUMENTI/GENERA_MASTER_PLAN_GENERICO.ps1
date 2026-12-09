@@ -1,5 +1,5 @@
 # GENERA_MASTER_PLAN_GENERICO.ps1
-# Aggiorna la sezione generata di un master plan di microprogetto (regola 2 e 6 di MSYS_00_REGOLE_CODIFICA.md).
+# Aggiorna la sezione generata di un master plan di microprogetto (regola 2 e 6 di CLAUDE.md (radice MSYS)).
 #
 # Legge il database del microprogetto in sola lettura (DAO) ed elenca tabelle, query, form e report
 # con nome breve e Description. Riscrive SOLO il blocco tra <!-- GENERATO:INIZIO --> e <!-- GENERATO:FINE -->

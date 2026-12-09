@@ -19,7 +19,7 @@ MSys_BASE_DEF_PROJECT\
 
 | Documento | Dove si trova oggi | Destinazione |
 |---|---|---|
-| [Regole di codifica](MSYS_00_REGOLE_CODIFICA.md) | `MSys_DEF_MSYS_PROJECT\MASTER_PLAN\` | `MSys_BASE_DEF_PROJECT\MASTER_PLAN\` |
+| [REGOLE DI PROGRAMMAZIONE](MSYS_00_CLAUDE_REGOLE.html) | `MSys_DEF_MSYS_PROJECT\MASTER_PLAN\` | `MSys_BASE_DEF_PROJECT\MASTER_PLAN\` |
 | [Tabella di corrispondenza](MSYS_00_TABELLA_CORRISPONDENZA.md) | `MSys_DEF_MSYS_PROJECT\MASTER_PLAN\` | `MSys_BASE_DEF_PROJECT\MASTER_PLAN\` |
 | [Questa guida](MSYS_00_ALBERO_PROGETTO.md) | `MSys_DEF_MSYS_PROJECT\MASTER_PLAN\` | `MSys_BASE_DEF_PROJECT\MASTER_PLAN\` |
 
@@ -85,7 +85,7 @@ Il dettaglio di ogni oggetto (nome esteso e attività) sta nella proprietà **De
 
 1. Da questa pagina, apri il master plan del microprogetto che ti interessa (livello 3).
 2. Nel master plan, la sezione generata elenca gli oggetti (livello 4) con nome e descrizione.
-3. Le regole che valgono per tutti i livelli stanno nelle [Regole di codifica](MSYS_00_REGOLE_CODIFICA.md).
+3. Le regole che valgono per tutti i livelli stanno nelle [REGOLE DI PROGRAMMAZIONE](MSYS_00_CLAUDE_REGOLE.html).
 
 ## Manutenzione
 

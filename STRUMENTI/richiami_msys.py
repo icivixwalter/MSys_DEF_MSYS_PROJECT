@@ -16,6 +16,10 @@ import html, os, re, subprocess, sys
 
 # #01# promemoria: (codice, titolo, cosa fa, ancora nel master plan generale) ------------------------
 PROMEMORIA = [
+    ("REGOLE", "Regole di programmazione",
+     "tutto il microprogetto segue le regole di programmazione: nomi, codice a 64 bit, codice in testo, hash, "
+     "navigatore e salvataggi",
+     ""),
     ("R6", "Documentazione e navigazione",
      "il master plan generale da' la vista dall'alto e la macro struttura, questo master plan il dettaglio e la micro "
      "struttura del microprogetto (menu MSYS a sinistra > microprogetto > Struttura della cartella); ogni spiegazione "
@@ -44,7 +48,7 @@ def blocco_md(su):
                 _url(su, "MSYS_00_MASTER_PLAN.html", "12-aggiornamenti-per-anno-e-data"))]
     for cod, tit, cosa, anc in PROMEMORIA:
         righe.append("**Promemoria %s - %s**: %s. [Istruzioni e spiegazione](%s)"
-                     % (cod, tit, cosa, _url(su, "MSYS_00_MASTER_PLAN.html", anc)))
+                     % (cod, tit, cosa, _url(su, "MSYS_00_CLAUDE_REGOLE.html", anc)))
     return righe
 
 def blocco_html(su):
@@ -55,7 +59,7 @@ def blocco_html(su):
             _url(su, "MSYS_00_MASTER_PLAN.html", "12-aggiornamenti-per-anno-e-data"))]
     for cod, tit, cosa, anc in PROMEMORIA:
         p.append('<strong>Promemoria %s - %s</strong>: %s. <a href="%s">Istruzioni e spiegazione</a>'
-                 % (cod, html.escape(tit), html.escape(cosa), _url(su, "MSYS_00_MASTER_PLAN.html", anc)))
+                 % (cod, html.escape(tit), html.escape(cosa), _url(su, "MSYS_00_CLAUDE_REGOLE.html", anc)))
     return '<div class="richiami-msys" %s>%s</div>' % (stile, "<br>".join(p))
 
 # #03# aggiornamento dei file ------------------------------------------------------------------------

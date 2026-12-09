@@ -83,10 +83,11 @@ def struttura(cartella):
     return nodo("Struttura della cartella", rel(d) + "/", figli or None, "micro struttura di " + cartella)
 
 # #03# albero -----------------------------------------------------------------------------------------
-def nodo(testo, url=None, figli=None, nota=""):
+def nodo(testo, url=None, figli=None, nota="", chiavi=""):
     n = {"t": testo}
     if url: n["u"] = url
     if nota: n["n"] = nota
+    if chiavi: n["k"] = chiavi                      # parole chiave: il filtro del menu le cerca come il titolo
     if figli: n["c"] = figli
     return n
 
@@ -94,14 +95,14 @@ def pagina_con_sezioni(testo, percorso, nota="", regole=False):
     if not percorso: return nodo(testo, None, None, nota + " (manca il master plan)")
     u = rel(percorso)
     figli = [nodo(t, u + "#" + a) for t, a in titoli(percorso)]
-    if regole:   # nel generale: le regole R1..Rn come rami diretti
-        r = [nodo(t, u + "#" + a) for t, a in titoli(percorso, ("h3",), lambda a, t: re.match(r"r\d+-", a))]
-        if r: figli.insert(0, nodo("Regole generali R1-R%d" % len(r), u + "#01b-regole-generali-valide-per-tutti-i-microprogetti", r))
+    if regole:   # pagina delle regole (CLAUDE.md): le regole R1..Rn come rami diretti, cosi' il filtro "claude" le trova
+        rr = titoli(percorso, ("h3",), lambda a, t: re.match(r"r\d+-", a))
+        if rr: figli.insert(0, nodo("Regole generali R1-R%d" % len(rr), u + "#" + rr[0][1], [nodo(t, u + "#" + a) for t, a in rr]))
     return nodo(testo, u, figli, nota)
 
 def albero():
     gen = os.path.join(MP, "MSYS_00_MASTER_PLAN.html")
-    l0 = [pagina_con_sezioni("Master plan generale", gen, "vista dall'alto", regole=True)]
+    l0 = [pagina_con_sezioni("Master plan generale", gen, "vista dall'alto")]
     if os.path.isfile(os.path.join(MP, "MSYS_05_STRUTTURA_E_COLLEGAMENTI.html")):
         l0.insert(1, nodo("Macro struttura di MSYS", "MSYS_05_STRUTTURA_E_COLLEGAMENTI.html", None,
                           "tutte le cartelle, con attivita', master plan e collegamenti"))
@@ -118,9 +119,13 @@ def albero():
         (l1 if cod == "L1" else l2).append(voce)
     testa = []
     for f, t, nota in (("MSYS_00_ALBERO_PROGETTO.html", "Albero del progetto", "struttura a 4 livelli di tutto MSYS"),
-                       ("MSYS_00_REGOLE_CODIFICA.html", "Regole di programmazione", "codice, nomi, tabelle, hash")):
+                       ("MSYS_00_CLAUDE_REGOLE.html", "REGOLE DI PROGRAMMAZIONE (CLAUDE.md)", "regole generali R1-R9, codice, nomi, 64 bit, hash, navigatore")):
         p = os.path.join(MP, f)
-        if os.path.isfile(p): testa.append(pagina_con_sezioni(t, p, nota))
+        if os.path.isfile(p):
+            testa.append(pagina_con_sezioni(t, p, nota, regole=(f == "MSYS_00_CLAUDE_REGOLE.html")))
+            if f == "MSYS_00_CLAUDE_REGOLE.html":
+                testa[-1]["k"] = ("regole di programmazione regole claude claude regole regole generali "
+                                  "r1 r2 r3 r4 r5 r6 r7 r8 r9 64 bit hash git navigatore salvataggi indice")
     # confronto hash ufficio/casa: manifest e esiti (pagine generate in 05_HASH da GENERA_MANIFEST_HASH.ps1)
     hd = os.path.join(MSYS, "05_HASH")
     voci = []
@@ -176,16 +181,17 @@ JS = r"""/* MSYS_MENU.js - GENERATO da STRUMENTI\menu_msys.py: non modificare a 
   function crea(n, liv) {
     var a = n.u ? '<a href="' + base + n.u + '"' + (n.n ? ' title="' + n.n.replace(/"/g, "&quot;") + '"' : "")
       + (stessaPagina(n.u) && n.u.indexOf("#") < 0 ? ' class="qui"' : "") + ">" + n.t + "</a>" : n.t;
-    if (!n.c) return '<span class="foglia">' + a + "</span>";
+    var k = n.k ? ' data-k="' + n.k.replace(/"/g, "&quot;") + '"' : "";
+    if (!n.c) return '<span class="foglia"' + k + ">" + a + "</span>";
     var aperto = liv === 0 || contieneQui(n);
-    return "<details" + (aperto ? " open data-o='1'" : "") + "><summary" + (liv === 0 ? ' class="liv"' : "") + ">" + a
+    return "<details" + k + (aperto ? " open data-o='1'" : "") + "><summary" + (liv === 0 ? ' class="liv"' : "") + ">" + a
       + "</summary>" + n.c.map(function (f) { return crea(f, liv + 1); }).join("") + "</details>";
   }
   var nav = document.createElement("nav"); nav.id = "msysmenu";
   nav.innerHTML = DATI.map(function (n) { return crea(n, 0); }).join("");
   nav.insertAdjacentHTML("afterbegin", '<input id="msysfiltro" type="search" placeholder="Cerca nel menu (livelli, pagine, microprogetti)" autocomplete="off">');
   var filtro = nav.querySelector("#msysfiltro");
-  function testoNodo(el) { var s = el.tagName === "DETAILS" ? el.querySelector(":scope > summary") : el; return (s ? s.textContent : "").toLowerCase(); }
+  function testoNodo(el) { var s = el.tagName === "DETAILS" ? el.querySelector(":scope > summary") : el; return ((s ? s.textContent : "") + " " + (el.getAttribute("data-k") || "")).toLowerCase(); }
   // mostra un ramo se il suo titolo o un discendente contiene q; con q vuoto ripristina lo stato iniziale
   function filtra(el, q, forzato) {
     var own = !q || testoNodo(el).indexOf(q) >= 0;
