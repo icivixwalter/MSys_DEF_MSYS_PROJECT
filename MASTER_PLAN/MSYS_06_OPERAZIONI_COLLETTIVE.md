@@ -8,9 +8,9 @@
 
 Le operazioni collettive lavorano su **tutti i microprogetti insieme**, senza entrare in ogni cartella. Non sostituiscono i bat dei singoli microprogetti (`git_*.BAT`, `Zip_N70_*`): li coordinano.
 
-Punto d'ingresso unico: **`MSYS_GESTIONE_ATTIVITA.bat`**, nella cartella madre MSYS. Tutti gli altri bat stanno nella cartella 08_BAT. Lavora sul disco locale C:.
+Punto d'ingresso unico: **`NAVIGATORE_N01_PRINCIPALE.bat`**, nella cartella madre MSYS. Tutti gli altri bat stanno nella cartella 08_BAT. Lavora sul disco locale C:.
 
-## 2 Il navigatore `MSYS_GESTIONE_ATTIVITA.bat`
+## 2 Il navigatore `NAVIGATORE_N01_PRINCIPALE.bat`
 
 Il navigatore e' a lettere: `M` master plan, `G` git collettivo, `S` salvataggi, `R` profili Windows Terminal, `I` istruzioni d'uso; ogni voce apre un sottomenu, `0` torna al livello sopra. La tabella seguente descrive le operazioni, con i numeri della versione precedente; la corrispondenza con le lettere e':
 
@@ -41,7 +41,7 @@ Codici di uscita dei salvataggi: 0 = tutto salvato; 1 = alcuni errori; 2 = non e
 
 | File | Posizione | Su GitHub? | Cosa è |
 |---|---|---|---|
-| `MSYS_COLLETTIVI.bat` | eliminato 08/12/2026 | sostituito dal navigatore `MSYS_GESTIONE_ATTIVITA.bat` (radice) |
+| `MSYS_COLLETTIVI.bat` | eliminato 08/12/2026 | sostituito dal navigatore `NAVIGATORE_N01_PRINCIPALE.bat` (radice) |
 | `DOS_ATTIVA_TUTTI_PULL_GIT.bat` | 08_BAT | no | scorciatoia: lancia la voce 2 PULL |
 | `DOS_ATTIVA_7ZIP_INCREMENTALE_INTERNO.bat` | 08_BAT | no | scorciatoia: lancia la voce 6 SALVATAGGI |
 | `DOS_ATTIVA_TUTTI_GIT.bat` | eliminato 08/12/2026 | salvataggio git per cartella con elenco fisso, non piu presente: non sostituito |
@@ -53,7 +53,7 @@ Le scorciatoie in 08_BAT richiamano sempre gli script versionati in `STRUMENTI\`
 
 ## 4 Regole d'uso
 
-1. **Un solo menu.** Ogni operazione che tocca più microprogetti sta nel navigatore `MSYS_GESTIONE_ATTIVITA.bat` e in questa pagina. Un nuovo bat collettivo si aggiunge qui (con cosa fa, dove scrive, condizioni, log) e nel menu, nello stesso giorno.
+1. **Un solo menu.** Ogni operazione che tocca più microprogetti sta nel navigatore `NAVIGATORE_N01_PRINCIPALE.bat` e in questa pagina. Un nuovo bat collettivo si aggiunge qui (con cosa fa, dove scrive, condizioni, log) e nel menu, nello stesso giorno.
 2. **Mai forzare.** Il pull è solo `--ff-only`. Un repository divergente si risolve a mano, con una decisione esplicita (R7 e #08).
 3. **Push solo con conferma.** Il PUSH chiede `SI` e invia solo i repository con commit pendenti e senza divergenza.
 4. **Access chiuso** prima di collaudo e salvataggi (`MSACCESS` in esecuzione: lo script si ferma).

@@ -11,7 +11,7 @@
 | [MSYS_00 Master plan](MSYS_00_MASTER_PLAN.md) | regole generali, livelli, workflow, mappa, piano, decisioni, aggiornamenti |
 | [MSYS_08 Profili Windows Terminal](MSYS_08_PROFILI_WINDOWS_TERMINAL.md) | **profili ACCESS** di Windows Terminal: dove stanno i file, i sette profili (cartella, colore, guid), come installarli con `AGGIORNA_PROFILI_WT.bat` e come aggiungerne uno |
 | [MSYS_07 Guida alla consultazione](MSYS_07_GUIDA_CONSULTAZIONE.md) | **da qui si parte**: domanda -> pagina, glossario dei codici (progetto, microprogetto, DF/TB/UT, tipi e ruoli degli oggetti), checklist per nominare un oggetto, incoerenze aperte |
-| [MSYS_06 Operazioni collettive](MSYS_06_OPERAZIONI_COLLETTIVE.md) | **navigatore `MSYS_GESTIONE_ATTIVITA.bat`**: cosa fa ogni voce (STATO, PULL, PUSH, MANIFESTI, MASTER PLAN, SALVATAGGI), dove scrive, condizioni, sequenza di lavoro |
+| [MSYS_06 Operazioni collettive](MSYS_06_OPERAZIONI_COLLETTIVE.md) | **navigatore `NAVIGATORE_N01_PRINCIPALE.bat`**: cosa fa ogni voce (STATO, PULL, PUSH, MANIFESTI, MASTER PLAN, SALVATAGGI), dove scrive, condizioni, sequenza di lavoro |
 | [MSYS_05 Struttura e collegamenti](MSYS_05_STRUTTURA_E_COLLEGAMENTI.md) | **struttura navigabile delle cartelle**: attivita' e master plan di ogni microprogetto; chi prende tabelle da chi |
 | [MSYS_03 Collaudo](MSYS_03_COLLAUDO.md) | compilazione, riferimenti, 64 bit, dimensioni di ogni database |
 | [MSYS_04 Collegamenti fuori MSYS](MSYS_04_COLLEGAMENTI_FUORI_MSYS.md) | tabelle collegate alla vecchia cartella `MSYS_OGGETTI` |
@@ -20,7 +20,7 @@
 
 ## 00 Come aggiornare o ricostruire MSYS (da leggere per primo)
 
-> **Caso 1 - la cartella MSYS c'e' gia' (aggiornamento):** nel navigatore `MSYS_GESTIONE_ATTIVITA.bat` scegli `G` poi `P` (pull collettivo). Aggiorna la radice (navigatore e file liberi) e ogni repository dei microprogetti in `02_MODELLO_DF`, `03_ARCHIVI_TB`, `04_TREEVIEW`, `05_HASH`, `08_BAT`. Crea le cartelle di livello mancanti. Non cancella niente.
+> **Caso 1 - la cartella MSYS c'e' gia' (aggiornamento):** nel navigatore `NAVIGATORE_N01_PRINCIPALE.bat` scegli `G` poi `P` (pull collettivo). Aggiorna la radice (navigatore e file liberi) e ogni repository dei microprogetti in `02_MODELLO_DF`, `03_ARCHIVI_TB`, `04_TREEVIEW`, `05_HASH`, `08_BAT`. Crea le cartelle di livello mancanti. Non cancella niente.
 
 > **Caso 2 - ricostruzione da zero (voce `Z` del navigatore):** tutta la procedura, passo per passo, e' nella sezione **00b NAVIGATORE** qui sotto.
 
@@ -28,7 +28,7 @@
 
 ## 00b NAVIGATORE: ricostruzione di tutto da GitHub
 
-Questa sezione descrive la procedura completa per ricostruire la cartella MSYS da zero, sia sul PC di casa sia su quello dell'ufficio. Il navigatore e' il file `MSYS_GESTIONE_ATTIVITA.bat`; la voce da usare e' **Z - RICOSTRUZIONE DA ZERO**.
+Questa sezione descrive la procedura completa per ricostruire la cartella MSYS da zero, sia sul PC di casa sia su quello dell'ufficio. Il navigatore e' il file `NAVIGATORE_N01_PRINCIPALE.bat`; la voce da usare e' **Z - RICOSTRUZIONE DA ZERO**.
 
 **Cosa serve**: Access chiuso; Git installato; accesso a GitHub (`icivixwalter`).
 
@@ -310,7 +310,11 @@ Accanto ai livelli numerati la cartella madre `MSYS\` ha tre cartelle di servizi
 | `07_DLL\` | librerie di sistema Office/Access: inventario `LIBRERIE.txt` (GUID, versione, SHA-256, stato); master plan del livello in `07_DLL\MASTER_PLAN_07_DLL.md`; regole in CLAUDE.md, sezione 4 | a mano per ora: il controllo librerie dal navigatore non è ancora fatto |
 | `08_BAT\` | **tutti i bat e gli script di avvio della cartella madre**, tranne il navigatore (vedi sotto) | non si lancia direttamente: si usa il navigatore |
 
-**Il navigatore.** Nella cartella madre c'e' un solo bat, **`MSYS_GESTIONE_ATTIVITA.bat`**. E' l'unico punto di ingresso per tutte le attivita' di MSYS: master plan (`M`), git collettivo (`G`), salvataggi (`S`), profili Windows Terminal (`R`) e istruzioni d'uso (`I`). Ogni voce apre un sottomenu, e `0` torna al livello sopra. I bat in `08_BAT` sono richiamati dal navigatore con percorso relativo alla cartella madre; i bat in `08_BAT` calcolano la radice con `%~dp0..`.
+**I due navigatori.** Nella cartella madre ci sono due navigatori, e servono entrambi:
+- **`NAVIGATORE_N01_PRINCIPALE.bat`** (cartella MSYS): comandi da `MSYS_COMANDI.txt` con la voce `C` (selettore con le frecce) e la voce `L` (elenco dei comandi); aiuto con `A`.
+- **`NAVIGATORE_N02_DI_SERVIZIO.bat`** (cartella `08_BAT`): contiene ancora le voci `M` master plan, `G` git collettivo, `S` salvataggi, `R` profili Windows Terminal, `I` istruzioni e `Z` ricostruzione da zero. Non va cancellato finche' queste voci non sono migrate nel principale.
+
+Il navigatore di servizio si puo' aprire da entrambi: dal principale con la voce `V`, oppure a mano da `08_BAT`. Ogni voce apre un sottomenu, e `0` torna al livello sopra. Il navigatore di servizio usa la cartella MSYS come radice anche se sta in `08_BAT`.
 
 **Perche' cosi'.** La cartella madre resta leggibile: un bat per l'uso, tutti gli altri raggruppati per la manutenzione. Un bat nuovo va in `08_BAT`, con la voce nel navigatore e la descrizione in [MSYS_06](MSYS_06_OPERAZIONI_COLLETTIVE.md) nello stesso momento (R9).
 
@@ -495,7 +499,7 @@ La grammatica completa e' nel master plan di `MSYS_ATTIVA_GEST`. Le regole princ
 
 ## 08 Salvataggi
 
-- Un repository git per ogni microprogetto. Le operazioni collettive sono nel navigatore `MSYS_GESTIONE_ATTIVITA.bat` (dettaglio in [MSYS_06](MSYS_06_OPERAZIONI_COLLETTIVE.md)): PULL e PUSH per tutti i repository, con PUSH che chiede `SI`.
+- Un repository git per ogni microprogetto. Le operazioni collettive sono nel navigatore `NAVIGATORE_N01_PRINCIPALE.bat` (dettaglio in [MSYS_06](MSYS_06_OPERAZIONI_COLLETTIVE.md)): PULL e PUSH per tutti i repository, con PUSH che chiede `SI`.
 - `git_STATUS+PULL+ADD+COMMIT+PUSH.BAT`: il log si scrive in `%TEMP%` e solo alla fine in `git_LOG.txt` (escluso da git).
 - Salvataggi 7z collettivi (voce 6 del menu): un archivio per microprogetto in `06_SALVATAGGI\<sigla>_SALVATAGGI\`, con data e log in `06_SALVATAGGI\SALVATAGGI_LOG.txt`. Richiedono Access chiuso. Non vanno su GitHub (`06_SALVATAGGI` non è un repository).
 - Copie di sicurezza locali (escluse da git): `MDB\BACKUP_CLAUDE_*`, `MDB\BACKUP_TB12_DISTRIBUISCI_*`, `AA_SALVATAGGI\`, `AA_BACKUP_GITHUB\`.
@@ -625,7 +629,7 @@ Il piu' recente e' in alto. L'ultimo aggiornamento e' riportato anche in testa a
 | `STRUMENTI\ricollega_in_msys.ps1 -Database <file> [-Applica]` | riporta dentro MSYS i collegamenti che puntano fuori, solo se la stessa tabella locale con le stesse righe esiste in MSYS; senza `-Applica` e' solo una prova; con `-Applica` fa prima il backup | elenco a video |
 | `STRUMENTI\richiami_msys.py` | scrive il blocco dei richiami (link al livello superiore + promemoria delle regole, es. R8) in tutti i master plan dei microprogetti; per un nuovo promemoria si aggiunge una riga in `PROMEMORIA` | i master plan dei microprogetti |
 | `STRUMENTI\struttura_msys.ps1` | sola lettura: struttura navigabile delle cartelle (attivita' da #04, master plan, database) e collegamenti tra microprogetti | [MSYS_05_STRUTTURA_E_COLLEGAMENTI](MSYS_05_STRUTTURA_E_COLLEGAMENTI.md) |
-| `MSYS_GESTIONE_ATTIVITA.bat` (radice MSYS) | navigatore delle operazioni collettive: STATO, PULL, PUSH, MANIFESTI, MASTER PLAN, SALVATAGGI; descrizione completa in [MSYS_06](MSYS_06_OPERAZIONI_COLLETTIVE.md) | a video e `06_SALVATAGGI\SALVATAGGI_LOG.txt` |
+| `NAVIGATORE_N01_PRINCIPALE.bat` (radice MSYS) | navigatore delle operazioni collettive: STATO, PULL, PUSH, MANIFESTI, MASTER PLAN, SALVATAGGI; descrizione completa in [MSYS_06](MSYS_06_OPERAZIONI_COLLETTIVE.md) | a video e `06_SALVATAGGI\SALVATAGGI_LOG.txt` |
 | `GENERA_MASTER_PLAN.bat` | inventario dei database e pagine html | [MSYS_01_INVENTARIO](MSYS_01_INVENTARIO.md) |
 
 **MSYS e' collaudato** quando: tutti i database compilano, nessun collegamento e' rotto o punta fuori da MSYS, nessun
@@ -671,7 +675,7 @@ Il confronto verifica che il **codice puro** (`OBJECT\`) sia identico nelle due 
 | `HASH_GIACOMO_CASA.txt` / `.html` | manifest della sede casa |
 | `CONFRONTO_CASA.html` / `CONFRONTO_UFFICIO.html` | esito dell'ultimo confronto, letto dal menu |
 
-**Flusso completo** (il navigatore `MSYS_GESTIONE_ATTIVITA.bat`, voci `G` e `M`):
+**Flusso completo** (il navigatore `NAVIGATORE_N01_PRINCIPALE.bat`, voci `G` e `M`):
 
 1. **Casa**: `G` poi `F` (manifesti), luogo CASA. Il manifest va committato nel repository `MSYS_HASH` (la voce `G` poi `C`, commit, con messaggio) e poi inviato su GitHub (`G` poi `U`, push).
 2. **Ufficio**: `G` poi `P` (pull) per scaricare il manifest da GitHub, poi `G` poi `F` (manifesti), luogo UFFICIO.

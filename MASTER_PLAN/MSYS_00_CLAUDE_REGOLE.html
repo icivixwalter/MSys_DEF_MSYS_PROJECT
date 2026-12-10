@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MSYS - regole di programmazione (CLAUDE.md)</title><link rel="stylesheet" href="MSYS_stile.css"></head>
-<body><header><div class="pagine"><a href="MSYS_00_ALBERO_PROGETTO.html">ALBERO PROGETTO</a><a href="MSYS_00_MASTER_PLAN.html">MASTER PLAN</a><a href="MSYS_00_TABELLA_CORRISPONDENZA.html">TABELLA CORRISPONDENZA</a><a href="MSYS_01_INVENTARIO.html">INVENTARIO</a><a href="MSYS_02_COLLEGAMENTI_TOLTI.html">COLLEGAMENTI TOLTI</a><a href="MSYS_03_COLLAUDO.html">COLLAUDO</a><a href="MSYS_04_COLLEGAMENTI_FUORI_MSYS.html">COLLEGAMENTI FUORI MSYS</a><a href="MSYS_05_STRUTTURA_E_COLLEGAMENTI.html">STRUTTURA E COLLEGAMENTI</a><a href="MSYS_06_OPERAZIONI_COLLETTIVE.html">OPERAZIONI COLLETTIVE</a><a href="MSYS_07_GUIDA_CONSULTAZIONE.html">GUIDA CONSULTAZIONE</a><a href="MSYS_08_PROFILI_WINDOWS_TERMINAL.html">PROFILI WINDOWS TERMINAL</a><a href="MSYS_09_GITHUB.html">GITHUB</a><a href="MSYS_00_CLAUDE_REGOLE.html">REGOLE DI PROGRAMMAZIONE</a><a href="MSYS_00_INDICE_ALFABETICO.html">INDICE ALFABETICO</a></div></header>
+<body><header><div class="pagine"><a href="MSYS_00_ALBERO_PROGETTO.html">ALBERO PROGETTO</a><a href="MSYS_00_MASTER_PLAN.html">MASTER PLAN</a><a href="MSYS_00_TABELLA_CORRISPONDENZA.html">TABELLA CORRISPONDENZA</a><a href="MSYS_01_INVENTARIO.html">INVENTARIO</a><a href="MSYS_02_COLLEGAMENTI_TOLTI.html">COLLEGAMENTI TOLTI</a><a href="MSYS_03_COLLAUDO.html">COLLAUDO</a><a href="MSYS_04_COLLEGAMENTI_FUORI_MSYS.html">COLLEGAMENTI FUORI MSYS</a><a href="MSYS_05_STRUTTURA_E_COLLEGAMENTI.html">STRUTTURA E COLLEGAMENTI</a><a href="MSYS_06_OPERAZIONI_COLLETTIVE.html">OPERAZIONI COLLETTIVE</a><a href="MSYS_07_GUIDA_CONSULTAZIONE.html">GUIDA CONSULTAZIONE</a><a href="MSYS_08_PROFILI_WINDOWS_TERMINAL.html">PROFILI WINDOWS TERMINAL</a><a href="MSYS_09_GITHUB.html">GITHUB</a><a href="MSYS_10_TODO.html">TODO</a><a href="MSYS_11_DONE.html">DONE</a><a href="MSYS_00_CLAUDE_REGOLE.html">REGOLE DI PROGRAMMAZIONE</a><a href="MSYS_00_INDICE_ALFABETICO.html">INDICE ALFABETICO</a></div></header>
 <main><nav class="toc"><a href="#0-indice-e-parole-chiave">0. Indice e parole chiave</a><a href="#1-solo-a-64-bit">1. Solo a 64 bit</a><a href="#2-nomi-codici-e-struttura">2. Nomi, codici e struttura</a><a href="#3-codice-in-testo-e-hash">3. Codice in testo e hash</a><a href="#4-navigatore-e-salvataggi">4. Navigatore e salvataggi</a><a href="#5-master-plan-e-file-generati">5. Master plan e file generati</a><a href="#6-git">6. Git</a><a href="#7-allineamento-dopo-ogni-modifica">7. Allineamento dopo ogni modifica</a><a href="#8-regole-generali-r1-r9">8. Regole generali R1–R9</a><a href="#9-esempi-di-costruzione-microprogetto-msys-df14">9. Esempi di costruzione (microprogetto MSys_DF14)</a><a href="#10-salvataggi-di-git-e-gitignore">10. Salvataggi di <code>.git</code> e <code>.gitignore</code></a><a href="#11-indice-delle-regole-generato">11. Indice delle regole (generato)</a></nav><article><h1 id="msys-regole-di-programmazione-claude-md">MSYS - regole di programmazione (CLAUDE.md)</h1>
 <p>Questo file è l'<strong>unica definizione</strong> delle regole di MSYS. Valgono per tutti i microprogetti (DFxx, TBxx, UTxx, DEF e progetti cliente) e per ogni modifica: codice Access, bat, script, master plan, hash e git. Il master plan non contiene regole: mostra questo file come pagina navigabile, nel menu <strong>REGOLE DI PROGRAMMAZIONE</strong>. Prima di ogni modifica si leggono le sezioni che la riguardano, e la lista di controllo della sezione 8.</p>
 <h2 id="0-indice-e-parole-chiave">0. Indice e parole chiave</h2>
@@ -138,11 +138,51 @@ Codice puro in OBJECT\  ──►  hash di confronto in 05_HASH  ──►  GitH
 </ul>
 <h2 id="4-navigatore-e-salvataggi">4. Navigatore e salvataggi</h2>
 <ul>
-<li class="l0">Il navigatore <code>MSYS_GESTIONE_ATTIVITA.bat</code> sta fuori da MSYS (in <code>PROGETTI_MDB</code> o in una cartella di prova). Dentro MSYS la voce <code>Z</code> si blocca.</li>
+<li class="l0">La voce <code>Z</code> si blocca se il navigatore che la esegue sta dentro la cartella MSYS. Il principale <code>NAVIGATORE_N01_PRINCIPALE.bat</code> sta in MSYS, e la copia di servizio sta in <code>08_BAT</code>, quindi anche lì la <code>Z</code> è bloccata. Per ricostruire, copiare <code>NAVIGATORE_N02_DI_SERVIZIO.bat</code> fuori da MSYS (per esempio in una cartella di prova) e lanciarlo da lì.</li>
 <li class="l0"><code>Z</code> ricostruisce sempre <code>C:\CASA\LINGUAGGI\ACCESS\PROGETTI_MDB\MSYS</code>. Prima l'utente rinomina a mano la MSYS originale in <code>MSYS2</code> e crea una MSYS vuota. <code>Z</code> non rinomina nulla.</li>
 <li class="l0">Non si cancella mai. I salvataggi aggiungono archivi con progressivo; la vecchia cartella si manda nel cestino solo a mano.</li>
 <li class="l0">Access chiuso prima di collaudo e salvataggi.</li>
 <li class="l0">Il navigatore è descritto in dettaglio in <a href="MSYS_06_OPERAZIONI_COLLETTIVE.html">MSYS_06</a> e nella sezione 00b del master plan.</li>
+</ul>
+<h3 id="stato-del-lavoro-attive-eseguite-done-todo">Stato del lavoro: ATTIVE, ESEGUITE (DONE), TODO</h3>
+<p>Regola: questa lista si legge per prima cosa all'inizio di ogni sessione, e si aggiorna a ogni passo completato, ogni volta che un'attività cambia stato. Ogni voce ESEGUITA riporta il commit o lo stato di Git. Le stesse liste sono nei file della cartella MSYS: <code>TODO.md</code> (ATTIVE e TODO, il punto da cui riprendere) e <code>DONE.md</code> (ESEGUITE). I tre posti devono restare uguali, e a questi si aggiungono le pagine del master plan <code>MSYS_10_TODO.md</code> e <code>MSYS_11_DONE.md</code> (copie da rigenerare a ogni modifica, poi <code>genera_master_plan.py</code> e <code>menu_msys.py</code>). Il menu le mette in fondo, dopo i livelli. Se manca il ricordo di dove si era rimasti, si riprende da <code>TODO.md</code>.</p>
+<p><strong>ATTIVE (in corso)</strong></p>
+<ul>
+<li class="l0">Prova a mano del navigatore principale <code>NAVIGATORE_N01_PRINCIPALE.bat</code>: avvio, voce A, voce L, selettore C con le frecce, comando 01, voce V, navigatore di servizio da <code>08_BAT</code>. In attesa dell'esito della prova.</li>
+</ul>
+<p><strong>ESEGUITE (DONE)</strong></p>
+<ul>
+<li class="l0">Navigatore PowerShell, passo 1 (menu C con selettore a frecce, voce L, avviso Git): commit locale <code>e8c1d17</code>.</li>
+<li class="l0">Inventario librerie <code>07_DLL\LIBRERIE.txt</code>: pubblicato su GitHub, commit <code>061b0b8</code>.</li>
+<li class="l0">Regole sulle librerie in CLAUDE.md, sezione 4, e master plan del livello <code>07_DLL</code>: commit locali <code>afc968e</code> (radice) e <code>63f63eb</code> (master plan).</li>
+<li class="l0">Rinomina dei navigatori in N01 PRINCIPALE e N02 DI SERVIZIO, copia di servizio in <code>08_BAT</code>, aiuto <code>A</code>, voce <code>L</code> a schermata con ritorno al menu: <strong>non committato</strong>.</li>
+<li class="l0">Regole sui navigatori e sulla voce <code>Z</code> in CLAUDE.md, sezione 4: <strong>non committato</strong>.</li>
+<li class="l0">Lista ATTIVE / ESEGUITE / TODO e regola sui menu (sezione 5, menu ad albero <code>MSYS_MENU.js</code> filtrabile): <strong>non committato</strong>.</li>
+<li class="l0">Backup automatico prima del pull (<code>STRUMENTI\AGGIORNA_TUTTO.ps1</code>, repository del master plan): <strong>non committato</strong>, da provare.</li>
+</ul>
+<p><strong>TODO (in ordine)</strong></p>
+<ol>
+<li class="l0">Dopo la prova: commit locale di radice (N01, <code>.gitignore</code>, CLAUDE.md), di <code>08_BAT</code> (copia N02) e del master plan (<code>MASTER_PLAN</code>).</li>
+<li class="l0">Push su GitHub, solo dopo conferma dell'utente.</li>
+<li class="l0">Migrare nel navigatore principale le voci M, G, S, R, I e Z dal servizio (passo 2).</li>
+<li class="l0">Voce <code>Z</code> nativa, che ricostruisce in <code>MSYS_NUOVA</code> fuori da MSYS, e scambio con <code>MSYS_OLD</code> (procedura da confermare).</li>
+<li class="l0">Verifica dei collegamenti con la tabella numerata (primo passo proposto: solo verifica, senza ricostruzione automatica).</li>
+<li class="l0">Scrivere <code>07_DLL\RIPARA_LIBRERIE.bat</code>, in modalità di controllo per default.</li>
+<li class="l0">Riparare il riferimento rotto <code>dao360.dll</code> e verificare le 8 librerie <code>DA_VERIFICARE</code>.</li>
+<li class="l0">Ripetere l'inventario <code>07_DLL</code> in ufficio e confrontare i risultati.</li>
+<li class="l0">Riallineare i database che usano <code>DF14\DLL_LIBRERIE</code> (Office 2007) a Office 16.</li>
+<li class="l0">Aggiungere al navigatore la voce di controllo librerie (ancora mancante).</li>
+<li class="l0">Decidere se tenere <code>MSYS_GESTIONE_ATTIVITA - Copia.bat</code> nella cartella MSYS (copia di prova, da cancellare a mano se non serve).</li>
+<li class="l0">Verificare che ogni menu master e sottomenu di progetto sia nella mappa dei microprogetti (sezione 04 del master plan) e quindi nel menu <code>MSYS_MENU.js</code>; provare il campo di ricerca del menu.</li>
+</ol>
+<h3 id="navigatori-regole-da-rispettare-a-ogni-modifica-o-nuovo-progetto">Navigatori: regole (da rispettare a ogni modifica o nuovo progetto)</h3>
+<ul>
+<li class="l0">Ci sono due navigatori. <strong><code>NAVIGATORE_N01_PRINCIPALE.bat</code></strong> (cartella MSYS, avvia <code>NAVIGATORE_N01_PRINCIPALE.ps1</code>) è il principale: comandi da <code>MSYS_COMANDI.txt</code> (voce <code>C</code> selettore con le frecce, voce <code>L</code> elenco), aiuto <code>A</code>, accesso al servizio <code>V</code>. <strong><code>NAVIGATORE_N02_DI_SERVIZIO.bat</code></strong> (cartella <code>08_BAT</code>) contiene le voci <code>M</code>, <code>G</code>, <code>S</code>, <code>R</code>, <code>I</code>, <code>Z</code> finché non sono migrate nel principale.</li>
+<li class="l0">Il navigatore di servizio si apre da entrambi: dalla voce <code>V</code> del principale, oppure a mano da <code>08_BAT</code>. <strong>Non si cancella</strong> finché le sue voci non sono migrate nel principale.</li>
+<li class="l0"><strong>Ogni voce torna al menu principale</strong>: al termine di un'azione, con Invio o con <code>0</code>. Nessuna schermata lascia l'utente bloccato.</li>
+<li class="l0">I comandi che modificano file (CONFERMA = <code>S</code> in <code>MSYS_COMANDI.txt</code>) chiedono di digitare SI prima di eseguire. Un comando nuovo va aggiunto al file con ID, menu, comando, significato e conferma.</li>
+<li class="l0">L'intestazione del principale segnala con un avviso i file del navigatore che non corrispondono a GitHub. Prima di una release si committa o si ripristina.</li>
+<li class="l0">Ogni voce nuova o cambiata si descrive nel master plan generale (pagina <code>MSYS_06_OPERAZIONI_COLLETTIVE</code>) nello stesso commit, con la regola R9.</li>
 </ul>
 <h3 id="librerie-di-sistema-07-dll">Librerie di sistema (07_DLL)</h3>
 <ul>
@@ -155,6 +195,11 @@ Codice puro in OBJECT\  ──►  hash di confronto in 05_HASH  ──►  GitH
 <li class="l0">Il master plan del livello è <code>07_DLL\MASTER_PLAN_07_DLL.md</code>.</li>
 </ul>
 <h2 id="5-master-plan-e-file-generati">5. Master plan e file generati</h2>
+<ul>
+<li class="l0"><strong>Menu master e sottomenu di tutti i progetti</strong>: un solo elenco navigabile, il menu ad albero <code>MASTER_PLAN\MSYS_MENU.js</code>, generato da <code>STRUMENTI\menu_msys.py</code>. Deve restare filtrabile (campo di ricerca) e navigabile (rami aperti e chiusi). Non si copia il menu dentro le singole pagine.</li>
+<li class="l0">Ogni menu di progetto compare nella mappa dei microprogetti (sezione 04 del master plan, con codice e compito): un menu che non è nella mappa non entra nell'albero.</li>
+<li class="l0">Dopo ogni modifica di menu o pagina si rigenerano nell'ordine <code>genera_master_plan.py</code>, poi <code>menu_msys.py</code>.</li>
+</ul>
 <ul>
 <li class="l0">Dopo ogni modifica al master plan si rigenerano le pagine con <code>STRUMENTI\genera_master_plan.py</code>. <code>.md</code> e <code>.html</code> restano allineati.</li>
 <li class="l0">L'indice finale di questa pagina (sezione 11: sommario gerarchico e indice alfabetico) si rigenera con <code>STRUMENTI\GENERA_INDICE_REGOLE.ps1</code> dopo ogni modifica di <code>CLAUDE.md</code>, poi con <code>genera_master_plan.py</code>. Il master plan generale lo ripete come ultima pagina (<code>MSYS_00_INDICE_ALFABETICO</code>), copiandolo da questa sezione: la fonte resta questa.</li>
@@ -274,7 +319,7 @@ End Sub</code></pre>
 </ol>
 <p><strong>Perche' non le alternative</strong>: il riferimento VBA a un altro .mdb come libreria blocca la compilazione del cliente se il file manca o si sposta (R2); una classe copiata nel cliente non puo' portarsi dietro una form, quindi si finirebbe per copiare anche la form (R1).</p>
 <h3 id="r9-operazioni-collettive">R9 Operazioni collettive</h3>
-<p>Le operazioni che lavorano su piu' microprogetti insieme (pull, push, manifest, master plan, salvataggi) stanno in <strong>un solo menu</strong>, <code>MSYS_GESTIONE_ATTIVITA.bat</code>, e sono descritte in <a href="MSYS_06_OPERAZIONI_COLLETTIVE.html">MSYS_06</a>: cosa fa ogni voce, dove scrive, cosa richiede.</p>
+<p>Le operazioni che lavorano su piu' microprogetti insieme (pull, push, manifest, master plan, salvataggi) stanno in <strong>un solo menu</strong>, <code>NAVIGATORE_N01_PRINCIPALE.bat</code>, e sono descritte in <a href="MSYS_06_OPERAZIONI_COLLETTIVE.html">MSYS_06</a>: cosa fa ogni voce, dove scrive, cosa richiede.</p>
 <ul>
 <li class="l0">Un nuovo bat collettivo si aggiunge a MSYS_06 e al menu <strong>nello stesso momento</strong>; senza descrizione non si usa.</li>
 <li class="l0">Nessuna operazione collettiva forza git, sovrascrive o cancella archivi: pull solo <code>--ff-only</code>, push solo con <code>SI</code>, salvataggi solo aggiuntivi.</li>
@@ -301,7 +346,7 @@ End Sub</code></pre>
 <li class="l0">ogni oggetto ha la <strong>Description</strong> (nome esteso e attività), senza la quale non è accettato;</li>
 <li class="l0">il nome completo sta sotto i 64 caratteri;</li>
 <li class="l0">non si copia una form o una query in un altro microprogetto: si usa il servizio o si collegano i dati (R1, R3, R8);</li>
-<li class="l0">dopo la modifica: compilazione, poi <code>MSYS_GESTIONE_ATTIVITA.bat</code> (M, poi M: rigenera microprogetti) per aggiornare la tabella degli oggetti.</li>
+<li class="l0">dopo la modifica: compilazione, poi <code>NAVIGATORE_N01_PRINCIPALE.bat</code> (M, poi M: rigenera microprogetti) per aggiornare la tabella degli oggetti.</li>
 </ul>
 <h3 id="9-1-esempio-1-query-di-selezione-di-servizio">9.1 Esempio 1 - Query di selezione di servizio</h3>
 <p>Serve alle form e ai report per avere l'elenco delle librerie, senza ripetere il SQL in ogni oggetto.</p>
@@ -357,6 +402,8 @@ End Sub</code></pre>
 <li class="l2"><a href="#2-5-flusso-di-lavoro">2.5 Flusso di lavoro</a></li>
 <li class="l0"><strong><a href="#3-codice-in-testo-e-hash">3. Codice in testo e hash</a></strong></li>
 <li class="l0"><strong><a href="#4-navigatore-e-salvataggi">4. Navigatore e salvataggi</a></strong></li>
+<li class="l2"><a href="#stato-del-lavoro-attive-eseguite-done-todo">Stato del lavoro: ATTIVE, ESEGUITE (DONE), TODO</a></li>
+<li class="l2"><a href="#navigatori-regole-da-rispettare-a-ogni-modifica-o-nuovo-progetto">Navigatori: regole (da rispettare a ogni modifica o nuovo progetto)</a></li>
 <li class="l2"><a href="#librerie-di-sistema-07-dll">Librerie di sistema (07_DLL)</a></li>
 <li class="l0"><strong><a href="#5-master-plan-e-file-generati">5. Master plan e file generati</a></strong></li>
 <li class="l0"><strong><a href="#6-git">6. Git</a></strong></li>
@@ -428,7 +475,7 @@ End Sub</code></pre>
 <ul>
 <li class="l0"><a href="#5-master-plan-e-file-generati">genera_master_plan</a> - parola chiave, sezione: Master plan e file generati</li>
 <li class="l0"><a href="#5-master-plan-e-file-generati">generati</a> - parola chiave, sezione: Master plan e file generati</li>
-<li class="l0"><a href="#6-git">Git</a> - sezione</li>
+<li class="l0"><a href="#6-git">git</a> - parola chiave, sezione: Git</li>
 <li class="l0"><a href="#7-allineamento-dopo-ogni-modifica">GitHub</a> - parola chiave, sezione: Allineamento dopo ogni modifica</li>
 <li class="l0"><a href="#10-salvataggi-di-git-e-gitignore">gitignore</a> - parola chiave, sezione: Salvataggi di .git e .gitignore</li>
 </ul>
@@ -465,6 +512,7 @@ End Sub</code></pre>
 <ul>
 <li class="l0"><a href="#4-navigatore-e-salvataggi">navigatore</a> - parola chiave, sezione: Navigatore e salvataggi</li>
 <li class="l0"><a href="#4-navigatore-e-salvataggi">Navigatore e salvataggi</a> - sezione</li>
+<li class="l0"><a href="#navigatori-regole-da-rispettare-a-ogni-modifica-o-nuovo-progetto">Navigatori: regole (da rispettare a ogni modifica o nuovo progetto)</a> - paragrafo</li>
 <li class="l0"><a href="#2-nomi-codici-e-struttura">nomi</a> - parola chiave, sezione: Nomi e struttura</li>
 <li class="l0"><a href="#2-nomi-codici-e-struttura">Nomi, codici e struttura</a> - sezione</li>
 </ul>
@@ -523,6 +571,7 @@ End Sub</code></pre>
 <li class="l0"><a href="#11-indice-delle-regole-generato">sommario</a> - parola chiave, sezione: Indice finale</li>
 <li class="l0"><a href="#11-indice-delle-regole-generato">sommario gerarchico</a> - parola chiave, sezione: Indice finale</li>
 <li class="l0"><a href="#9-esempi-di-costruzione-microprogetto-msys-df14">sottoform</a> - parola chiave, sezione: Esempi di costruzione</li>
+<li class="l0"><a href="#stato-del-lavoro-attive-eseguite-done-todo">Stato del lavoro: ATTIVE, ESEGUITE (DONE), TODO</a> - paragrafo</li>
 <li class="l0"><a href="#3-codice-in-testo-e-hash">sublime</a> - parola chiave, sezione: Codice in testo e hash</li>
 </ul>
 <p><strong>T</strong></p>
@@ -549,6 +598,6 @@ End Sub</code></pre>
 <ul>
 <li class="l0"><a href="#4-navigatore-e-salvataggi">Z</a> - parola chiave, sezione: Navigatore e salvataggi</li>
 </ul></article></main>
-<footer>generato da STRUMENTI\genera_master_plan.py il 10/12/2026 17:43 &middot; sorgente: CLAUDE.md (radice MSYS)</footer>
+<footer>generato da STRUMENTI\genera_master_plan.py il 10/12/2026 21:02 &middot; sorgente: CLAUDE.md (radice MSYS)</footer>
 <script src="MSYS_MENU.js"></script>
 </body></html>

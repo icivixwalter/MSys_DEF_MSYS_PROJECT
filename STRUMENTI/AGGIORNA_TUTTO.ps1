@@ -43,11 +43,55 @@ function Invoke-Stato {
     }
 }
 
+function Invoke-Backup([string]$r, [string]$name) {
+    # Salva in un branch backup_AAAA_MM_GG_HHmmss tutto cio' che e' solo locale (commit e modifiche).
+    # Restituisce $true se il repository e' al sicuro, $false se non si puo' procedere (nulla viene forzato).
+    $branch = (git -C $r rev-parse --abbrev-ref HEAD 2>$null)
+    if (-not $branch -or $branch -eq 'HEAD') { return $false }
+    $dirty = @(git -C $r status --porcelain 2>$null).Count -gt 0
+    $avanti = 0
+    if (git -C $r rev-parse --verify --quiet '@{u}' 2>$null) {
+        $avanti = [int](git -C $r rev-list --count '@{u}..HEAD' 2>$null)
+    }
+    if (-not $dirty -and $avanti -eq 0) { return $true }
+    # il branch nasce dal HEAD attuale e porta con se' le modifiche non committate
+    git -C $r switch -c $name 2>$null | Out-Null
+    if ($LASTEXITCODE -ne 0) { return $false }
+    if ($dirty) {
+        git -C $r add -A 2>$null | Out-Null
+        git -C $r commit -q -m "BACKUP automatico prima del pull $name" 2>$null | Out-Null
+        if ($LASTEXITCODE -ne 0) { git -C $r switch $branch 2>$null | Out-Null; return $false }
+    }
+    git -C $r switch $branch 2>$null | Out-Null
+    if ($LASTEXITCODE -ne 0) { return $false }
+    # il backup contiene tutto: il ramo principale si riallinea a GitHub
+    if ($avanti -gt 0) {
+        git -C $r reset -q --hard '@{u}' 2>$null | Out-Null
+        if ($LASTEXITCODE -ne 0) { return $false }
+    }
+    return $true
+}
+
+function Remove-OldBackup([string]$r) {
+    # tiene solo gli ultimi 5 branch backup_ (i nomi con data sono in ordine cronologico)
+    $names = @(git -C $r for-each-ref --sort=-refname --format='%(refname:short)' 'refs/heads/backup_*')
+    if ($names.Count -gt 5) {
+        foreach ($n in $names[5..($names.Count - 1)]) { git -C $r branch -D $n 2>$null | Out-Null }
+    }
+}
+
 function Invoke-Pull {
     $ok = 0; $ko = @()
+    $stamp = Get-Date -Format 'yyyy_MM_dd_HHmmss'
     foreach ($r in Get-Repository) {
+        if (-not (Invoke-Backup $r ('backup_' + $stamp))) {
+            $ko += (Get-Relativo $r)
+            Write-Output ("NON AGGIORNATO {0}: backup non riuscito, nessuna modifica fatta" -f (Get-Relativo $r))
+            continue
+        }
         $out = (git -C $r pull --ff-only 2>&1) -join ' '
         if ($LASTEXITCODE -eq 0) { $ok++ } else { $ko += (Get-Relativo $r); Write-Output ("NON AGGIORNATO {0}: {1}" -f (Get-Relativo $r), $out.Substring(0, [Math]::Min(200, $out.Length))) }
+        Remove-OldBackup $r
     }
     Write-Output "Pull riusciti: $ok   non riusciti: $($ko.Count)"
     if ($ko.Count -gt 0) { Write-Output "Da risolvere a mano (nessun forzamento): $($ko -join ', ')" }

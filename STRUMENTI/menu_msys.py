@@ -157,6 +157,15 @@ def albero():
                 testa[-1]["k"] = "regole di programmazione regole claude regole generali"
             if f == "MSYS_00_INDICE_ALFABETICO.html":
                 testa[-1]["k"] = "indice alfabetico indice sommario indice delle regole a-z regole claude"
+    # attivita': TODO (punto di ripartenza) e DONE (gia' eseguite), rami propri del menu, in fondo all'albero
+    attivita = []
+    for f, t, nota, chiavi in (("MSYS_10_TODO.html", "TODO - da fare e in corso", "punto di ripartenza: attive e da fare, in ordine", "todo da fare attive ripartire attivita in corso ripartenza"),
+                               ("MSYS_11_DONE.html", "DONE - attivita' eseguite", "gia' fatto: attivita' completate e commit", "done eseguite fatte completate commit storico")):
+        p = os.path.join(MP, f)
+        if os.path.isfile(p):
+            attivita.append(pagina_con_sezioni(t, p, nota))
+            applica(attivita[-1], f, PAROLE)
+            attivita[-1]["k"] = chiavi
     # confronto hash ufficio/casa: manifest e esiti (pagine generate in 05_HASH da GENERA_MANIFEST_HASH.ps1)
     hd = os.path.join(MSYS, "05_HASH")
     voci = []
@@ -173,7 +182,7 @@ def albero():
                          "va generato a casa: vedi sezione 14 del master plan"))
     extra = [nodo("Confronto hash (ufficio / casa)", None, voci, "manifest del codice puro e esiti del confronto")]
     return testa + [nodo("Livello 0 - Master plan generale", None, l0), nodo("Livello 1 - Applicazione MASTER", None, l1),
-            nodo("Livello 2 - Microprogetti", None, l2)] + extra
+            nodo("Livello 2 - Microprogetti", None, l2)] + extra + attivita
 
 # #04# scrittura del .js -------------------------------------------------------------------------------
 JS = r"""/* MSYS_MENU.js - GENERATO da STRUMENTI\menu_msys.py: non modificare a mano.

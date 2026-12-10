@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MSYS 06 - Operazioni collettive (livello 0)</title><link rel="stylesheet" href="MSYS_stile.css"></head>
-<body><header><div class="pagine"><a href="MSYS_00_ALBERO_PROGETTO.html">ALBERO PROGETTO</a><a href="MSYS_00_MASTER_PLAN.html">MASTER PLAN</a><a href="MSYS_00_TABELLA_CORRISPONDENZA.html">TABELLA CORRISPONDENZA</a><a href="MSYS_01_INVENTARIO.html">INVENTARIO</a><a href="MSYS_02_COLLEGAMENTI_TOLTI.html">COLLEGAMENTI TOLTI</a><a href="MSYS_03_COLLAUDO.html">COLLAUDO</a><a href="MSYS_04_COLLEGAMENTI_FUORI_MSYS.html">COLLEGAMENTI FUORI MSYS</a><a href="MSYS_05_STRUTTURA_E_COLLEGAMENTI.html">STRUTTURA E COLLEGAMENTI</a><a href="MSYS_06_OPERAZIONI_COLLETTIVE.html">OPERAZIONI COLLETTIVE</a><a href="MSYS_07_GUIDA_CONSULTAZIONE.html">GUIDA CONSULTAZIONE</a><a href="MSYS_08_PROFILI_WINDOWS_TERMINAL.html">PROFILI WINDOWS TERMINAL</a><a href="MSYS_09_GITHUB.html">GITHUB</a><a href="MSYS_00_CLAUDE_REGOLE.html">REGOLE DI PROGRAMMAZIONE</a><a href="MSYS_00_INDICE_ALFABETICO.html">INDICE ALFABETICO</a></div></header>
-<main><nav class="toc"><a href="#1-cosa-sono">1 Cosa sono</a><a href="#2-il-navigatore-msys-gestione-attivita-bat">2 Il navigatore <code>MSYS_GESTIONE_ATTIVITA.bat</code></a><a href="#3-dove-stanno-i-file">3 Dove stanno i file</a><a href="#4-regole-d-uso">4 Regole d'uso</a><a href="#5-sequenza-consigliata">5 Sequenza consigliata</a><a href="#6-stato-al-08-12-2026">6 Stato al 08/12/2026</a></nav><article><h1 id="msys-06-operazioni-collettive-livello-0">MSYS 06 - Operazioni collettive (livello 0)</h1>
+<body><header><div class="pagine"><a href="MSYS_00_ALBERO_PROGETTO.html">ALBERO PROGETTO</a><a href="MSYS_00_MASTER_PLAN.html">MASTER PLAN</a><a href="MSYS_00_TABELLA_CORRISPONDENZA.html">TABELLA CORRISPONDENZA</a><a href="MSYS_01_INVENTARIO.html">INVENTARIO</a><a href="MSYS_02_COLLEGAMENTI_TOLTI.html">COLLEGAMENTI TOLTI</a><a href="MSYS_03_COLLAUDO.html">COLLAUDO</a><a href="MSYS_04_COLLEGAMENTI_FUORI_MSYS.html">COLLEGAMENTI FUORI MSYS</a><a href="MSYS_05_STRUTTURA_E_COLLEGAMENTI.html">STRUTTURA E COLLEGAMENTI</a><a href="MSYS_06_OPERAZIONI_COLLETTIVE.html">OPERAZIONI COLLETTIVE</a><a href="MSYS_07_GUIDA_CONSULTAZIONE.html">GUIDA CONSULTAZIONE</a><a href="MSYS_08_PROFILI_WINDOWS_TERMINAL.html">PROFILI WINDOWS TERMINAL</a><a href="MSYS_09_GITHUB.html">GITHUB</a><a href="MSYS_10_TODO.html">TODO</a><a href="MSYS_11_DONE.html">DONE</a><a href="MSYS_00_CLAUDE_REGOLE.html">REGOLE DI PROGRAMMAZIONE</a><a href="MSYS_00_INDICE_ALFABETICO.html">INDICE ALFABETICO</a></div></header>
+<main><nav class="toc"><a href="#1-cosa-sono">1 Cosa sono</a><a href="#2-il-navigatore-navigatore-n01-principale-bat">2 Il navigatore <code>NAVIGATORE_N01_PRINCIPALE.bat</code></a><a href="#3-dove-stanno-i-file">3 Dove stanno i file</a><a href="#4-regole-d-uso">4 Regole d'uso</a><a href="#5-sequenza-consigliata">5 Sequenza consigliata</a><a href="#6-stato-al-08-12-2026">6 Stato al 08/12/2026</a></nav><article><h1 id="msys-06-operazioni-collettive-livello-0">MSYS 06 - Operazioni collettive (livello 0)</h1>
 <div class="nota">Sorgente: si modifica SOLO questo file <code>.md</code>, l'<code>.html</code> si rigenera con <code>GENERA_MASTER_PLAN.bat</code>.<br><strong>Ultimo aggiornamento: 08/12/2026.</strong> Pagina creata per dare contezza di cosa fa ogni bat collettivo, prima dispersi tra la radice MSYS e <code>STRUMENTI\</code>.<br>Torna al <a href="MSYS_00_MASTER_PLAN.html">Master plan generale</a> - regole in <a href="MSYS_00_MASTER_PLAN.html#01b-regole-generali-valide-per-tutti-i-microprogetti">#01b</a> (R9) e <a href="MSYS_00_MASTER_PLAN.html#08-salvataggi">#08 Salvataggi</a>.</div>
 <h2 id="1-cosa-sono">1 Cosa sono</h2>
 <p>Le operazioni collettive lavorano su <strong>tutti i microprogetti insieme</strong>, senza entrare in ogni cartella. Non sostituiscono i bat dei singoli microprogetti (<code>git_*.BAT</code>, <code>Zip_N70_*</code>): li coordinano.</p>
-<p>Punto d'ingresso unico: <strong><code>MSYS_GESTIONE_ATTIVITA.bat</code></strong>, nella cartella madre MSYS. Tutti gli altri bat stanno nella cartella 08_BAT. Lavora sul disco locale C:.</p>
-<h2 id="2-il-navigatore-msys-gestione-attivita-bat">2 Il navigatore <code>MSYS_GESTIONE_ATTIVITA.bat</code></h2>
+<p>Punto d'ingresso unico: <strong><code>NAVIGATORE_N01_PRINCIPALE.bat</code></strong>, nella cartella madre MSYS. Tutti gli altri bat stanno nella cartella 08_BAT. Lavora sul disco locale C:.</p>
+<h2 id="2-il-navigatore-navigatore-n01-principale-bat">2 Il navigatore <code>NAVIGATORE_N01_PRINCIPALE.bat</code></h2>
 <p>Il navigatore e' a lettere: <code>M</code> master plan, <code>G</code> git collettivo, <code>S</code> salvataggi, <code>R</code> profili Windows Terminal, <code>I</code> istruzioni d'uso; ogni voce apre un sottomenu, <code>0</code> torna al livello sopra. La tabella seguente descrive le operazioni, con i numeri della versione precedente; la corrispondenza con le lettere e':</p>
 <div class="tab"><table><thead><tr><th>Operazione</th><th>Lettere nel navigatore</th></tr></thead><tbody>
 <tr><td>STATO</td><td><code>G</code> poi <code>T</code></td></tr>
@@ -31,7 +31,7 @@
 <p>Codici di uscita dei salvataggi: 0 = tutto salvato; 1 = alcuni errori; 2 = non eseguito (Access aperto o 7-Zip assente).</p>
 <h2 id="3-dove-stanno-i-file">3 Dove stanno i file</h2>
 <div class="tab"><table><thead><tr><th>File</th><th>Posizione</th><th>Su GitHub?</th><th>Cosa è</th></tr></thead><tbody>
-<tr><td><code>MSYS_COLLETTIVI.bat</code></td><td>eliminato 08/12/2026</td><td>sostituito dal navigatore <code>MSYS_GESTIONE_ATTIVITA.bat</code> (radice)</td></tr>
+<tr><td><code>MSYS_COLLETTIVI.bat</code></td><td>eliminato 08/12/2026</td><td>sostituito dal navigatore <code>NAVIGATORE_N01_PRINCIPALE.bat</code> (radice)</td></tr>
 <tr><td><code>DOS_ATTIVA_TUTTI_PULL_GIT.bat</code></td><td>08_BAT</td><td>no</td><td>scorciatoia: lancia la voce 2 PULL</td></tr>
 <tr><td><code>DOS_ATTIVA_7ZIP_INCREMENTALE_INTERNO.bat</code></td><td>08_BAT</td><td>no</td><td>scorciatoia: lancia la voce 6 SALVATAGGI</td></tr>
 <tr><td><code>DOS_ATTIVA_TUTTI_GIT.bat</code></td><td>eliminato 08/12/2026</td><td>salvataggio git per cartella con elenco fisso, non piu presente: non sostituito</td></tr>
@@ -42,7 +42,7 @@
 <p>Le scorciatoie in 08_BAT richiamano sempre gli script versionati in <code>STRUMENTI\</code>: se cambia uno script, cambia anche il comportamento del menu.</p>
 <h2 id="4-regole-d-uso">4 Regole d'uso</h2>
 <ol>
-<li class="l0"><strong>Un solo menu.</strong> Ogni operazione che tocca più microprogetti sta nel navigatore <code>MSYS_GESTIONE_ATTIVITA.bat</code> e in questa pagina. Un nuovo bat collettivo si aggiunge qui (con cosa fa, dove scrive, condizioni, log) e nel menu, nello stesso giorno.</li>
+<li class="l0"><strong>Un solo menu.</strong> Ogni operazione che tocca più microprogetti sta nel navigatore <code>NAVIGATORE_N01_PRINCIPALE.bat</code> e in questa pagina. Un nuovo bat collettivo si aggiunge qui (con cosa fa, dove scrive, condizioni, log) e nel menu, nello stesso giorno.</li>
 <li class="l0"><strong>Mai forzare.</strong> Il pull è solo <code>--ff-only</code>. Un repository divergente si risolve a mano, con una decisione esplicita (R7 e #08).</li>
 <li class="l0"><strong>Push solo con conferma.</strong> Il PUSH chiede <code>SI</code> e invia solo i repository con commit pendenti e senza divergenza.</li>
 <li class="l0"><strong>Access chiuso</strong> prima di collaudo e salvataggi (<code>MSACCESS</code> in esecuzione: lo script si ferma).</li>
@@ -68,6 +68,6 @@
 <li class="l0">Manifest ufficio generato (113 file); manifest casa da generare (#14).</li>
 <li class="l0">La voce 5 MASTER PLAN e la voce 6 SALVATAGGI non sono ancora state rilanciate dopo la riorganizzazione dell'8/12/2026.</li>
 </ul></article></main>
-<footer>generato da STRUMENTI\genera_master_plan.py il 10/12/2026 17:43 &middot; sorgente: file .md con lo stesso nome</footer>
+<footer>generato da STRUMENTI\genera_master_plan.py il 10/12/2026 21:02 &middot; sorgente: file .md con lo stesso nome</footer>
 <script src="MSYS_MENU.js"></script>
 </body></html>

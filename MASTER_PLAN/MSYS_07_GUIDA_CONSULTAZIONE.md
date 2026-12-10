@@ -11,7 +11,7 @@
 | Come si chiama un oggetto nuovo? Quali regole di nome? | [REGOLE DI PROGRAMMAZIONE](MSYS_00_CLAUDE_REGOLE.html) sez. 2 e [#02b](MSYS_00_MASTER_PLAN.md#02b-regole-di-programmazione-e-i-4-livelli-di-codice); codici in sezione 2 di questa pagina |
 | Quali regole generali valgono per tutti i microprogetti? | [#01b](MSYS_00_MASTER_PLAN.md#01b-regole-generali-valide-per-tutti-i-microprogetti): R1-R9 e lista di controllo prima di modificare |
 | Come si aprono i microprogetti con Claude Code da Windows Terminal? Come si aggiunge un profilo? | [MSYS_08 Profili Windows Terminal](MSYS_08_PROFILI_WINDOWS_TERMINAL.md), `AGGIORNA_PROFILI_WT.bat` |
-| Cosa fa ogni bat collettivo (pull, push, salvataggi, master plan)? | [MSYS_06 Operazioni collettive](MSYS_06_OPERAZIONI_COLLETTIVE.md), navigatore `MSYS_GESTIONE_ATTIVITA.bat` |
+| Cosa fa ogni bat collettivo (pull, push, salvataggi, master plan)? | [MSYS_06 Operazioni collettive](MSYS_06_OPERAZIONI_COLLETTIVE.md), navigatore `NAVIGATORE_N01_PRINCIPALE.bat` |
 | Come si fa una modifica a un microprogetto? | [#01c Workflow](MSYS_00_MASTER_PLAN.md#01c-workflow-procedure-e-cartelle) (W1-W5) |
 | Chi usa un oggetto o una tabella di un altro microprogetto? | [MSYS_05 Struttura e collegamenti](MSYS_05_STRUTTURA_E_COLLEGAMENTI.md) |
 | Quali database esistono, quanti oggetti, quali sono doppi? | [MSYS_01 Inventario](MSYS_01_INVENTARIO.md) |
