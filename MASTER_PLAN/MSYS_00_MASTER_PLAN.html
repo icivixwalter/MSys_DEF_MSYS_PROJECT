@@ -220,6 +220,7 @@
 <div class="tab"><table><thead><tr><th>Cartella</th><th>Cosa contiene</th><th>Come si attiva</th></tr></thead><tbody>
 <tr><td><code>05_HASH\</code></td><td>repository <code>MSYS_HASH</code>: manifest SHA-256 del codice puro e script del confronto (#14)</td><td>dal navigatore, voci <code>G</code> poi <code>F</code> (manifesti) e voce <code>M</code> (microprogetti)</td></tr>
 <tr><td><code>06_SALVATAGGI\</code></td><td>archivi 7z per microprogetto e log, fuori da GitHub</td><td>dal navigatore, voce <code>S</code> (salvataggi)</td></tr>
+<tr><td><code>07_DLL\</code></td><td>librerie di sistema Office/Access: inventario <code>LIBRERIE.txt</code> (GUID, versione, SHA-256, stato); master plan del livello in <code>07_DLL\MASTER_PLAN_07_DLL.md</code>; regole in CLAUDE.md, sezione 4</td><td>a mano per ora: il controllo librerie dal navigatore non è ancora fatto</td></tr>
 <tr><td><code>08_BAT\</code></td><td><strong>tutti i bat e gli script di avvio della cartella madre</strong>, tranne il navigatore (vedi sotto)</td><td>non si lancia direttamente: si usa il navigatore</td></tr>
 </tbody></table></div>
 <p><strong>Il navigatore.</strong> Nella cartella madre c'e' un solo bat, <strong><code>MSYS_GESTIONE_ATTIVITA.bat</code></strong>. E' l'unico punto di ingresso per tutte le attivita' di MSYS: master plan (<code>M</code>), git collettivo (<code>G</code>), salvataggi (<code>S</code>), profili Windows Terminal (<code>R</code>) e istruzioni d'uso (<code>I</code>). Ogni voce apre un sottomenu, e <code>0</code> torna al livello sopra. I bat in <code>08_BAT</code> sono richiamati dal navigatore con percorso relativo alla cartella madre; i bat in <code>08_BAT</code> calcolano la radice con <code>%~dp0..</code>.</p>
@@ -488,6 +489,6 @@
 <p><code>GENERA_MANIFEST_HASH.ps1 -Luogo CASA -Confronta .\HASH_GIACOMO_UFFICIO.txt</code></p>
 <p>Il risultato va in <code>CONFRONTO_CASA.html</code>, che il menu troverà automaticamente.</p>
 <p><strong>Non più in uso.</strong> <code>CONFRONTA_HASH.ps1</code> leggeva i log <code>git_HASH_PULL_*</code> e <code>git_HASH_PUSH_*</code> del vecchio salvataggio <code>DOS_ATTIVA_TUTTI_GIT.bat</code>, eliminato l'08/12/2026. Non va usato: il confronto è <code>GENERA_MANIFEST_HASH.ps1 -Confronta</code>.</p></article></main>
-<footer>generato da STRUMENTI\genera_master_plan.py il 10/12/2026 16:28 &middot; sorgente: file .md con lo stesso nome</footer>
+<footer>generato da STRUMENTI\genera_master_plan.py il 10/12/2026 17:43 &middot; sorgente: file .md con lo stesso nome</footer>
 <script src="MSYS_MENU.js"></script>
 </body></html>

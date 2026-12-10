@@ -144,6 +144,16 @@ Codice puro in OBJECT\  ──►  hash di confronto in 05_HASH  ──►  GitH
 <li class="l0">Access chiuso prima di collaudo e salvataggi.</li>
 <li class="l0">Il navigatore è descritto in dettaglio in <a href="MSYS_06_OPERAZIONI_COLLETTIVE.html">MSYS_06</a> e nella sezione 00b del master plan.</li>
 </ul>
+<h3 id="librerie-di-sistema-07-dll">Librerie di sistema (07_DLL)</h3>
+<ul>
+<li class="l0">La fonte unica delle librerie di sistema usate dai progetti Access è <code>07_DLL\LIBRERIE.txt</code>: una riga per libreria, con nome, GUID, versione, percorso, SHA-256 e stato. Nessun altro file elenca librerie.</li>
+<li class="l0">Le librerie non si copiano dentro i microprogetti né in MSYS: restano dove le ha installate Office, e i riferimenti puntano lì. Non si copiano file di sistema in System32 o nelle cartelle di Office.</li>
+<li class="l0">Una riga con stato <code>DA_VERIFICARE</code> o <code>REGISTRATO_MA_FILE_NON_TROVATO</code> blocca la ricostruzione dei riferimenti del database che la usa, finché non è risolta.</li>
+<li class="l0">Un riferimento VBA rotto si ripara con la routine <code>RIFERIMENTO_RIAGGANCIA</code> (modulo del database), passando GUID e versione della riga corrispondente.</li>
+<li class="l0">La registrazione di Windows (<code>regsvr32</code>, <code>regtlib</code>) passa dallo script <code>07_DLL\RIPARA_LIBRERIE.bat</code>, che in modalità di controllo non modifica nulla e richiede SI prima di registrare.</li>
+<li class="l0">Un database che punta a una copia esterna (per esempio <code>DF14\DLL_LIBRERIE</code>, versione di Office 2007) va riallineato alla versione installata.</li>
+<li class="l0">Il master plan del livello è <code>07_DLL\MASTER_PLAN_07_DLL.md</code>.</li>
+</ul>
 <h2 id="5-master-plan-e-file-generati">5. Master plan e file generati</h2>
 <ul>
 <li class="l0">Dopo ogni modifica al master plan si rigenerano le pagine con <code>STRUMENTI\genera_master_plan.py</code>. <code>.md</code> e <code>.html</code> restano allineati.</li>
@@ -347,6 +357,7 @@ End Sub</code></pre>
 <li class="l2"><a href="#2-5-flusso-di-lavoro">2.5 Flusso di lavoro</a></li>
 <li class="l0"><strong><a href="#3-codice-in-testo-e-hash">3. Codice in testo e hash</a></strong></li>
 <li class="l0"><strong><a href="#4-navigatore-e-salvataggi">4. Navigatore e salvataggi</a></strong></li>
+<li class="l2"><a href="#librerie-di-sistema-07-dll">Librerie di sistema (07_DLL)</a></li>
 <li class="l0"><strong><a href="#5-master-plan-e-file-generati">5. Master plan e file generati</a></strong></li>
 <li class="l0"><strong><a href="#6-git">6. Git</a></strong></li>
 <li class="l0"><strong><a href="#7-allineamento-dopo-ogni-modifica">7. Allineamento dopo ogni modifica</a></strong></li>
@@ -417,7 +428,7 @@ End Sub</code></pre>
 <ul>
 <li class="l0"><a href="#5-master-plan-e-file-generati">genera_master_plan</a> - parola chiave, sezione: Master plan e file generati</li>
 <li class="l0"><a href="#5-master-plan-e-file-generati">generati</a> - parola chiave, sezione: Master plan e file generati</li>
-<li class="l0"><a href="#6-git">git</a> - parola chiave, sezione: Git</li>
+<li class="l0"><a href="#6-git">Git</a> - sezione</li>
 <li class="l0"><a href="#7-allineamento-dopo-ogni-modifica">GitHub</a> - parola chiave, sezione: Allineamento dopo ogni modifica</li>
 <li class="l0"><a href="#10-salvataggi-di-git-e-gitignore">gitignore</a> - parola chiave, sezione: Salvataggi di .git e .gitignore</li>
 </ul>
@@ -434,6 +445,7 @@ End Sub</code></pre>
 </ul>
 <p><strong>L</strong></p>
 <ul>
+<li class="l0"><a href="#librerie-di-sistema-07-dll">Librerie di sistema (07_DLL)</a> - paragrafo</li>
 <li class="l0"><a href="#lista-di-controllo-prima-di-modificare-un-microprogetto">Lista di controllo prima di modificare un microprogetto</a> - paragrafo</li>
 <li class="l0"><a href="#7-allineamento-dopo-ogni-modifica">livelli</a> - parola chiave, sezione: Allineamento dopo ogni modifica</li>
 <li class="l0"><a href="#1-solo-a-64-bit">LongPtr</a> - parola chiave, sezione: Solo a 64 bit</li>
@@ -537,6 +549,6 @@ End Sub</code></pre>
 <ul>
 <li class="l0"><a href="#4-navigatore-e-salvataggi">Z</a> - parola chiave, sezione: Navigatore e salvataggi</li>
 </ul></article></main>
-<footer>generato da STRUMENTI\genera_master_plan.py il 10/12/2026 16:28 &middot; sorgente: CLAUDE.md (radice MSYS)</footer>
+<footer>generato da STRUMENTI\genera_master_plan.py il 10/12/2026 17:43 &middot; sorgente: CLAUDE.md (radice MSYS)</footer>
 <script src="MSYS_MENU.js"></script>
 </body></html>

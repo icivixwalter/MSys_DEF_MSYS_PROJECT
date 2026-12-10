@@ -307,6 +307,7 @@ Accanto ai livelli numerati la cartella madre `MSYS\` ha tre cartelle di servizi
 |---|---|---|
 | `05_HASH\` | repository `MSYS_HASH`: manifest SHA-256 del codice puro e script del confronto (#14) | dal navigatore, voci `G` poi `F` (manifesti) e voce `M` (microprogetti) |
 | `06_SALVATAGGI\` | archivi 7z per microprogetto e log, fuori da GitHub | dal navigatore, voce `S` (salvataggi) |
+| `07_DLL\` | librerie di sistema Office/Access: inventario `LIBRERIE.txt` (GUID, versione, SHA-256, stato); master plan del livello in `07_DLL\MASTER_PLAN_07_DLL.md`; regole in CLAUDE.md, sezione 4 | a mano per ora: il controllo librerie dal navigatore non è ancora fatto |
 | `08_BAT\` | **tutti i bat e gli script di avvio della cartella madre**, tranne il navigatore (vedi sotto) | non si lancia direttamente: si usa il navigatore |
 
 **Il navigatore.** Nella cartella madre c'e' un solo bat, **`MSYS_GESTIONE_ATTIVITA.bat`**. E' l'unico punto di ingresso per tutte le attivita' di MSYS: master plan (`M`), git collettivo (`G`), salvataggi (`S`), profili Windows Terminal (`R`) e istruzioni d'uso (`I`). Ogni voce apre un sottomenu, e `0` torna al livello sopra. I bat in `08_BAT` sono richiamati dal navigatore con percorso relativo alla cartella madre; i bat in `08_BAT` calcolano la radice con `%~dp0..`.
