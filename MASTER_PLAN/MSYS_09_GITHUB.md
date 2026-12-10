@@ -1,13 +1,13 @@
 # Repository MSYS su GitHub
 
-> File GENERATO da `STRUMENTI\genera_github_msys.ps1` il 10/12/2026 16:25: non modificarlo a mano. Dati locali dall'ultimo fetch (lanciando `G` poi `T` nel navigatore si aggiornano).
+> File GENERATO da `STRUMENTI\genera_github_msys.ps1` il 10/12/2026 16:27: non modificarlo a mano. Dati locali dall'ultimo fetch (lanciando `G` poi `T` nel navigatore si aggiornano).
 
 ## 1. Repository locali (in MSYS)
 
 | Repository GitHub | Cartella | Ramo locale | Ramo predefinito su GitHub | Stato | Modificati | Non tracciati | Ultimo commit |
 |---|---|---|---|---|---|---|---|
 | `MSYS_08_BAT` | `08_BAT` | main | main | **allineato** | 0 | 0 | 08/12/2026 |
-| `MSys_DEF_MSYS_PROJECT` | `00_PROGETTO_MASTER_PLAN\MSys_DEF_MSYS_PROJECT` | main | main | **DA INVIARE (4 commit)** | 0 | 0 | 09/12/2026 |
+| `MSys_DEF_MSYS_PROJECT` | `00_PROGETTO_MASTER_PLAN\MSys_DEF_MSYS_PROJECT` | main | main | **DA INVIARE (5 commit)** | 0 | 15 | 10/12/2026 |
 | `MSys_DF00` | `02_MODELLO_DF\MSys_DF00` | main | main | **allineato** | 0 | 0 | 09/12/2026 |
 | `MSys_DF01` | `02_MODELLO_DF\MSys_DF01` | main | main | **allineato** | 0 | 0 | 09/12/2026 |
 | `MSys_DF02` | `02_MODELLO_DF\MSys_DF02` | main | main | **allineato** | 0 | 0 | 09/12/2026 |
@@ -34,7 +34,7 @@ Repository locali: 23. Da sistemare: 5.
 
 ## 2. Repository MSYS su GitHub non presenti in locale
 
-Elenco letto da GitHub il 10/12/2026 16:25 (sola lettura). Repository MSYS pubblici: 27, di cui non presenti in locale: 4.
+Elenco letto da GitHub il 10/12/2026 16:27 (sola lettura). Repository MSYS pubblici: 27, di cui non presenti in locale: 4.
 
 | Repository | Ramo predefinito | Ultimo push | Nota |
 |---|---|---|---|
