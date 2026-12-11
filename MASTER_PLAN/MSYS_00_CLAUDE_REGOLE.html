@@ -138,22 +138,23 @@ Codice puro in OBJECT\  ──►  hash di confronto in 05_HASH  ──►  GitH
 </ul>
 <h2 id="4-navigatore-e-salvataggi">4. Navigatore e salvataggi</h2>
 <ul>
-<li class="l0">La voce <code>Z</code> del navigatore di servizio (<code>08_BAT\NAVIGATORE_N02_DI_SERVIZIO.bat</code>) lancia la copia da GitHub (<code>STRUMENTI\COPIA_DA_GITHUB.ps1</code>, come il comando 04): crea <code>MSYS_COPIA_&lt;data-ora&gt;</code> accanto a MSYS. Non si blocca se il navigatore sta dentro MSYS, perché non tocca la MSYS in uso. Non rinomina e non cancella nulla. Non ricostruisce più dentro MSYS: il vecchio percorso <code>MSYS2</code> + cartella vuota è stato tolto.</li>
+<li class="l0">La voce <code>Z</code> del navigatore unico (<code>NAVIGATORE_N01_PRINCIPALE.bat</code>, radice MSYS) crea <code>MSYS_NUOVA</code> vuota accanto al navigatore e la riempie da GitHub: clona <code>MSYS_RADICE</code>, poi <code>MSys_DEF_MSYS_PROJECT</code>, poi lancia <code>STRUMENTI\RICOSTRUISCI_LIVELLI.ps1</code>, che clona tutti i repository della mappa. Va lanciata da fuori MSYS (per esempio da <code>PROGETTI_MDB</code>). Se <code>MSYS_NUOVA</code> esiste ed è piena si rifiuta e non tocca nulla. Non rinomina e non cancella nulla.</li>
 <li class="l0">Non si cancella mai. I salvataggi aggiungono archivi con progressivo; la vecchia cartella si manda nel cestino solo a mano.</li>
 <li class="l0">Access chiuso prima di collaudo e salvataggi.</li>
-<li class="l0"><strong>Log nel livello 20.</strong> I log del navigatore (<code>NAVIGATORE_N01_PRINCIPALE</code> e <code>NAVIGATORE_N02_DI_SERVIZIO</code>) e delle bat e degli script di servizio che lancia (collaudo, salvataggi, rigenerazione del master plan) vanno nella cartella <code>20_LOG\</code> della radice MSYS. Nessun log si scrive in <code>08_BAT\</code> né accanto ai bat. Il registro del navigatore è <code>20_LOG\NAVIGATORE_LOG.txt</code>: una riga per evento (avvio, voce, comando, fine, uscita), sempre in aggiunta, mai sovrascritto. I log non vanno su GitHub.</li>
-<li class="l0"><strong>Ricostruzione da GitHub, senza conflitti (comando 04 <code>COPIA</code>, poi scambio).</strong> Il navigatore ricostruisce tutta la cartella MSYS da GitHub in una cartella esterna <code>MSYS_COPIA_&lt;data-ora&gt;</code>, accanto a MSYS: clona la radice, il master plan e tutti i repository della mappa. La MSYS in uso non viene toccata. Lo scambio si fa solo se tutto è a posto: la MSYS in uso diventa <code>MSYS_OLD_&lt;data-ora&gt;</code> e <code>MSYS_COPIA_&lt;data-ora&gt;</code> diventa <code>MSYS</code>. Condizioni per lo scambio: (1) la ricostruzione finisce senza errori e i repository con <code>.git</code> sono quelli della mappa; (2) nessun repository di MSYS ha modifiche non committate né commit non ancora su GitHub, altrimenti lo scambio si rifiuta e il lavoro resta dov'è (prima <code>S</code>, poi <code>PUSH</code> con <code>SI</code>); (3) Access chiuso. Lo scambio non si fa da dentro MSYS: il navigatore si chiude e un passo esterno rinomina le due cartelle. Nessun archivio viene cancellato: <code>MSYS_OLD_&lt;data-ora&gt;</code> si manda nel cestino solo a mano. GitHub non ha database <code>.mdb</code>, <code>06_SALVATAGGI</code> né <code>20_LOG</code>: quei file restano in <code>MSYS_OLD_&lt;data-ora&gt;</code> e si copiano a mano nella nuova MSYS.</li>
-<li class="l0"><strong>Stato di attuazione:</strong> la copia da GitHub è costruita (comando 04 nel principale e voce <code>Z</code> nel servizio). Lo scambio e i suoi controlli sono da costruire (TODO, voce 4).</li>
+<li class="l0"><strong>Log nel livello 20.</strong> I log del navigatore (<code>NAVIGATORE_N01_PRINCIPALE</code>, unico) e delle bat e degli script di servizio che lancia (collaudo, salvataggi, rigenerazione del master plan) vanno nella cartella <code>20_LOG\</code> della radice MSYS. Nessun log si scrive in <code>08_BAT\</code> né accanto ai bat. Il registro del navigatore è <code>20_LOG\NAVIGATORE_LOG.txt</code>: una riga per evento (avvio, voce, comando, fine, uscita), sempre in aggiunta, mai sovrascritto. I log non vanno su GitHub.</li>
+<li class="l0"><strong>Ricostruzione da GitHub, senza conflitti (voce <code>Z</code>, poi scambio).</strong> Il navigatore ricostruisce tutta la cartella MSYS da GitHub in una cartella esterna <code>MSYS_NUOVA</code>, accanto a MSYS: clona la radice, il master plan e tutti i repository della mappa. La MSYS in uso non viene toccata. Lo scambio si fa solo se tutto è a posto: la MSYS in uso diventa <code>MSYS_OLD_&lt;data-ora&gt;</code> e <code>MSYS_NUOVA</code> diventa <code>MSYS</code>. Condizioni per lo scambio: (1) la ricostruzione finisce senza errori e i repository con <code>.git</code> sono quelli della mappa; (2) nessun repository di MSYS ha modifiche non committate né commit non ancora su GitHub, altrimenti lo scambio si rifiuta e il lavoro resta dov'è (prima <code>S</code>, poi <code>PUSH</code> con <code>SI</code>); (3) Access chiuso. Lo scambio non si fa da dentro MSYS: il navigatore si chiude e un passo esterno rinomina le due cartelle. Nessun archivio viene cancellato: <code>MSYS_OLD_&lt;data-ora&gt;</code> si manda nel cestino solo a mano. GitHub non ha database <code>.mdb</code>, <code>06_SALVATAGGI</code> né <code>20_LOG</code>: quei file restano in <code>MSYS_OLD_&lt;data-ora&gt;</code> e si copiano a mano nella nuova MSYS.</li>
+<li class="l0"><strong>Stato di attuazione:</strong> la ricostruzione da zero è nella voce <code>Z</code> del navigatore unico (da provare in ufficio). Lo scambio e i suoi controlli sono da costruire (TODO, voce 2).</li>
 <li class="l0">Il navigatore è descritto in dettaglio in <a href="MSYS_06_OPERAZIONI_COLLETTIVE.html">MSYS_06</a> e nella sezione 00b del master plan.</li>
 </ul>
 <h3 id="stato-del-lavoro-attive-eseguite-done-todo">Stato del lavoro: ATTIVE, ESEGUITE (DONE), TODO</h3>
 <p>Regola: questa lista si legge per prima cosa all'inizio di ogni sessione, e si aggiorna a ogni passo completato, ogni volta che un'attività cambia stato. Ogni voce ESEGUITA riporta il commit o lo stato di Git. Le stesse liste sono nei file della cartella MSYS: <code>TODO.md</code> (ATTIVE e TODO, il punto da cui riprendere) e <code>DONE.md</code> (ESEGUITE). I tre posti devono restare uguali, e a questi si aggiungono le pagine del master plan <code>MSYS_10_TODO.md</code> e <code>MSYS_11_DONE.md</code> (copie da rigenerare a ogni modifica, poi <code>genera_master_plan.py</code> e <code>menu_msys.py</code>). Il menu le mette in fondo, dopo i livelli. Se manca il ricordo di dove si era rimasti, si riprende da <code>TODO.md</code>.</p>
 <p><strong>ATTIVE (in corso)</strong></p>
 <ul>
-<li class="l0">Prova a mano del navigatore principale <code>NAVIGATORE_N01_PRINCIPALE.bat</code>: avvio, voce A, voce L, selettore C con le frecce, comando 01, voce V, navigatore di servizio da <code>08_BAT</code>. Poi controllo del registro <code>20_LOG\NAVIGATORE_LOG.txt</code>. Prova in corso in ufficio dopo <code>git pull</code>.</li>
+<li class="l0">Prova in ufficio del navigatore unico: <code>NAVIGATORE_N01_PRINCIPALE.bat</code> fuori da MSYS (<code>PROGETTI_MDB</code>), voce <code>Z</code>, che crea <code>MSYS_NUOVA</code>; poi dentro <code>MSYS_NUOVA</code> le voci <code>L</code> e <code>C</code>. Esito da riportare a casa.</li>
 </ul>
 <p><strong>ESEGUITE (DONE)</strong></p>
 <ul>
+<li class="l0">Navigatore unico: N02 accorpato in N01 (PowerShell dentro il <code>.bat</code>), voce <code>Z</code> che crea <code>MSYS_NUOVA</code> vuota e la riempie da GitHub, senza script separati. Eliminati: <code>08_BAT\NAVIGATORE_N02_DI_SERVIZIO.bat</code>, <code>NAVIGATORE_N01_PRINCIPALE.ps1</code>, <code>MSYS_SELETTORE.ps1</code>, <code>MSYS_RICOSTRUISCI_DA_ZERO.bat</code>, <code>STRUMENTI\COPIA_DA_GITHUB.ps1</code>; voce 04 tolta da <code>MSYS_COMANDI.txt</code>. Prova a casa: menu fuori e dentro MSYS con input simulato. <strong>Non committato.</strong></li>
 <li class="l0">Navigatore PowerShell, passo 1 (menu C con selettore a frecce, voce L, avviso Git): commit locale <code>e8c1d17</code>.</li>
 <li class="l0">Inventario librerie <code>07_DLL\LIBRERIE.txt</code>: pubblicato su GitHub, commit <code>061b0b8</code>.</li>
 <li class="l0">Regole sulle librerie in CLAUDE.md, sezione 4, e master plan del livello <code>07_DLL</code>: commit <code>afc968e</code> (radice) e <code>63f63eb</code> (master plan).</li>
@@ -162,13 +163,12 @@ Codice puro in OBJECT\  ──►  hash di confronto in 05_HASH  ──►  GitH
 <li class="l0">Backup automatico prima del pull (<code>STRUMENTI\AGGIORNA_TUTTO.ps1</code>): commit <code>ba0761d</code>, pushato; da provare in ufficio.</li>
 <li class="l0">Log nel livello 20 (<code>20_LOG\</code>) e registro <code>NAVIGATORE_LOG.txt</code>: commit <code>49a201e</code> e <code>e4c27d7</code>, pushati.</li>
 <li class="l0">Copia integrale da GitHub (comando 04, <code>STRUMENTI\COPIA_DA_GITHUB.ps1</code>): provata il 10/12/2026 in <code>MSYS_COPIA_2026_12_10_213135</code>, 23 repository con <code>.git</code>, 0 errori. Commit <code>ba0761d</code>, pushato. Lo scambio non è ancora fatto.</li>
-<li class="l0">Voce <code>Z</code> del navigatore di servizio: ora lancia la copia da GitHub accanto a MSYS (senza il blocco dentro MSYS e senza la vecchia ricostruzione). <strong>Non committato.</strong></li>
+<li class="l0">Voce <code>Z</code> del navigatore di servizio: copia da GitHub accanto a MSYS, senza il blocco dentro MSYS: commit <code>72e4fa0</code> (radice), <code>a1bd7c4</code> (master plan), <code>bc050d2</code> (<code>08_BAT</code>), pushati su GitHub.</li>
 </ul>
 <p><strong>TODO (in ordine)</strong></p>
 <ol>
-<li class="l0">Commit della voce <code>Z</code> corretta (<code>08_BAT</code> e radice, lista e CLAUDE.md), poi push solo con <code>SI</code>.</li>
-<li class="l0">Migrare nel navigatore principale le voci M, G, S, R, I e Z dal servizio (passo 2).</li>
-<li class="l0">Scambio MSYS con la copia da GitHub (regola in CLAUDE.md, sezione 4): da costruire, con i controlli prima dello scambio e la rinomina <code>MSYS_OLD_&lt;data-ora&gt;</code> e <code>MSYS_COPIA_&lt;data-ora&gt;</code> -&gt; <code>MSYS</code>.</li>
+<li class="l0">Commit locale del navigatore unico e delle eliminazioni (radice, master plan, <code>08_BAT</code>) dopo la prova in ufficio; push su GitHub solo con <code>SI</code>.</li>
+<li class="l0">Scambio MSYS con la copia da GitHub (regola in CLAUDE.md, sezione 4): da costruire, con i controlli prima dello scambio e la rinomina <code>MSYS_OLD_&lt;data-ora&gt;</code> e <code>MSYS_NUOVA</code> -&gt; <code>MSYS</code>.</li>
 <li class="l0">Verifica dei collegamenti con la tabella numerata (primo passo proposto: solo verifica, senza ricostruzione automatica).</li>
 <li class="l0">Scrivere <code>07_DLL\RIPARA_LIBRERIE.bat</code>, in modalità di controllo per default.</li>
 <li class="l0">Riparare il riferimento rotto <code>dao360.dll</code> e verificare le 8 librerie <code>DA_VERIFICARE</code>.</li>
@@ -180,11 +180,13 @@ Codice puro in OBJECT\  ──►  hash di confronto in 05_HASH  ──►  GitH
 </ol>
 <h3 id="navigatori-regole-da-rispettare-a-ogni-modifica-o-nuovo-progetto">Navigatori: regole (da rispettare a ogni modifica o nuovo progetto)</h3>
 <ul>
-<li class="l0">Ci sono due navigatori. <strong><code>NAVIGATORE_N01_PRINCIPALE.bat</code></strong> (cartella MSYS, avvia <code>NAVIGATORE_N01_PRINCIPALE.ps1</code>) è il principale: comandi da <code>MSYS_COMANDI.txt</code> (voce <code>C</code> selettore con le frecce, voce <code>L</code> elenco), aiuto <code>A</code>, accesso al servizio <code>V</code>. <strong><code>NAVIGATORE_N02_DI_SERVIZIO.bat</code></strong> (cartella <code>08_BAT</code>) contiene le voci <code>M</code>, <code>G</code>, <code>S</code>, <code>R</code>, <code>I</code>, <code>Z</code> finché non sono migrate nel principale.</li>
-<li class="l0">Il navigatore di servizio si apre da entrambi: dalla voce <code>V</code> del principale, oppure a mano da <code>08_BAT</code>. <strong>Non si cancella</strong> finché le sue voci non sono migrate nel principale.</li>
+<li class="l0">C'è <strong>un solo navigatore</strong>: <code>NAVIGATORE_N01_PRINCIPALE.bat</code> (radice MSYS). Il PowerShell sta dentro lo stesso file <code>.bat</code>: non servono altri <code>.ps1</code> per il navigatore. Il vecchio servizio <code>08_BAT\NAVIGATORE_N02_DI_SERVIZIO.bat</code> è eliminato: le sue voci sono nel principale.</li>
+<li class="l0">Dentro MSYS il menu è completo: <code>C</code> comandi da <code>MSYS_COMANDI.txt</code> (selettore con le frecce), <code>L</code> elenco comandi, <code>M</code> master plan, <code>G</code> git collettivo, <code>S</code> salvataggi, <code>R</code> profili Windows Terminal, <code>Z</code> ricostruzione da zero, <code>A</code> aiuto, <code>0</code> esci.</li>
+<li class="l0">Fuori da MSYS (per esempio in <code>PROGETTI_MDB</code>) il navigatore offre solo <code>Z</code> e <code>A</code>: serve a ricostruire una MSYS da zero senza nessuna cartella già pronta.</li>
+<li class="l0"><code>Z</code> crea <code>MSYS_NUOVA</code> vuota accanto al navigatore e la riempie da GitHub. Se <code>MSYS_NUOVA</code> esiste ed è piena, si rifiuta e non tocca nulla.</li>
 <li class="l0"><strong>Ogni voce torna al menu principale</strong>: al termine di un'azione, con Invio o con <code>0</code>. Nessuna schermata lascia l'utente bloccato.</li>
-<li class="l0">I comandi che modificano file (CONFERMA = <code>S</code> in <code>MSYS_COMANDI.txt</code>) chiedono di digitare SI prima di eseguire. Un comando nuovo va aggiunto al file con ID, menu, comando, significato e conferma.</li>
-<li class="l0">L'intestazione del principale segnala con un avviso i file del navigatore che non corrispondono a GitHub. Prima di una release si committa o si ripristina.</li>
+<li class="l0">I comandi che modificano file (CONFERMA = <code>S</code> in <code>MSYS_COMANDI.txt</code>, oppure le voci del menu che chiedono SI) chiedono di digitare SI prima di eseguire. Un comando nuovo va aggiunto al file con ID, menu, comando, significato e conferma.</li>
+<li class="l0">L'intestazione del navigatore segnala con un avviso il file che non corrisponde a GitHub. Prima di una release si committa o si ripristina.</li>
 <li class="l0">Ogni voce nuova o cambiata si descrive nel master plan generale (pagina <code>MSYS_06_OPERAZIONI_COLLETTIVE</code>) nello stesso commit, con la regola R9.</li>
 </ul>
 <h3 id="librerie-di-sistema-07-dll">Librerie di sistema (07_DLL)</h3>
@@ -432,6 +434,7 @@ End Sub</code></pre>
 <p><strong>0-9</strong></p>
 <ul>
 <li class="l0"><a href="#10-salvataggi-di-git-e-gitignore">.git</a> - parola chiave, sezione: Salvataggi di .git e .gitignore</li>
+<li class="l0"><a href="#4-navigatore-e-salvataggi">20_LOG</a> - parola chiave, sezione: Navigatore e salvataggi</li>
 <li class="l0"><a href="#1-solo-a-64-bit">32 bit</a> - parola chiave, sezione: Solo a 64 bit</li>
 <li class="l0"><a href="#1-solo-a-64-bit">64 bit</a> - parola chiave, sezione: Solo a 64 bit</li>
 <li class="l0"><a href="#2-nomi-codici-e-struttura">64 caratteri</a> - parola chiave, sezione: Nomi e struttura</li>
@@ -478,7 +481,7 @@ End Sub</code></pre>
 <ul>
 <li class="l0"><a href="#5-master-plan-e-file-generati">genera_master_plan</a> - parola chiave, sezione: Master plan e file generati</li>
 <li class="l0"><a href="#5-master-plan-e-file-generati">generati</a> - parola chiave, sezione: Master plan e file generati</li>
-<li class="l0"><a href="#6-git">git</a> - parola chiave, sezione: Git</li>
+<li class="l0"><a href="#6-git">Git</a> - sezione</li>
 <li class="l0"><a href="#7-allineamento-dopo-ogni-modifica">GitHub</a> - parola chiave, sezione: Allineamento dopo ogni modifica</li>
 <li class="l0"><a href="#10-salvataggi-di-git-e-gitignore">gitignore</a> - parola chiave, sezione: Salvataggi di .git e .gitignore</li>
 </ul>
@@ -498,6 +501,7 @@ End Sub</code></pre>
 <li class="l0"><a href="#librerie-di-sistema-07-dll">Librerie di sistema (07_DLL)</a> - paragrafo</li>
 <li class="l0"><a href="#lista-di-controllo-prima-di-modificare-un-microprogetto">Lista di controllo prima di modificare un microprogetto</a> - paragrafo</li>
 <li class="l0"><a href="#7-allineamento-dopo-ogni-modifica">livelli</a> - parola chiave, sezione: Allineamento dopo ogni modifica</li>
+<li class="l0"><a href="#4-navigatore-e-salvataggi">log</a> - parola chiave, sezione: Navigatore e salvataggi</li>
 <li class="l0"><a href="#1-solo-a-64-bit">LongPtr</a> - parola chiave, sezione: Solo a 64 bit</li>
 </ul>
 <p><strong>M</strong></p>
@@ -601,6 +605,6 @@ End Sub</code></pre>
 <ul>
 <li class="l0"><a href="#4-navigatore-e-salvataggi">Z</a> - parola chiave, sezione: Navigatore e salvataggi</li>
 </ul></article></main>
-<footer>generato da STRUMENTI\genera_master_plan.py il 11/12/2026 09:41 &middot; sorgente: CLAUDE.md (radice MSYS)</footer>
+<footer>generato da STRUMENTI\genera_master_plan.py il 11/12/2026 10:17 &middot; sorgente: CLAUDE.md (radice MSYS)</footer>
 <script src="MSYS_MENU.js"></script>
 </body></html>

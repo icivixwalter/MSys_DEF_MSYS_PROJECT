@@ -1,7 +1,7 @@
 # MSYS 06 - Operazioni collettive (livello 0)
 
 > Sorgente: si modifica SOLO questo file `.md`, l'`.html` si rigenera con `GENERA_MASTER_PLAN.bat`.
-> **Ultimo aggiornamento: 08/12/2026.** Pagina creata per dare contezza di cosa fa ogni bat collettivo, prima dispersi tra la radice MSYS e `STRUMENTI\`.
+> **Ultimo aggiornamento: 11/12/2026.** Pagina creata per dare contezza di cosa fa ogni bat collettivo, prima dispersi tra la radice MSYS e `STRUMENTI\`.
 > Torna al [Master plan generale](MSYS_00_MASTER_PLAN.md) - regole in [#01b](MSYS_00_MASTER_PLAN.md#01b-regole-generali-valide-per-tutti-i-microprogetti) (R9) e [#08 Salvataggi](MSYS_00_MASTER_PLAN.md#08-salvataggi).
 
 ## 1 Cosa sono
@@ -12,7 +12,7 @@ Punto d'ingresso unico: **`NAVIGATORE_N01_PRINCIPALE.bat`**, nella cartella madr
 
 ## 2 Il navigatore `NAVIGATORE_N01_PRINCIPALE.bat`
 
-Il navigatore e' a lettere: `M` master plan, `G` git collettivo, `S` salvataggi, `R` profili Windows Terminal, `I` istruzioni d'uso; ogni voce apre un sottomenu, `0` torna al livello sopra. La tabella seguente descrive le operazioni, con i numeri della versione precedente; la corrispondenza con le lettere e':
+Il navigatore e' a lettere: `C` comandi da file, `L` elenco comandi, `M` master plan, `G` git collettivo, `S` salvataggi, `R` profili Windows Terminal, `Z` ricostruzione da zero, `A` aiuto; ogni voce apre un sottomenu, `0` torna al livello sopra. Fuori da MSYS (per esempio in `PROGETTI_MDB`) sono disponibili solo `Z` e `A`. La tabella seguente descrive le operazioni, con i numeri della versione precedente; la corrispondenza con le lettere e':
 
 | Operazione | Lettere nel navigatore |
 |---|---|
@@ -34,7 +34,7 @@ Il navigatore e' a lettere: `M` master plan, `G` git collettivo, `S` salvataggi,
 | **4 MANIFESTI** | `05_HASH\GENERA_MANIFEST_HASH.ps1 -Luogo UFFICIO` oppure `CASA` | manifest SHA-256 del codice puro (`OBJECT\`) di ogni microprogetto e hash totale (#14) | `05_HASH\` | scegliere il luogo | nessuno |
 | **5 MASTER PLAN** | `AGGIORNA_TUTTO.ps1 -Azione MASTERPLAN`, che richiama `STRUMENTI\GENERA_MASTER_PLAN_GENERICO.ps1` per ogni microprogetto con `OBJECT\` | riscrive **solo** il blocco `GENERATO` (tabella di tabelle, query, form, report con Description) in `OBJECT\MASTER_PLAN\*_00_MASTER_PLAN.md`; il resto del file non si tocca | i `.md` dei microprogetti | database aperti in sola lettura (DAO); saltati i microprogetti senza database o senza marcatori | a video |
 | **6 SALVATAGGI** | `STRUMENTI\SALVATAGGI_COLLETTIVI.ps1` | un archivio 7z con data per microprogetto in `06_SALVATAGGI\<sigla>_SALVATAGGI\`; non cancella mai un archivio esistente; esclude `AA_SALVATAGGI`, `AA_BACKUP_GITHUB`, `BACKUP_*`, `.ldb`, `.laccdb`, `~$*` | `06_SALVATAGGI\` | **Access chiuso** (altrimenti si ferma); digitare `SI` | `20_LOG\SALVATAGGI_LOG.txt` |
-| **7 COPIA** | `STRUMENTI\COPIA_DA_GITHUB.ps1` | ricostruisce tutta la cartella MSYS da GitHub in una cartella nuova `MSYS_COPIA_<data-ora>` accanto a MSYS (radice, master plan e tutti i repository della mappa); non tocca MSYS, non sovrascrive | `MSYS_COPIA_<data-ora>\` fuori da MSYS | nessuna: crea solo cartelle nuove | `20_LOG\COPIA_DA_GITHUB_LOG.txt` |
+| **Z RICOSTRUZIONE DA ZERO** | dentro `NAVIGATORE_N01_PRINCIPALE.bat`, senza script separati: clona `MSYS_RADICE` e `MSys_DEF_MSYS_PROJECT` in `MSYS_NUOVA` (vuota, accanto al navigatore), poi lancia `STRUMENTI\RICOSTRUISCI_LIVELLI.ps1` che clona tutti i repository della mappa | crea `MSYS_NUOVA` (una cartella nuova o vuota; se e' piena si rifiuta) | navigatore fuori da MSYS; digitare `SI`; non tocca nessuna MSYS | `20_LOG\RICOSTRUZIONE_LOG.txt` dentro `MSYS_NUOVA` |
 
 Codici di uscita dei salvataggi: 0 = tutto salvato; 1 = alcuni errori; 2 = non eseguito (Access aperto o 7-Zip assente).
 
@@ -49,6 +49,7 @@ Codici di uscita dei salvataggi: 0 = tutto salvato; 1 = alcuni errori; 2 = non e
 | `AGGIORNA_TUTTO.bat` + `.ps1` | `STRUMENTI\` | sì | azioni 1-5 (STATO, PULL, MANIFESTI, MASTER PLAN, PUSH) |
 | `SALVATAGGI_COLLETTIVI.ps1` | `STRUMENTI\` | sì | salvataggi 7z (voce 6) |
 | `GENERA_MASTER_PLAN_GENERICO.ps1` | `STRUMENTI\` | sì | sezione generata del master plan di ogni microprogetto (voce 5) |
+| `NAVIGATORE_N02_DI_SERVIZIO.bat`, `MSYS_SELETTORE.ps1`, `MSYS_RICOSTRUISCI_DA_ZERO.bat`, `NAVIGATORE_N01_PRINCIPALE.ps1`, `STRUMENTI\COPIA_DA_GITHUB.ps1` | eliminati 11/12/2026 | sì (nella storia di git) | accorpati nel navigatore unico `NAVIGATORE_N01_PRINCIPALE.bat` e nella voce `Z` |
 
 Le scorciatoie in 08_BAT richiamano sempre gli script versionati in `STRUMENTI\`: se cambia uno script, cambia anche il comportamento del menu.
 

@@ -6,7 +6,7 @@
 #   2. crea le cartelle di livello mancanti (con LEGGIMI.md, perche' Git non conserva le cartelle vuote)
 # I livelli vengono creati DOPO i repository: la cartella madre deve essere vuota quando si clona la radice.
 # Non forza mai nulla e non tocca cartelle non vuote senza .git.
-# Richiamato da AGGIORNA_TUTTO.ps1 prima del PULL collettivo e da MSYS_RICOSTRUISCI_DA_ZERO.bat.
+# Richiamato da AGGIORNA_TUTTO.ps1 prima del PULL collettivo e dalla voce Z del navigatore unico (NAVIGATORE_N01_PRINCIPALE.bat).
 
 $ErrorActionPreference = 'Continue'
 $env:GIT_TERMINAL_PROMPT = '0'

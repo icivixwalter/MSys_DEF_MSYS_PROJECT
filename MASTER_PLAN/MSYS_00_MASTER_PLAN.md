@@ -65,7 +65,7 @@ Se la cartella MSYS non c'e' o non e' vuota, Z si blocca e ti dice cosa fare. Ne
 Se preferisci fare i passi uno per uno senza il navigatore:
 1. crea la cartella MSYS vuota (dopo aver rinominato l'originale in MSYS2);
 2. dalla cartella `PROGETTI_MDB` clona la radice: `git clone https://github.com/icivixwalter/MSYS_RADICE.git MSYS`;
-3. dentro MSYS lancia `MSYS_RICOSTRUISCI_DA_ZERO.bat`, che clona `MSys_DEF_MSYS_PROJECT` e poi gli altri repository.
+3. clona il master plan dentro la nuova MSYS (`git clone https://github.com/icivixwalter/MSys_DEF_MSYS_PROJECT.git MSYS\00_PROGETTO_MASTER_PLAN\MSys_DEF_MSYS_PROJECT`) e lancia `STRUMENTI\RICOSTRUISCI_LIVELLI.ps1`, che clona gli altri repository.
 
 ## 01 Finalita'
 
@@ -308,13 +308,9 @@ Accanto ai livelli numerati la cartella madre `MSYS\` ha tre cartelle di servizi
 | `05_HASH\` | repository `MSYS_HASH`: manifest SHA-256 del codice puro e script del confronto (#14) | dal navigatore, voci `G` poi `F` (manifesti) e voce `M` (microprogetti) |
 | `06_SALVATAGGI\` | archivi 7z per microprogetto e log, fuori da GitHub | dal navigatore, voce `S` (salvataggi) |
 | `07_DLL\` | librerie di sistema Office/Access: inventario `LIBRERIE.txt` (GUID, versione, SHA-256, stato); master plan del livello in `07_DLL\MASTER_PLAN_07_DLL.md`; regole in CLAUDE.md, sezione 4 | a mano per ora: il controllo librerie dal navigatore non è ancora fatto |
-| `08_BAT\` | **tutti i bat e gli script di avvio della cartella madre**, tranne il navigatore (vedi sotto) | non si lancia direttamente: si usa il navigatore |
+| `08_BAT\` | **tutti i bat e gli script di avvio della cartella madre**, tranne il navigatore, che sta nella radice | non si lancia direttamente: si usa il navigatore |
 
-**I due navigatori.** Nella cartella madre ci sono due navigatori, e servono entrambi:
-- **`NAVIGATORE_N01_PRINCIPALE.bat`** (cartella MSYS): comandi da `MSYS_COMANDI.txt` con la voce `C` (selettore con le frecce) e la voce `L` (elenco dei comandi); aiuto con `A`.
-- **`NAVIGATORE_N02_DI_SERVIZIO.bat`** (cartella `08_BAT`): contiene ancora le voci `M` master plan, `G` git collettivo, `S` salvataggi, `R` profili Windows Terminal, `I` istruzioni e `Z` ricostruzione da zero. Non va cancellato finche' queste voci non sono migrate nel principale.
-
-Il navigatore di servizio si puo' aprire da entrambi: dal principale con la voce `V`, oppure a mano da `08_BAT`. Ogni voce apre un sottomenu, e `0` torna al livello sopra. Il navigatore di servizio usa la cartella MSYS come radice anche se sta in `08_BAT`.
+**Un solo navigatore.** La cartella madre ha un solo navigatore, `NAVIGATORE_N01_PRINCIPALE.bat`, nella radice MSYS. Il PowerShell sta dentro lo stesso file: non servono altri `.ps1` per il navigatore. Dentro MSYS il menu è completo (`C` `L` `M` `G` `S` `R` `Z` `A`). Fuori da MSYS, per esempio in `PROGETTI_MDB`, offre solo `Z` (ricostruzione da zero) e `A`. Il vecchio servizio `08_BAT\NAVIGATORE_N02_DI_SERVIZIO.bat` è stato eliminato: le sue voci sono nel principale.
 
 **Perche' cosi'.** La cartella madre resta leggibile: un bat per l'uso, tutti gli altri raggruppati per la manutenzione. Un bat nuovo va in `08_BAT`, con la voce nel navigatore e la descrizione in [MSYS_06](MSYS_06_OPERAZIONI_COLLETTIVE.md) nello stesso momento (R9).
 

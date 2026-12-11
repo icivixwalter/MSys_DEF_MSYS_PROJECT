@@ -55,7 +55,7 @@
 <ol>
 <li class="l0">crea la cartella MSYS vuota (dopo aver rinominato l'originale in MSYS2);</li>
 <li class="l0">dalla cartella <code>PROGETTI_MDB</code> clona la radice: <code>git clone https://github.com/icivixwalter/MSYS_RADICE.git MSYS</code>;</li>
-<li class="l0">dentro MSYS lancia <code>MSYS_RICOSTRUISCI_DA_ZERO.bat</code>, che clona <code>MSys_DEF_MSYS_PROJECT</code> e poi gli altri repository.</li>
+<li class="l0">clona il master plan dentro la nuova MSYS (<code>git clone https://github.com/icivixwalter/MSys_DEF_MSYS_PROJECT.git MSYS\00_PROGETTO_MASTER_PLAN\MSys_DEF_MSYS_PROJECT</code>) e lancia <code>STRUMENTI\RICOSTRUISCI_LIVELLI.ps1</code>, che clona gli altri repository.</li>
 </ol>
 <h2 id="01-finalita">01 Finalita'</h2>
 <p>MSYS e' il <strong>progetto master</strong> che gestisce gli oggetti Access (tabelle, query, form, report, macro, moduli e classi) di se stesso e dei suoi microprogetti, e fa da <strong>modello e supporto per altri progetti</strong> dedicati ad altri argomenti (lavori pubblici, banca, ...), che useranno gli stessi principi.</p>
@@ -221,14 +221,9 @@
 <tr><td><code>05_HASH\</code></td><td>repository <code>MSYS_HASH</code>: manifest SHA-256 del codice puro e script del confronto (#14)</td><td>dal navigatore, voci <code>G</code> poi <code>F</code> (manifesti) e voce <code>M</code> (microprogetti)</td></tr>
 <tr><td><code>06_SALVATAGGI\</code></td><td>archivi 7z per microprogetto e log, fuori da GitHub</td><td>dal navigatore, voce <code>S</code> (salvataggi)</td></tr>
 <tr><td><code>07_DLL\</code></td><td>librerie di sistema Office/Access: inventario <code>LIBRERIE.txt</code> (GUID, versione, SHA-256, stato); master plan del livello in <code>07_DLL\MASTER_PLAN_07_DLL.md</code>; regole in CLAUDE.md, sezione 4</td><td>a mano per ora: il controllo librerie dal navigatore non è ancora fatto</td></tr>
-<tr><td><code>08_BAT\</code></td><td><strong>tutti i bat e gli script di avvio della cartella madre</strong>, tranne il navigatore (vedi sotto)</td><td>non si lancia direttamente: si usa il navigatore</td></tr>
+<tr><td><code>08_BAT\</code></td><td><strong>tutti i bat e gli script di avvio della cartella madre</strong>, tranne il navigatore, che sta nella radice</td><td>non si lancia direttamente: si usa il navigatore</td></tr>
 </tbody></table></div>
-<p><strong>I due navigatori.</strong> Nella cartella madre ci sono due navigatori, e servono entrambi:</p>
-<ul>
-<li class="l0"><strong><code>NAVIGATORE_N01_PRINCIPALE.bat</code></strong> (cartella MSYS): comandi da <code>MSYS_COMANDI.txt</code> con la voce <code>C</code> (selettore con le frecce) e la voce <code>L</code> (elenco dei comandi); aiuto con <code>A</code>.</li>
-<li class="l0"><strong><code>NAVIGATORE_N02_DI_SERVIZIO.bat</code></strong> (cartella <code>08_BAT</code>): contiene ancora le voci <code>M</code> master plan, <code>G</code> git collettivo, <code>S</code> salvataggi, <code>R</code> profili Windows Terminal, <code>I</code> istruzioni e <code>Z</code> ricostruzione da zero. Non va cancellato finche' queste voci non sono migrate nel principale.</li>
-</ul>
-<p>Il navigatore di servizio si puo' aprire da entrambi: dal principale con la voce <code>V</code>, oppure a mano da <code>08_BAT</code>. Ogni voce apre un sottomenu, e <code>0</code> torna al livello sopra. Il navigatore di servizio usa la cartella MSYS come radice anche se sta in <code>08_BAT</code>.</p>
+<p><strong>Un solo navigatore.</strong> La cartella madre ha un solo navigatore, <code>NAVIGATORE_N01_PRINCIPALE.bat</code>, nella radice MSYS. Il PowerShell sta dentro lo stesso file: non servono altri <code>.ps1</code> per il navigatore. Dentro MSYS il menu è completo (<code>C</code> <code>L</code> <code>M</code> <code>G</code> <code>S</code> <code>R</code> <code>Z</code> <code>A</code>). Fuori da MSYS, per esempio in <code>PROGETTI_MDB</code>, offre solo <code>Z</code> (ricostruzione da zero) e <code>A</code>. Il vecchio servizio <code>08_BAT\NAVIGATORE_N02_DI_SERVIZIO.bat</code> è stato eliminato: le sue voci sono nel principale.</p>
 <p><strong>Perche' cosi'.</strong> La cartella madre resta leggibile: un bat per l'uso, tutti gli altri raggruppati per la manutenzione. Un bat nuovo va in <code>08_BAT</code>, con la voce nel navigatore e la descrizione in <a href="MSYS_06_OPERAZIONI_COLLETTIVE.html">MSYS_06</a> nello stesso momento (R9).</p>
 <p><strong>Nella cartella madre restano</strong> il navigatore, il progetto Sublime (<code>Project_MSYS_*.sublime-*</code>) con il suo README (<code>REAME_MSYS_PROJECT.MD</code>) e le cartelle numerate.</p>
 <pre><code>  livello 0   00_PROGETTO_MASTER_PLAN\MSys_DEF_MSYS_PROJECT   regole generali (questo documento)
@@ -494,6 +489,6 @@
 <p><code>GENERA_MANIFEST_HASH.ps1 -Luogo CASA -Confronta .\HASH_GIACOMO_UFFICIO.txt</code></p>
 <p>Il risultato va in <code>CONFRONTO_CASA.html</code>, che il menu troverà automaticamente.</p>
 <p><strong>Non più in uso.</strong> <code>CONFRONTA_HASH.ps1</code> leggeva i log <code>git_HASH_PULL_*</code> e <code>git_HASH_PUSH_*</code> del vecchio salvataggio <code>DOS_ATTIVA_TUTTI_GIT.bat</code>, eliminato l'08/12/2026. Non va usato: il confronto è <code>GENERA_MANIFEST_HASH.ps1 -Confronta</code>.</p></article></main>
-<footer>generato da STRUMENTI\genera_master_plan.py il 11/12/2026 09:41 &middot; sorgente: file .md con lo stesso nome</footer>
+<footer>generato da STRUMENTI\genera_master_plan.py il 11/12/2026 10:17 &middot; sorgente: file .md con lo stesso nome</footer>
 <script src="MSYS_MENU.js"></script>
 </body></html>
