@@ -501,7 +501,7 @@ La grammatica completa e' nel master plan di `MSYS_ATTIVA_GEST`. Le regole princ
 
 - Un repository git per ogni microprogetto. Le operazioni collettive sono nel navigatore `NAVIGATORE_N01_PRINCIPALE.bat` (dettaglio in [MSYS_06](MSYS_06_OPERAZIONI_COLLETTIVE.md)): PULL e PUSH per tutti i repository, con PUSH che chiede `SI`.
 - `git_STATUS+PULL+ADD+COMMIT+PUSH.BAT`: il log si scrive in `%TEMP%` e solo alla fine in `git_LOG.txt` (escluso da git).
-- Salvataggi 7z collettivi (voce 6 del menu): un archivio per microprogetto in `06_SALVATAGGI\<sigla>_SALVATAGGI\`, con data e log in `06_SALVATAGGI\SALVATAGGI_LOG.txt`. Richiedono Access chiuso. Non vanno su GitHub (`06_SALVATAGGI` non è un repository).
+- Salvataggi 7z collettivi (voce 6 del menu): un archivio per microprogetto in `06_SALVATAGGI\<sigla>_SALVATAGGI\`, con data e log in `20_LOG\SALVATAGGI_LOG.txt`. Richiedono Access chiuso. Non vanno su GitHub (`06_SALVATAGGI` non è un repository).
 - Copie di sicurezza locali (escluse da git): `MDB\BACKUP_CLAUDE_*`, `MDB\BACKUP_TB12_DISTRIBUISCI_*`, `AA_SALVATAGGI\`, `AA_BACKUP_GITHUB\`.
 - **I file .mdb sono binari**: se due PC li modificano, git non li unisce; si sceglie una versione (`git checkout --ours/--theirs`).
 
@@ -624,12 +624,12 @@ Il piu' recente e' in alto. L'ultimo aggiornamento e' riportato anche in testa a
 | Strumento | Cosa fa | Risultato |
 |---|---|---|
 | `COLLAUDO_MSYS.bat` (`STRUMENTI\collaudo_msys.ps1`) | su COPIE in %TEMP%: compilazione, riferimenti VBA mancanti, `Declare` senza `PtrSafe`, collegamenti rotti, dimensione prima e dopo la compattazione | [MSYS_03_COLLAUDO](MSYS_03_COLLAUDO.md) |
-| `STRUMENTI\collaudo_completo.ps1` (lanciato da `COLLAUDO_MSYS.bat`) | procedura completa: collaudo dei database, struttura, pagine html; trascrizione in `08_BAT\LOG_COLLAUDO_<data-ora>.txt`, aperta a fine lavoro con il giudizio | il log |
+| `STRUMENTI\collaudo_completo.ps1` (lanciato da `COLLAUDO_MSYS.bat`) | procedura completa: collaudo dei database, struttura, pagine html; trascrizione in `20_LOG\LOG_COLLAUDO_<data-ora>.txt`, aperta a fine lavoro con il giudizio | il log |
 | `STRUMENTI\collegamenti_vecchi.ps1` | sola lettura: collegamenti che puntano fuori da MSYS e se la stessa tabella (locale) esiste dentro MSYS | [MSYS_04_COLLEGAMENTI_FUORI_MSYS](MSYS_04_COLLEGAMENTI_FUORI_MSYS.md) |
 | `STRUMENTI\ricollega_in_msys.ps1 -Database <file> [-Applica]` | riporta dentro MSYS i collegamenti che puntano fuori, solo se la stessa tabella locale con le stesse righe esiste in MSYS; senza `-Applica` e' solo una prova; con `-Applica` fa prima il backup | elenco a video |
 | `STRUMENTI\richiami_msys.py` | scrive il blocco dei richiami (link al livello superiore + promemoria delle regole, es. R8) in tutti i master plan dei microprogetti; per un nuovo promemoria si aggiunge una riga in `PROMEMORIA` | i master plan dei microprogetti |
 | `STRUMENTI\struttura_msys.ps1` | sola lettura: struttura navigabile delle cartelle (attivita' da #04, master plan, database) e collegamenti tra microprogetti | [MSYS_05_STRUTTURA_E_COLLEGAMENTI](MSYS_05_STRUTTURA_E_COLLEGAMENTI.md) |
-| `NAVIGATORE_N01_PRINCIPALE.bat` (radice MSYS) | navigatore delle operazioni collettive: STATO, PULL, PUSH, MANIFESTI, MASTER PLAN, SALVATAGGI; descrizione completa in [MSYS_06](MSYS_06_OPERAZIONI_COLLETTIVE.md) | a video e `06_SALVATAGGI\SALVATAGGI_LOG.txt` |
+| `NAVIGATORE_N01_PRINCIPALE.bat` (radice MSYS) | navigatore delle operazioni collettive: STATO, PULL, PUSH, MANIFESTI, MASTER PLAN, SALVATAGGI; descrizione completa in [MSYS_06](MSYS_06_OPERAZIONI_COLLETTIVE.md) | a video, nel registro `20_LOG\NAVIGATORE_LOG.txt` e, per i salvataggi, in `20_LOG\SALVATAGGI_LOG.txt` |
 | `GENERA_MASTER_PLAN.bat` | inventario dei database e pagine html | [MSYS_01_INVENTARIO](MSYS_01_INVENTARIO.md) |
 
 **MSYS e' collaudato** quando: tutti i database compilano, nessun collegamento e' rotto o punta fuori da MSYS, nessun
@@ -638,13 +638,13 @@ Il collaudo si lancia con Access chiuso, prima di ogni push verso GitHub: naviga
 
 **Solo a 64 bit**: la regola e il comportamento del collaudo sono definiti in `CLAUDE.md`, sezione 1.
 
-**Stato al 08/12/2026 (18:44): MSYS e' collaudato.** 36 database su 36 senza problemi, compresi DF11 e TB99. Spazio 130.668 KB, 106.920 KB dopo la compattazione. Rapporto dettagliato in [MSYS_03_COLLAUDO](MSYS_03_COLLAUDO.md). Log: `08_BAT\LOG_COLLAUDO_2026-12-08_184237.txt`.
+**Stato al 08/12/2026 (18:44): MSYS e' collaudato.** 36 database su 36 senza problemi, compresi DF11 e TB99. Spazio 130.668 KB, 106.920 KB dopo la compattazione. Rapporto dettagliato in [MSYS_03_COLLAUDO](MSYS_03_COLLAUDO.md). Log: `20_LOG\LOG_COLLAUDO_2026-12-08_184237.txt` (spostato dal livello `08_BAT` il 10/12/2026).
 
 **Due casi particolari del collaudo:**
 - **TB99** ha la macro `AutoExec`, che Access blocca nella cartella temporanea. Il collaudo apre la copia, rinomina `AutoExec` in `AutoExec_COLLAUDO_OFF` e poi compila: il file vero non viene toccato.
 - **DF11**: la compilazione dava errore per la classe `CLASSE_ATTI_Tb01_Gestione`, mancante. Il riferimento è stato tolto dal form `Form_Msys_DF11_Frm01_M01_GE_CODICE_PROGETTI_TUTTI` (righe di creazione, chiamata e rilascio), con copia di sicurezza in `02_MODELLO_DF\MSys_DF11\MDB\BACKUP_CLAUDE_2026_12_08_PRE_CLASSE_TB01\`.
 
-Il collaudo gira nella procedura completa `STRUMENTI\collaudo_completo.ps1`, lanciata da `COLLAUDO_MSYS.bat`: collaudo, struttura e pagine html, con un solo log in `08_BAT`.
+Il collaudo gira nella procedura completa `STRUMENTI\collaudo_completo.ps1`, lanciata da `COLLAUDO_MSYS.bat`: collaudo, struttura e pagine html, con un solo log in `20_LOG`.
 
 ---
 

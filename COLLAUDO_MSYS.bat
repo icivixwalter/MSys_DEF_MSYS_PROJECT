@@ -12,7 +12,7 @@ cd /d "%~dp0"
 rem da un cmd a 32 bit (es. lanciato da Total Commander) Access e DAO non sono visibili: si usa PowerShell a 64 bit
 set "PSX=powershell"
 if exist "%WINDIR%\Sysnative\WindowsPowerShell\v1.0\powershell.exe" set "PSX=%WINDIR%\Sysnative\WindowsPowerShell\v1.0\powershell.exe"
-echo === collaudo completo: database, struttura, pagine html (log in 08_BAT)
+echo === collaudo completo: database, struttura, pagine html (log in 20_LOG)
 "%PSX%" -NoProfile -ExecutionPolicy Bypass -File "STRUMENTI\collaudo_completo.ps1"
 echo.
 echo Apri: MASTER_PLAN\MSYS_03_COLLAUDO.html

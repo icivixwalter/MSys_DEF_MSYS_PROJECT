@@ -33,7 +33,8 @@ Il navigatore e' a lettere: `M` master plan, `G` git collettivo, `S` salvataggi,
 | **3 PUSH** | `AGGIORNA_TUTTO.ps1 -Azione PUSH` | invia su GitHub **solo** i repository con commit pendenti e senza divergenza; i divergenti sono saltati | GitHub | digitare `SI` per confermare | solo a video |
 | **4 MANIFESTI** | `05_HASH\GENERA_MANIFEST_HASH.ps1 -Luogo UFFICIO` oppure `CASA` | manifest SHA-256 del codice puro (`OBJECT\`) di ogni microprogetto e hash totale (#14) | `05_HASH\` | scegliere il luogo | nessuno |
 | **5 MASTER PLAN** | `AGGIORNA_TUTTO.ps1 -Azione MASTERPLAN`, che richiama `STRUMENTI\GENERA_MASTER_PLAN_GENERICO.ps1` per ogni microprogetto con `OBJECT\` | riscrive **solo** il blocco `GENERATO` (tabella di tabelle, query, form, report con Description) in `OBJECT\MASTER_PLAN\*_00_MASTER_PLAN.md`; il resto del file non si tocca | i `.md` dei microprogetti | database aperti in sola lettura (DAO); saltati i microprogetti senza database o senza marcatori | a video |
-| **6 SALVATAGGI** | `STRUMENTI\SALVATAGGI_COLLETTIVI.ps1` | un archivio 7z con data per microprogetto in `06_SALVATAGGI\<sigla>_SALVATAGGI\`; non cancella mai un archivio esistente; esclude `AA_SALVATAGGI`, `AA_BACKUP_GITHUB`, `BACKUP_*`, `.ldb`, `.laccdb`, `~$*` | `06_SALVATAGGI\` | **Access chiuso** (altrimenti si ferma); digitare `SI` | `06_SALVATAGGI\SALVATAGGI_LOG.txt` |
+| **6 SALVATAGGI** | `STRUMENTI\SALVATAGGI_COLLETTIVI.ps1` | un archivio 7z con data per microprogetto in `06_SALVATAGGI\<sigla>_SALVATAGGI\`; non cancella mai un archivio esistente; esclude `AA_SALVATAGGI`, `AA_BACKUP_GITHUB`, `BACKUP_*`, `.ldb`, `.laccdb`, `~$*` | `06_SALVATAGGI\` | **Access chiuso** (altrimenti si ferma); digitare `SI` | `20_LOG\SALVATAGGI_LOG.txt` |
+| **7 COPIA** | `STRUMENTI\COPIA_DA_GITHUB.ps1` | ricostruisce tutta la cartella MSYS da GitHub in una cartella nuova `MSYS_COPIA_<data-ora>` accanto a MSYS (radice, master plan e tutti i repository della mappa); non tocca MSYS, non sovrascrive | `MSYS_COPIA_<data-ora>\` fuori da MSYS | nessuna: crea solo cartelle nuove | `20_LOG\COPIA_DA_GITHUB_LOG.txt` |
 
 Codici di uscita dei salvataggi: 0 = tutto salvato; 1 = alcuni errori; 2 = non eseguito (Access aperto o 7-Zip assente).
 
@@ -60,7 +61,7 @@ Le scorciatoie in 08_BAT richiamano sempre gli script versionati in `STRUMENTI\`
 5. **Nessuna cancellazione.** I salvataggi aggiungono archivi con progressivo (`_2`, `_3`); non sovrascrivono.
 6. **Casa = sviluppo, ufficio = uso** (R7). All'ufficio solo STATO, PULL e MANIFESTI UFFICIO; mai PUSH, mai salvataggi di sviluppo.
 8. **Collaudo solo a 64 bit**: definizione unica in `CLAUDE.md` (radice MSYS), sezione 1.
-7. **Log.** Solo i salvataggi scrivono un log (`SALVATAGGI_LOG.txt`). Le altre voci mostrano l'esito a video: da completare con un log se servono tracce.
+7. **Log nel livello 20.** Tutti i log del navigatore e dei suoi strumenti vanno in `20_LOG\` (radice MSYS), mai in `08_BAT\` né in `06_SALVATAGGI\`: il registro del navigatore `NAVIGATORE_LOG.txt` (una riga per avvio, voce, comando, fine e uscita), il registro dei salvataggi `SALVATAGGI_LOG.txt`, e le trascrizioni `LOG_COLLAUDO_`, `LOG_SALVATAGGI_` e `LOG_RICOSTRUZIONE_MICRO_` con data e ora.
 
 ## 5 Sequenza consigliata
 

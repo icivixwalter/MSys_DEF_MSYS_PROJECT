@@ -3,13 +3,13 @@
 #  1) collaudo dei database (collaudo_msys.ps1, su copie)
 #  2) struttura delle cartelle (struttura_msys.ps1, sola lettura)
 #  3) pagine html del master plan (genera_master_plan.py, richiami_msys.py, menu_msys.py)
-#  Tutto il video finisce in 08_BAT\LOG_COLLAUDO_<data-ora>.txt, che si apre a fine procedura.
+#  Tutto il video finisce in 20_LOG\LOG_COLLAUDO_<data-ora>.txt, che si apre a fine procedura.
 # ==================================================================================================
 $ErrorActionPreference = 'Continue'
 $strum = $PSScriptRoot
 $def   = Split-Path -Parent $strum                       # MSys_DEF_MSYS_PROJECT
 $msys  = Split-Path -Parent (Split-Path -Parent $def)    # MSYS
-$logDir = Join-Path $msys '08_BAT'
+$logDir = Join-Path $msys '20_LOG'   # i log del navigatore e dei suoi strumenti stanno nel livello 20 (CLAUDE.md, sezione 4)
 New-Item -ItemType Directory -Force $logDir | Out-Null
 $logF = Join-Path $logDir ('LOG_COLLAUDO_' + (Get-Date -Format 'yyyy-MM-dd_HHmmss') + '.txt')
 Start-Transcript -Path $logF -Force | Out-Null

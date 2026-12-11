@@ -356,7 +356,7 @@
 <ul>
 <li class="l0">Un repository git per ogni microprogetto. Le operazioni collettive sono nel navigatore <code>NAVIGATORE_N01_PRINCIPALE.bat</code> (dettaglio in <a href="MSYS_06_OPERAZIONI_COLLETTIVE.html">MSYS_06</a>): PULL e PUSH per tutti i repository, con PUSH che chiede <code>SI</code>.</li>
 <li class="l0"><code>git_STATUS+PULL+ADD+COMMIT+PUSH.BAT</code>: il log si scrive in <code>%TEMP%</code> e solo alla fine in <code>git_LOG.txt</code> (escluso da git).</li>
-<li class="l0">Salvataggi 7z collettivi (voce 6 del menu): un archivio per microprogetto in <code>06_SALVATAGGI\&lt;sigla&gt;_SALVATAGGI\</code>, con data e log in <code>06_SALVATAGGI\SALVATAGGI_LOG.txt</code>. Richiedono Access chiuso. Non vanno su GitHub (<code>06_SALVATAGGI</code> non è un repository).</li>
+<li class="l0">Salvataggi 7z collettivi (voce 6 del menu): un archivio per microprogetto in <code>06_SALVATAGGI\&lt;sigla&gt;_SALVATAGGI\</code>, con data e log in <code>20_LOG\SALVATAGGI_LOG.txt</code>. Richiedono Access chiuso. Non vanno su GitHub (<code>06_SALVATAGGI</code> non è un repository).</li>
 <li class="l0">Copie di sicurezza locali (escluse da git): <code>MDB\BACKUP_CLAUDE_*</code>, <code>MDB\BACKUP_TB12_DISTRIBUISCI_*</code>, <code>AA_SALVATAGGI\</code>, <code>AA_BACKUP_GITHUB\</code>.</li>
 <li class="l0"><strong>I file .mdb sono binari</strong>: se due PC li modificano, git non li unisce; si sceglie una versione (<code>git checkout --ours/--theirs</code>).</li>
 </ul>
@@ -446,23 +446,23 @@
 <h2 id="13-collaudo-e-strumenti-di-controllo">13 Collaudo e strumenti di controllo</h2>
 <div class="tab"><table><thead><tr><th>Strumento</th><th>Cosa fa</th><th>Risultato</th></tr></thead><tbody>
 <tr><td><code>COLLAUDO_MSYS.bat</code> (<code>STRUMENTI\collaudo_msys.ps1</code>)</td><td>su COPIE in %TEMP%: compilazione, riferimenti VBA mancanti, <code>Declare</code> senza <code>PtrSafe</code>, collegamenti rotti, dimensione prima e dopo la compattazione</td><td><a href="MSYS_03_COLLAUDO.html">MSYS_03_COLLAUDO</a></td></tr>
-<tr><td><code>STRUMENTI\collaudo_completo.ps1</code> (lanciato da <code>COLLAUDO_MSYS.bat</code>)</td><td>procedura completa: collaudo dei database, struttura, pagine html; trascrizione in <code>08_BAT\LOG_COLLAUDO_&lt;data-ora&gt;.txt</code>, aperta a fine lavoro con il giudizio</td><td>il log</td></tr>
+<tr><td><code>STRUMENTI\collaudo_completo.ps1</code> (lanciato da <code>COLLAUDO_MSYS.bat</code>)</td><td>procedura completa: collaudo dei database, struttura, pagine html; trascrizione in <code>20_LOG\LOG_COLLAUDO_&lt;data-ora&gt;.txt</code>, aperta a fine lavoro con il giudizio</td><td>il log</td></tr>
 <tr><td><code>STRUMENTI\collegamenti_vecchi.ps1</code></td><td>sola lettura: collegamenti che puntano fuori da MSYS e se la stessa tabella (locale) esiste dentro MSYS</td><td><a href="MSYS_04_COLLEGAMENTI_FUORI_MSYS.html">MSYS_04_COLLEGAMENTI_FUORI_MSYS</a></td></tr>
 <tr><td><code>STRUMENTI\ricollega_in_msys.ps1 -Database &lt;file&gt; [-Applica]</code></td><td>riporta dentro MSYS i collegamenti che puntano fuori, solo se la stessa tabella locale con le stesse righe esiste in MSYS; senza <code>-Applica</code> e' solo una prova; con <code>-Applica</code> fa prima il backup</td><td>elenco a video</td></tr>
 <tr><td><code>STRUMENTI\richiami_msys.py</code></td><td>scrive il blocco dei richiami (link al livello superiore + promemoria delle regole, es. R8) in tutti i master plan dei microprogetti; per un nuovo promemoria si aggiunge una riga in <code>PROMEMORIA</code></td><td>i master plan dei microprogetti</td></tr>
 <tr><td><code>STRUMENTI\struttura_msys.ps1</code></td><td>sola lettura: struttura navigabile delle cartelle (attivita' da #04, master plan, database) e collegamenti tra microprogetti</td><td><a href="MSYS_05_STRUTTURA_E_COLLEGAMENTI.html">MSYS_05_STRUTTURA_E_COLLEGAMENTI</a></td></tr>
-<tr><td><code>NAVIGATORE_N01_PRINCIPALE.bat</code> (radice MSYS)</td><td>navigatore delle operazioni collettive: STATO, PULL, PUSH, MANIFESTI, MASTER PLAN, SALVATAGGI; descrizione completa in <a href="MSYS_06_OPERAZIONI_COLLETTIVE.html">MSYS_06</a></td><td>a video e <code>06_SALVATAGGI\SALVATAGGI_LOG.txt</code></td></tr>
+<tr><td><code>NAVIGATORE_N01_PRINCIPALE.bat</code> (radice MSYS)</td><td>navigatore delle operazioni collettive: STATO, PULL, PUSH, MANIFESTI, MASTER PLAN, SALVATAGGI; descrizione completa in <a href="MSYS_06_OPERAZIONI_COLLETTIVE.html">MSYS_06</a></td><td>a video, nel registro <code>20_LOG\NAVIGATORE_LOG.txt</code> e, per i salvataggi, in <code>20_LOG\SALVATAGGI_LOG.txt</code></td></tr>
 <tr><td><code>GENERA_MASTER_PLAN.bat</code></td><td>inventario dei database e pagine html</td><td><a href="MSYS_01_INVENTARIO.html">MSYS_01_INVENTARIO</a></td></tr>
 </tbody></table></div>
 <p><strong>MSYS e' collaudato</strong> quando: tutti i database compilano, nessun collegamento e' rotto o punta fuori da MSYS, nessun <code>Declare</code> senza <code>PtrSafe</code>, nessun riferimento VBA mancante, nessun oggetto dei macroprogetti clienti dentro MSYS. Il collaudo si lancia con Access chiuso, prima di ogni push verso GitHub: navigatore <code>M</code> poi <code>C</code>.</p>
 <p><strong>Solo a 64 bit</strong>: la regola e il comportamento del collaudo sono definiti in <code>CLAUDE.md</code>, sezione 1.</p>
-<p><strong>Stato al 08/12/2026 (18:44): MSYS e' collaudato.</strong> 36 database su 36 senza problemi, compresi DF11 e TB99. Spazio 130.668 KB, 106.920 KB dopo la compattazione. Rapporto dettagliato in <a href="MSYS_03_COLLAUDO.html">MSYS_03_COLLAUDO</a>. Log: <code>08_BAT\LOG_COLLAUDO_2026-12-08_184237.txt</code>.</p>
+<p><strong>Stato al 08/12/2026 (18:44): MSYS e' collaudato.</strong> 36 database su 36 senza problemi, compresi DF11 e TB99. Spazio 130.668 KB, 106.920 KB dopo la compattazione. Rapporto dettagliato in <a href="MSYS_03_COLLAUDO.html">MSYS_03_COLLAUDO</a>. Log: <code>20_LOG\LOG_COLLAUDO_2026-12-08_184237.txt</code> (spostato dal livello <code>08_BAT</code> il 10/12/2026).</p>
 <p><strong>Due casi particolari del collaudo:</strong></p>
 <ul>
 <li class="l0"><strong>TB99</strong> ha la macro <code>AutoExec</code>, che Access blocca nella cartella temporanea. Il collaudo apre la copia, rinomina <code>AutoExec</code> in <code>AutoExec_COLLAUDO_OFF</code> e poi compila: il file vero non viene toccato.</li>
 <li class="l0"><strong>DF11</strong>: la compilazione dava errore per la classe <code>CLASSE_ATTI_Tb01_Gestione</code>, mancante. Il riferimento è stato tolto dal form <code>Form_Msys_DF11_Frm01_M01_GE_CODICE_PROGETTI_TUTTI</code> (righe di creazione, chiamata e rilascio), con copia di sicurezza in <code>02_MODELLO_DF\MSys_DF11\MDB\BACKUP_CLAUDE_2026_12_08_PRE_CLASSE_TB01\</code>.</li>
 </ul>
-<p>Il collaudo gira nella procedura completa <code>STRUMENTI\collaudo_completo.ps1</code>, lanciata da <code>COLLAUDO_MSYS.bat</code>: collaudo, struttura e pagine html, con un solo log in <code>08_BAT</code>.</p>
+<p>Il collaudo gira nella procedura completa <code>STRUMENTI\collaudo_completo.ps1</code>, lanciata da <code>COLLAUDO_MSYS.bat</code>: collaudo, struttura e pagine html, con un solo log in <code>20_LOG</code>.</p>
 <hr>
 <h2 id="14-confronto-hash-tra-ufficio-e-casa">14 Confronto hash tra ufficio e casa</h2>
 <p>Il confronto verifica che il <strong>codice puro</strong> (<code>OBJECT\</code>) sia identico nelle due sedi. Il manifest è un elenco: un hash SHA-256 per ogni file, più un hash totale.</p>
@@ -494,6 +494,6 @@
 <p><code>GENERA_MANIFEST_HASH.ps1 -Luogo CASA -Confronta .\HASH_GIACOMO_UFFICIO.txt</code></p>
 <p>Il risultato va in <code>CONFRONTO_CASA.html</code>, che il menu troverà automaticamente.</p>
 <p><strong>Non più in uso.</strong> <code>CONFRONTA_HASH.ps1</code> leggeva i log <code>git_HASH_PULL_*</code> e <code>git_HASH_PUSH_*</code> del vecchio salvataggio <code>DOS_ATTIVA_TUTTI_GIT.bat</code>, eliminato l'08/12/2026. Non va usato: il confronto è <code>GENERA_MANIFEST_HASH.ps1 -Confronta</code>.</p></article></main>
-<footer>generato da STRUMENTI\genera_master_plan.py il 10/12/2026 21:02 &middot; sorgente: file .md con lo stesso nome</footer>
+<footer>generato da STRUMENTI\genera_master_plan.py il 10/12/2026 21:33 &middot; sorgente: file .md con lo stesso nome</footer>
 <script src="MSYS_MENU.js"></script>
 </body></html>

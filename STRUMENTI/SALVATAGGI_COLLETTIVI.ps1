@@ -23,8 +23,8 @@ $salv = Join-Path $root '06_SALVATAGGI'
 $sette = 'C:\Program Files\7-Zip\7z.exe'
 $livelli = @('00_PROGETTO_MASTER_PLAN', '01_FORM_MASTER', '02_MODELLO_DF', '03_ARCHIVI_TB', '04_TREEVIEW')
 
-# log di questa esecuzione in 08_BAT (trascrizione completa), aperto a fine lavoro con il giudizio
-$logRun = Join-Path $root ('08_BAT\LOG_SALVATAGGI_' + (Get-Date -Format 'yyyy-MM-dd_HHmmss') + '.txt')
+# log di questa esecuzione nel livello 20 (trascrizione completa), aperto a fine lavoro con il giudizio
+$logRun = Join-Path $root ('20_LOG\LOG_SALVATAGGI_' + (Get-Date -Format 'yyyy-MM-dd_HHmmss') + '.txt')
 New-Item -ItemType Directory -Force -Path (Split-Path $logRun) | Out-Null
 Start-Transcript -Path $logRun -Force | Out-Null
 function Passo([string]$msg) { Write-Output ('PASSO ' + (Get-Date -Format 'HH:mm:ss.fff') + '  ' + $msg) }
@@ -60,8 +60,9 @@ if ($Solo -ne '') { $progetti = @($progetti | Where-Object { $_.Name -match "(?i
 Passo ('progetti da salvare: ' + @($progetti).Count + ' - ' + (($progetti | ForEach-Object { $_.Name }) -join ', '))
 
 $data = Get-Date -Format 'yyyy_MM_dd'
-$log = Join-Path $salv 'SALVATAGGI_LOG.txt'
+$log = Join-Path $root '20_LOG\SALVATAGGI_LOG.txt'   # registro dei salvataggi: livello 20, non in 06_SALVATAGGI
 New-Item -ItemType Directory -Force -Path $salv | Out-Null
+New-Item -ItemType Directory -Force -Path (Split-Path $log) | Out-Null
 function Write-Log([string]$t) { Add-Content -LiteralPath $log -Value ("{0}  {1}" -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'), $t) -Encoding UTF8 }
 
 # copia .git e .gitignore/.gitattributes in una cartella nuova (con progressivo, mai sovrascritta) + git status

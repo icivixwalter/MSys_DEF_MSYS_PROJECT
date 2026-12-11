@@ -8,14 +8,14 @@
 <p>Aggiornato: 2026-12-10</p>
 <h2 id="attive-in-corso">ATTIVE (in corso)</h2>
 <ul>
-<li class="l0">Prova a mano del navigatore principale <code>NAVIGATORE_N01_PRINCIPALE.bat</code>: avvio, voce A, voce L, selettore C con le frecce, comando 01, voce V, navigatore di servizio da <code>08_BAT</code>. In attesa dell'esito della prova.</li>
+<li class="l0">Prova a mano del navigatore principale <code>NAVIGATORE_N01_PRINCIPALE.bat</code>: avvio, voce A, voce L, selettore C con le frecce, comando 01, voce V, navigatore di servizio da <code>08_BAT</code>. Poi controllo del registro <code>20_LOG\NAVIGATORE_LOG.txt</code> (righe AVVIO, VOCE, COMANDO, FINE, USCITA). In attesa dell'esito della prova.</li>
 </ul>
 <h2 id="todo-in-ordine">TODO (in ordine)</h2>
 <ol>
 <li class="l0">Dopo la prova: commit locale di radice (N01, <code>.gitignore</code>, CLAUDE.md, DONE.md, TODO.md), di <code>08_BAT</code> (copia N02) e del master plan (<code>MASTER_PLAN</code>).</li>
 <li class="l0">Push su GitHub, solo dopo conferma dell'utente.</li>
 <li class="l0">Migrare nel navigatore principale le voci M, G, S, R, I e Z dal servizio (passo 2).</li>
-<li class="l0">Voce <code>Z</code> nativa, che ricostruisce in <code>MSYS_NUOVA</code> fuori da MSYS, e scambio con <code>MSYS_OLD</code> (procedura da confermare).</li>
+<li class="l0">Scambio MSYS con la copia da GitHub (regola in CLAUDE.md, sezione 4): da costruire, con i controlli prima dello scambio e la rinomina <code>MSYS_OLD_&lt;data-ora&gt;</code> e <code>MSYS_COPIA_&lt;data-ora&gt;</code> -&gt; <code>MSYS</code>.</li>
 <li class="l0">Verifica dei collegamenti con la tabella numerata (primo passo proposto: solo verifica, senza ricostruzione automatica).</li>
 <li class="l0">Scrivere <code>07_DLL\RIPARA_LIBRERIE.bat</code>, in modalita' di controllo per default.</li>
 <li class="l0">Riparare il riferimento rotto <code>dao360.dll</code> e verificare le 8 librerie <code>DA_VERIFICARE</code>.</li>
@@ -25,6 +25,6 @@
 <li class="l0">Decidere se tenere <code>MSYS_GESTIONE_ATTIVITA - Copia.bat</code> nella cartella MSYS (copia di prova, da cancellare a mano se non serve).</li>
 <li class="l0">Verificare che ogni menu master e sottomenu di progetto sia nella mappa dei microprogetti (sezione 04 del master plan) e quindi nel menu <code>MSYS_MENU.js</code>; provare il campo di ricerca del menu.</li>
 </ol></article></main>
-<footer>generato da STRUMENTI\genera_master_plan.py il 10/12/2026 21:02 &middot; sorgente: file .md con lo stesso nome</footer>
+<footer>generato da STRUMENTI\genera_master_plan.py il 10/12/2026 21:33 &middot; sorgente: file .md con lo stesso nome</footer>
 <script src="MSYS_MENU.js"></script>
 </body></html>

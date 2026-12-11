@@ -26,7 +26,8 @@
 <tr><td><strong>3 PUSH</strong></td><td><code>AGGIORNA_TUTTO.ps1 -Azione PUSH</code></td><td>invia su GitHub <strong>solo</strong> i repository con commit pendenti e senza divergenza; i divergenti sono saltati</td><td>GitHub</td><td>digitare <code>SI</code> per confermare</td><td>solo a video</td></tr>
 <tr><td><strong>4 MANIFESTI</strong></td><td><code>05_HASH\GENERA_MANIFEST_HASH.ps1 -Luogo UFFICIO</code> oppure <code>CASA</code></td><td>manifest SHA-256 del codice puro (<code>OBJECT\</code>) di ogni microprogetto e hash totale (#14)</td><td><code>05_HASH\</code></td><td>scegliere il luogo</td><td>nessuno</td></tr>
 <tr><td><strong>5 MASTER PLAN</strong></td><td><code>AGGIORNA_TUTTO.ps1 -Azione MASTERPLAN</code>, che richiama <code>STRUMENTI\GENERA_MASTER_PLAN_GENERICO.ps1</code> per ogni microprogetto con <code>OBJECT\</code></td><td>riscrive <strong>solo</strong> il blocco <code>GENERATO</code> (tabella di tabelle, query, form, report con Description) in <code>OBJECT\MASTER_PLAN\*_00_MASTER_PLAN.md</code>; il resto del file non si tocca</td><td>i <code>.md</code> dei microprogetti</td><td>database aperti in sola lettura (DAO); saltati i microprogetti senza database o senza marcatori</td><td>a video</td></tr>
-<tr><td><strong>6 SALVATAGGI</strong></td><td><code>STRUMENTI\SALVATAGGI_COLLETTIVI.ps1</code></td><td>un archivio 7z con data per microprogetto in <code>06_SALVATAGGI\&lt;sigla&gt;_SALVATAGGI\</code>; non cancella mai un archivio esistente; esclude <code>AA_SALVATAGGI</code>, <code>AA_BACKUP_GITHUB</code>, <code>BACKUP_*</code>, <code>.ldb</code>, <code>.laccdb</code>, <code>~$*</code></td><td><code>06_SALVATAGGI\</code></td><td><strong>Access chiuso</strong> (altrimenti si ferma); digitare <code>SI</code></td><td><code>06_SALVATAGGI\SALVATAGGI_LOG.txt</code></td></tr>
+<tr><td><strong>6 SALVATAGGI</strong></td><td><code>STRUMENTI\SALVATAGGI_COLLETTIVI.ps1</code></td><td>un archivio 7z con data per microprogetto in <code>06_SALVATAGGI\&lt;sigla&gt;_SALVATAGGI\</code>; non cancella mai un archivio esistente; esclude <code>AA_SALVATAGGI</code>, <code>AA_BACKUP_GITHUB</code>, <code>BACKUP_*</code>, <code>.ldb</code>, <code>.laccdb</code>, <code>~$*</code></td><td><code>06_SALVATAGGI\</code></td><td><strong>Access chiuso</strong> (altrimenti si ferma); digitare <code>SI</code></td><td><code>20_LOG\SALVATAGGI_LOG.txt</code></td></tr>
+<tr><td><strong>7 COPIA</strong></td><td><code>STRUMENTI\COPIA_DA_GITHUB.ps1</code></td><td>ricostruisce tutta la cartella MSYS da GitHub in una cartella nuova <code>MSYS_COPIA_&lt;data-ora&gt;</code> accanto a MSYS (radice, master plan e tutti i repository della mappa); non tocca MSYS, non sovrascrive</td><td><code>MSYS_COPIA_&lt;data-ora&gt;\</code> fuori da MSYS</td><td>nessuna: crea solo cartelle nuove</td><td><code>20_LOG\COPIA_DA_GITHUB_LOG.txt</code></td></tr>
 </tbody></table></div>
 <p>Codici di uscita dei salvataggi: 0 = tutto salvato; 1 = alcuni errori; 2 = non eseguito (Access aperto o 7-Zip assente).</p>
 <h2 id="3-dove-stanno-i-file">3 Dove stanno i file</h2>
@@ -49,7 +50,7 @@
 <li class="l0"><strong>Nessuna cancellazione.</strong> I salvataggi aggiungono archivi con progressivo (<code>_2</code>, <code>_3</code>); non sovrascrivono.</li>
 <li class="l0"><strong>Casa = sviluppo, ufficio = uso</strong> (R7). All'ufficio solo STATO, PULL e MANIFESTI UFFICIO; mai PUSH, mai salvataggi di sviluppo.</li>
 <li class="l0"><strong>Collaudo solo a 64 bit</strong>: definizione unica in <code>CLAUDE.md</code> (radice MSYS), sezione 1.</li>
-<li class="l0"><strong>Log.</strong> Solo i salvataggi scrivono un log (<code>SALVATAGGI_LOG.txt</code>). Le altre voci mostrano l'esito a video: da completare con un log se servono tracce.</li>
+<li class="l0"><strong>Log nel livello 20.</strong> Tutti i log del navigatore e dei suoi strumenti vanno in <code>20_LOG\</code> (radice MSYS), mai in <code>08_BAT\</code> né in <code>06_SALVATAGGI\</code>: il registro del navigatore <code>NAVIGATORE_LOG.txt</code> (una riga per avvio, voce, comando, fine e uscita), il registro dei salvataggi <code>SALVATAGGI_LOG.txt</code>, e le trascrizioni <code>LOG_COLLAUDO_</code>, <code>LOG_SALVATAGGI_</code> e <code>LOG_RICOSTRUZIONE_MICRO_</code> con data e ora.</li>
 </ol>
 <h2 id="5-sequenza-consigliata">5 Sequenza consigliata</h2>
 <p><strong>A casa, prima di lavorare:</strong> voce 1 STATO, poi voce 2 PULL.</p>
@@ -68,6 +69,6 @@
 <li class="l0">Manifest ufficio generato (113 file); manifest casa da generare (#14).</li>
 <li class="l0">La voce 5 MASTER PLAN e la voce 6 SALVATAGGI non sono ancora state rilanciate dopo la riorganizzazione dell'8/12/2026.</li>
 </ul></article></main>
-<footer>generato da STRUMENTI\genera_master_plan.py il 10/12/2026 21:02 &middot; sorgente: file .md con lo stesso nome</footer>
+<footer>generato da STRUMENTI\genera_master_plan.py il 10/12/2026 21:33 &middot; sorgente: file .md con lo stesso nome</footer>
 <script src="MSYS_MENU.js"></script>
 </body></html>

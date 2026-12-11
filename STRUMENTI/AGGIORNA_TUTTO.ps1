@@ -105,9 +105,10 @@ function Invoke-Manifesti {
 function Invoke-MasterPlan {
     $micro = Get-ChildItem -Path $root -Recurse -Directory -ErrorAction SilentlyContinue |
         Where-Object { $_.Name -match '^(?i)MSys_[A-Z]{2}\d{2}' -and $_.FullName -notmatch 'BACKUP_|06_SALVATAGGI|AA_SALVATAGGI' -and (Test-Path -LiteralPath (Join-Path $_.FullName 'OBJECT')) }
-    # log salvato in 08_BAT, aperto a fine rigenerazione con il riepilogo
+    # log salvato nel livello 20 (20_LOG), aperto a fine rigenerazione con il riepilogo
     $adesso = Get-Date
-    $logPath = Join-Path $root ('08_BAT\LOG_RICOSTRUZIONE_MICRO_' + $adesso.ToString('yyyy-MM-dd_HHmmss') + '.txt')
+    New-Item -ItemType Directory -Force -Path (Join-Path $root '20_LOG') | Out-Null
+    $logPath = Join-Path $root ('20_LOG\LOG_RICOSTRUZIONE_MICRO_' + $adesso.ToString('yyyy-MM-dd_HHmmss') + '.txt')
     $righe = New-Object System.Collections.Generic.List[string]
     $righe.Add('RICOSTRUZIONE MASTER PLAN MICROPROGETTI - ' + $adesso.ToString('dd/MM/yyyy HH:mm:ss'))
     # da un processo a 32 bit (es. cmd lanciato da Total Commander) il DAO a 120 non e' visibile:
