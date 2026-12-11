@@ -44,14 +44,17 @@
 <p>Gli altri microprogetti avranno il proprio master plan quando verranno documentati.</p>
 <hr>
 <h2 id="livello-4-oggetti">Livello 4 - Oggetti</h2>
-<p>Dentro ogni microprogetto, gli oggetti Access seguono lo schema della regola di codifica:</p>
-<p><code>&lt;PROGETTO&gt;_&lt;MICRO&gt;_T&lt;NN&gt;&lt;TIPO&gt;_&lt;RUOLO&gt;&lt;NN&gt;_&lt;NOME&gt;</code></p>
-<p>Esempi nel microprogetto <code>MSys_DF14</code>:</p>
-<div class="tab"><table><thead><tr><th>Oggetto</th><th>Tipo</th><th>Ruolo</th></tr></thead><tbody>
-<tr><td><code>Msys_DF14_Tbl01_DLL</code></td><td>tabella</td><td>-</td></tr>
-<tr><td><code>Msys_DF14_Frm01_M01_GESTIONE_DLL</code></td><td>form master</td><td>master</td></tr>
-<tr><td><code>Msys_DF14_Frm01_S01_ELENCO_DLL</code></td><td>sottoform</td><td>secondaria</td></tr>
+<div class="nota">La regola dei nomi sta solo nelle <strong><a href="MSYS_00_CLAUDE_REGOLE.html#2-nomi-codici-e-struttura">REGOLE DI PROGRAMMAZIONE (CLAUDE.md)</a></strong>. Qui c'è la sintesi dei quattro codici, con il link alla spiegazione completa.</div>
+<p><strong>I quattro codici di ogni nome</strong> (schema v2, <a href="MSYS_00_CLAUDE_REGOLE.html#2-6-1-i-quattro-codici">sezione 2.6</a>: proposta da approvare; fino ad allora vale la <a href="MSYS_00_CLAUDE_REGOLE.html#2-3-schema-del-nome">sezione 2.3</a>).</p>
+<p><code>&lt;PROGETTO&gt;_&lt;ARCHIVIO&gt;_&lt;TIPO&gt;_&lt;ALBERO&gt;_&lt;NOME&gt;</code></p>
+<div class="tab"><table><thead><tr><th>Codice</th><th>In una riga</th><th>Spiegazione</th></tr></thead><tbody>
+<tr><td><strong>1 PROGETTO</strong></td><td>il progetto: <code>MSY</code> MSYS, <code>LTT</code> lotti, <code>LLPP</code> lavori pubblici, <code>CDM</code> condominio</td><td><a href="MSYS_00_CLAUDE_REGOLE.html#2-6-1-i-quattro-codici">2.6.1</a></td></tr>
+<tr><td><strong>2 ARCHIVIO</strong></td><td>l'archivio dei dati: <code>DFnn</code> definizioni, <code>TBnn</code> archivi, <code>UTnn</code> utilità</td><td><a href="MSYS_00_CLAUDE_REGOLE.html#2-6-1-i-quattro-codici">2.6.1</a></td></tr>
+<tr><td><strong>3 TIPO</strong></td><td>l'oggetto Access: <code>Tbl</code>, <code>QrySlc</code>, <code>QryDlt</code>, <code>Frm</code>, <code>Rpt</code>, <code>Mdl</code>, <code>Cls</code></td><td><a href="MSYS_00_CLAUDE_REGOLE.html#2-6-2-codice-tipo">2.6.2</a></td></tr>
+<tr><td><strong>4 ALBERO</strong></td><td>la gerarchia: <code>1</code> master, <code>11</code> detail, <code>111</code> sotto-detail, <code>G01</code> indipendente</td><td><a href="MSYS_00_CLAUDE_REGOLE.html#2-6-3-codice-albero-master-e-detail-fino-a-5-livelli">2.6.3</a></td></tr>
 </tbody></table></div>
+<p>Esempio: <code>LLPP_TB03_QrySlc_1_ARCHIVIO_GESTIONI</code> = lavori pubblici, archivio TB03, query di selezione, master 1, archivio gestioni.</p>
+<p>Estrazione degli oggetti con i filtri: <a href="MSYS_00_CLAUDE_REGOLE.html#2-6-4-estrazione-con-i-filtri-di-access">2.6.4</a>. Decisioni ancora aperte: <a href="MSYS_00_CLAUDE_REGOLE.html#2-6-8-decisioni-aperte-da-prendere-prima-dell-approvazione">2.6.8</a>.</p>
 <p>Il dettaglio di ogni oggetto (nome esteso e attività) sta nella proprietà <strong>Description</strong> dell'oggetto e nella sezione generata del master plan del microprogetto.</p>
 <hr>
 <h2 id="come-navigare">Come navigare</h2>
@@ -62,6 +65,6 @@
 </ol>
 <h2 id="manutenzione">Manutenzione</h2>
 <p>Questa guida va aggiornata quando cambia la struttura. Un elenco generato dalle cartelle reali (come per gli oggetti) eviterebbe che si disallinei: è il prossimo passo, dopo lo spostamento.</p></article></main>
-<footer>generato da STRUMENTI\genera_master_plan.py il 11/12/2026 10:17 &middot; sorgente: file .md con lo stesso nome</footer>
+<footer>generato da STRUMENTI\genera_master_plan.py il 11/12/2026 11:17 &middot; sorgente: file .md con lo stesso nome</footer>
 <script src="MSYS_MENU.js"></script>
 </body></html>

@@ -201,7 +201,8 @@ JS = r"""/* MSYS_MENU.js - GENERATO da STRUMENTI\menu_msys.py: non modificare a 
     + "header{padding-left:110px!important}main>nav.toc{display:none!important}"
     + "#msysmenu .foglia{display:block;margin-left:24px;padding:1px 0}#msysmenu .qui{font-weight:700;color:#9b1c2e}"
     + "#msysmenu .liv{font-weight:700;margin-left:0;margin-top:6px}"
-    + "#msysmenu #msysfiltro{position:sticky;top:0;z-index:2;display:block;width:100%;box-sizing:border-box;margin:0 0 6px;padding:4px 6px;border:1px solid #b38f00;border-radius:4px;font:13px 'Segoe UI',sans-serif;background:#fff;color:#1d2733}"
+    + "#msysmenu #msysbarra{position:sticky;top:0;z-index:2;background:inherit;padding-bottom:4px}"
+    + "#msysmenu #msysfiltro,#msysmenu #msysscelta{display:block;width:100%;box-sizing:border-box;margin:0 0 4px;padding:4px 6px;border:1px solid #b38f00;border-radius:4px;font:13px 'Segoe UI',sans-serif;background:#fff;color:#1d2733}"
     + "#msysbtn{position:fixed;top:8px;left:8px;z-index:60;border:1px solid #b38f00;background:#ffd21f;color:#1d2733;"
     + "border-radius:4px;padding:4px 10px;font:700 13px 'Segoe UI',sans-serif;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.3)}"
     + "#msysbtn:hover{background:#ffe066}"
@@ -230,8 +231,20 @@ JS = r"""/* MSYS_MENU.js - GENERATO da STRUMENTI\menu_msys.py: non modificare a 
   }
   var nav = document.createElement("nav"); nav.id = "msysmenu";
   nav.innerHTML = DATI.map(function (n) { return crea(n, 0); }).join("");
-  nav.insertAdjacentHTML("afterbegin", '<input id="msysfiltro" type="search" placeholder="Cerca nel menu (livelli, pagine, microprogetti)" autocomplete="off">');
-  var filtro = nav.querySelector("#msysfiltro");
+  // barra in alto: ricerca per parti di parola + menu a tendina dei menu completi
+  nav.insertAdjacentHTML("afterbegin", '<div id="msysbarra"><input id="msysfiltro" type="search" placeholder="Cerca nel menu (parti di parola)" autocomplete="off">'
+    + '<select id="msysscelta" title="Mostra un solo menu completo"><option value="">Tutti i menu</option></select></div>');
+  var barra = nav.querySelector("#msysbarra"), filtro = nav.querySelector("#msysfiltro"), scelta = nav.querySelector("#msysscelta");
+  // voci della tendina: ogni ramo principale; per i gruppi senza pagina propria (livelli, confronto hash) anche i loro rami
+  var menuEl = [];
+  function etichetta(el) { var s = el.tagName === "DETAILS" ? el.querySelector(":scope > summary") : el; return (s ? s.textContent : "").trim(); }
+  function voce(el, testo) { menuEl.push(el); var o = document.createElement("option"); o.value = String(menuEl.length - 1); o.textContent = testo; scelta.appendChild(o); }
+  Array.prototype.forEach.call(nav.children, function (c) {
+    if (c === barra) return;
+    voce(c, etichetta(c));
+    var sum = c.tagName === "DETAILS" ? c.querySelector(":scope > summary") : null;
+    if (sum && !sum.querySelector("a")) Array.prototype.forEach.call(c.children, function (f) { if (f.tagName !== "SUMMARY") voce(f, "\u00a0\u00a0\u2514 " + etichetta(f)); });
+  });
   function testoNodo(el) { var s = el.tagName === "DETAILS" ? el.querySelector(":scope > summary") : el; return ((s ? s.textContent : "") + " " + (el.getAttribute("data-k") || "")).toLowerCase(); }
   // mostra un ramo se il suo titolo o un discendente contiene q; con q vuoto ripristina lo stato iniziale
   // ogni parola della ricerca (separata da spazi o virgole) deve comparire, in qualsiasi ordine
@@ -247,10 +260,29 @@ JS = r"""/* MSYS_MENU.js - GENERATO da STRUMENTI\menu_msys.py: non modificare a 
     el.open = q ? vis : el.hasAttribute("data-o");
     return vis;
   }
-  filtro.addEventListener("input", function () {
+  // applica insieme la ricerca e la scelta della tendina: la ricerca lavora dentro il menu scelto
+  function aggiorna() {
     var q = filtro.value.trim().toLowerCase();
-    Array.prototype.forEach.call(nav.children, function (c) { if (c !== filtro) filtra(c, q, false); });
+    var sel = scelta.value === "" ? null : menuEl[+scelta.value];
+    Array.prototype.forEach.call(nav.children, function (c) { if (c !== barra) filtra(c, q, false); });
+    if (!sel) return;
+    if (!q) { sel.style.display = ""; if (sel.tagName === "DETAILS") sel.open = true; }
+    for (var el = sel; el && el !== nav; el = el.parentElement) {        // nasconde i rami fuori dal menu scelto
+      var padre = el.parentElement;
+      Array.prototype.forEach.call(padre.children, function (f) { if (f !== el && f !== barra && f.tagName !== "SUMMARY") f.style.display = "none"; });
+      if (padre.tagName === "DETAILS") { padre.style.display = ""; padre.open = true; }
+    }
+  }
+  filtro.addEventListener("input", aggiorna);
+  scelta.addEventListener("change", function () {
+    try { localStorage.setItem("msys-scelta", scelta.value ? scelta.options[scelta.selectedIndex].textContent : ""); } catch (e) {}
+    aggiorna();
   });
+  // la scelta resta salvata nel browser, come lo zoom: passando da una pagina all'altra il menu scelto resta
+  try { var sc = localStorage.getItem("msys-scelta");
+    if (sc) Array.prototype.some.call(scelta.options, function (o) { if (o.value && o.textContent === sc) { scelta.value = o.value; return true; } return false; });
+  } catch (e) {}
+  if (scelta.value) aggiorna();
   var btn = document.createElement("button"); btn.id = "msysbtn"; btn.type = "button";
   var chiave = "msys-menu-aperto", aperto = window.innerWidth > 900;
   try { var v = localStorage.getItem(chiave); if (v !== null) aperto = v === "1"; } catch (e) {}

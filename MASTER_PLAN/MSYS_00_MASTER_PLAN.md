@@ -30,42 +30,26 @@
 
 Questa sezione descrive la procedura completa per ricostruire la cartella MSYS da zero, sia sul PC di casa sia su quello dell'ufficio. Il navigatore e' il file `NAVIGATORE_N01_PRINCIPALE.bat`; la voce da usare e' **Z - RICOSTRUZIONE DA ZERO**.
 
-**Cosa serve**: Access chiuso; Git installato; accesso a GitHub (`icivixwalter`).
+**Cosa serve**: Git installato; accesso a GitHub (`icivixwalter`); il lavoro di casa gia' su GitHub (`S`, poi push con `SI`).
 
-**Dove deve stare il navigatore**: fuori dalla cartella MSYS. Sono ammessi due posti:
-1. `C:\CASA\LINGUAGGI\ACCESS\PROGETTI_MDB\` (la cartella che contiene MSYS);
-2. una cartella qualunque di prova, per esempio `tmp` o il desktop.
+**Perche' fuori da MSYS.** Il navigatore non ricostruisce mai dentro la MSYS da cui e' aperto: un file aperto non si puo' scaricare su se stesso. Lavora su una cartella nuova, `MSYS_NUOVA`, e lo scambio con la MSYS in uso si fa a mano. La regola completa e' in CLAUDE.md, sezione 4.
 
-Dentro la cartella MSYS (anche in una sottocartella) la voce Z si blocca e non fa nulla.
-
-**Passi che fai tu, a mano, PRIMA di Z** (il navigatore non rinomina niente):
-1. rinomina la cartella MSYS originale `C:\CASA\LINGUAGGI\ACCESS\PROGETTI_MDB\MSYS` in **MSYS2**;
-2. crea una cartella nuova e **vuota** chiamata `MSYS`, nella stessa `PROGETTI_MDB`.
-
-Se la cartella MSYS non c'e' o non e' vuota, Z si blocca e ti dice cosa fare. Nessun file viene toccato.
-
-**Lancio**: apri il navigatore, scegli `Z`, leggi l'aiuto e digita `SI` due volte. Il navigatore fa, in ordine:
-1. controlla che Access sia chiuso;
-2. clona il repository `MSYS_RADICE` dentro la cartella MSYS vuota (navigatore, file liberi, questa pagina);
-3. clona `MSys_DEF_MSYS_PROJECT` (script e master plan) in `00_PROGETTO_MASTER_PLAN\MSys_DEF_MSYS_PROJECT`;
-4. con lo script `RICOSTRUISCI_LIVELLI.ps1` clona tutti gli altri repository elencati in `struttura_repository.txt` e crea i livelli di cartelle;
-5. se tutto va bene, la nuova MSYS e' pronta.
-
-**Se qualcosa fallisce**: la cartella nuova diventa `MSYS_FALLITA_data-ora` (puoi cancellarla a mano). Per tornare com'era rinomina **MSYS2** di nuovo in **MSYS**, a mano.
-
-**Dopo la ricostruzione** (passi a mano):
-1. copia nella nuova MSYS i database `.mdb` e gli archivi `06_SALVATAGGI` che hai in `MSYS2`: da GitHub **non tornano**;
-2. lancia il collaudo: navigatore `M` poi `C`;
-3. controlla che tutto sia allineato a GitHub: navigatore `G` poi `T`;
-4. quando sei sicuro che sia tutto a posto, manda `MSYS2` nel cestino **a mano**. Il navigatore non la cancella mai.
+**Passi**
+1. copia `NAVIGATORE_N01_PRINCIPALE.bat` in `C:\CASA\LINGUAGGI\ACCESS\PROGETTI_MDB\`, fuori da MSYS. Il navigatore e' un file solo: basta copiare lui. Fuori da MSYS mostra solo le voci `Z` e `A`;
+2. voce `Z` con `SI`: crea `PROGETTI_MDB\MSYS_NUOVA` (non deve esistere, oppure deve essere vuota; se e' piena si rifiuta) e la riempie da GitHub: radice con il navigatore, master plan, tutti i repository di `struttura_repository.txt` e i livelli. Registro in `MSYS_NUOVA\20_LOG\RICOSTRUZIONE_LOG.txt`;
+3. a mano, con Access chiuso e nessuna finestra o terminale aperto dentro MSYS: rinomina `MSYS` in `MSYS_OLD`, poi `MSYS_NUOVA` in `MSYS`. Se `MSYS_OLD` esiste gia' da una prova precedente, prima mandala nel cestino a mano;
+4. copia da `MSYS_OLD` i database `.mdb`, nelle stesse posizioni, e se servono `06_SALVATAGGI` e `20_LOG`;
+5. collaudo dal navigatore della nuova MSYS: `M` poi `C`. Database e dipendenze si controllano nella posizione esatta `PROGETTI_MDB\MSYS`;
+6. se tutto e' a posto continui con la nuova MSYS, e mandi `MSYS_OLD` nel cestino a mano quando sei sicuro. Se qualcosa non va: rinomina `MSYS` in `MSYS_FALLITA` e `MSYS_OLD` di nuovo in `MSYS`, e continui con la vecchia. `MSYS_FALLITA` va nel cestino a mano.
 
 **Cosa torna da GitHub**: codice, bat, master plan generati, manifest hash, navigatore.
-**Cosa non torna**: database `.mdb`, archivi `.7z`, log `LOG_*.txt`, cartelle `LOGS` e `BACKUP_*`.
+**Cosa non torna**: database `.mdb`, archivi `.7z`, log `LOG_*.txt`, cartelle `LOGS`, `20_LOG` e `BACKUP_*`.
 
-Se preferisci fare i passi uno per uno senza il navigatore:
-1. crea la cartella MSYS vuota (dopo aver rinominato l'originale in MSYS2);
-2. dalla cartella `PROGETTI_MDB` clona la radice: `git clone https://github.com/icivixwalter/MSYS_RADICE.git MSYS`;
-3. clona il master plan dentro la nuova MSYS (`git clone https://github.com/icivixwalter/MSys_DEF_MSYS_PROJECT.git MSYS\00_PROGETTO_MASTER_PLAN\MSys_DEF_MSYS_PROJECT`) e lancia `STRUMENTI\RICOSTRUISCI_LIVELLI.ps1`, che clona gli altri repository.
+Se preferisci fare i passi uno per uno senza il navigatore, sempre da `PROGETTI_MDB`:
+1. `git clone https://github.com/icivixwalter/MSYS_RADICE.git MSYS_NUOVA`;
+2. `git clone https://github.com/icivixwalter/MSys_DEF_MSYS_PROJECT.git MSYS_NUOVA\00_PROGETTO_MASTER_PLAN\MSys_DEF_MSYS_PROJECT`;
+3. `powershell -ExecutionPolicy Bypass -File MSYS_NUOVA\00_PROGETTO_MASTER_PLAN\MSys_DEF_MSYS_PROJECT\STRUMENTI\RICOSTRUISCI_LIVELLI.ps1`, che clona gli altri repository;
+4. poi i passi 3-6 sopra.
 
 ## 01 Finalita'
 
@@ -374,22 +358,7 @@ Le regole d'oro (nomi, codice in testo, 64 bit, navigatore e salvataggi) sono de
 
 ### Lettura di un nome (livello 4)
 
-Esempio: `MSY_TB30_T01FRM_M01_LAVORI`
-
-| Parte | Valore | Significato |
-|---|---|---|
-| `MSY` | progetto | progetto MSYS |
-| `TB30` | microprogetto | archivio TB30 |
-| `T01` | tabella di riferimento | tabella 1 del microprogetto |
-| `FRM` | tipo | form |
-| `M01` | ruolo e progressivo | master, numero 1 |
-| `LAVORI` | nome | la form dei lavori |
-
-Altri esempi dello stesso schema: `MSY_TB30_T01SEL_G01_MASTER` (query di selezione), `MSY_TB30_T01FRM_S01_ELENCO` (sottoform), `MSY_TB30_T01RPT_M01_STAMPA` (report master).
-
-Per le tabelle: `Msys_<MICRO>_Tbl<NN>_<NOME>`, per esempio `Msys_DF14_Tbl01_DLL`.
-
-> **Da adeguare**: `MSys_DF14` usa ancora i nomi del periodo precedente. Il riallineamento allo schema sopra (per esempio `MSY_DF14_T01FRM_S01_ELENCO`) va fatto quando si toccano quegli oggetti, con la tabella di corrispondenza.
+La regola dei nomi sta solo nelle [REGOLE DI PROGRAMMAZIONE (CLAUDE.md)](MSYS_00_CLAUDE_REGOLE.html#2-nomi-codici-e-struttura): in vigore la [sezione 2.3](MSYS_00_CLAUDE_REGOLE.html#2-3-schema-del-nome); proposta dei quattro codici (PROGETTO, ARCHIVIO, TIPO, ALBERO) nella [sezione 2.6](MSYS_00_CLAUDE_REGOLE.html#2-6-1-i-quattro-codici). Sintesi nella pagina [Albero del progetto, livello 4](MSYS_00_ALBERO_PROGETTO.html).
 
 ---
 ## 03 Definizioni

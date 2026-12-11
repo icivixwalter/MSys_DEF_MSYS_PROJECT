@@ -65,17 +65,22 @@ Gli altri microprogetti avranno il proprio master plan quando verranno documenta
 
 ## Livello 4 - Oggetti
 
-Dentro ogni microprogetto, gli oggetti Access seguono lo schema della regola di codifica:
+> La regola dei nomi sta solo nelle **[REGOLE DI PROGRAMMAZIONE (CLAUDE.md)](MSYS_00_CLAUDE_REGOLE.html#2-nomi-codici-e-struttura)**. Qui c'è la sintesi dei quattro codici, con il link alla spiegazione completa.
 
-`<PROGETTO>_<MICRO>_T<NN><TIPO>_<RUOLO><NN>_<NOME>`
+**I quattro codici di ogni nome** (schema v2, [sezione 2.6](MSYS_00_CLAUDE_REGOLE.html#2-6-1-i-quattro-codici): proposta da approvare; fino ad allora vale la [sezione 2.3](MSYS_00_CLAUDE_REGOLE.html#2-3-schema-del-nome)).
 
-Esempi nel microprogetto `MSys_DF14`:
+`<PROGETTO>_<ARCHIVIO>_<TIPO>_<ALBERO>_<NOME>`
 
-| Oggetto | Tipo | Ruolo |
+| Codice | In una riga | Spiegazione |
 |---|---|---|
-| `Msys_DF14_Tbl01_DLL` | tabella | - |
-| `Msys_DF14_Frm01_M01_GESTIONE_DLL` | form master | master |
-| `Msys_DF14_Frm01_S01_ELENCO_DLL` | sottoform | secondaria |
+| **1 PROGETTO** | il progetto: `MSY` MSYS, `LTT` lotti, `LLPP` lavori pubblici, `CDM` condominio | [2.6.1](MSYS_00_CLAUDE_REGOLE.html#2-6-1-i-quattro-codici) |
+| **2 ARCHIVIO** | l'archivio dei dati: `DFnn` definizioni, `TBnn` archivi, `UTnn` utilità | [2.6.1](MSYS_00_CLAUDE_REGOLE.html#2-6-1-i-quattro-codici) |
+| **3 TIPO** | l'oggetto Access: `Tbl`, `QrySlc`, `QryDlt`, `Frm`, `Rpt`, `Mdl`, `Cls` | [2.6.2](MSYS_00_CLAUDE_REGOLE.html#2-6-2-codice-tipo) |
+| **4 ALBERO** | la gerarchia: `1` master, `11` detail, `111` sotto-detail, `G01` indipendente | [2.6.3](MSYS_00_CLAUDE_REGOLE.html#2-6-3-codice-albero-master-e-detail-fino-a-5-livelli) |
+
+Esempio: `LLPP_TB03_QrySlc_1_ARCHIVIO_GESTIONI` = lavori pubblici, archivio TB03, query di selezione, master 1, archivio gestioni.
+
+Estrazione degli oggetti con i filtri: [2.6.4](MSYS_00_CLAUDE_REGOLE.html#2-6-4-estrazione-con-i-filtri-di-access). Decisioni ancora aperte: [2.6.8](MSYS_00_CLAUDE_REGOLE.html#2-6-8-decisioni-aperte-da-prendere-prima-dell-approvazione).
 
 Il dettaglio di ogni oggetto (nome esteso e attività) sta nella proprietà **Description** dell'oggetto e nella sezione generata del master plan del microprogetto.
 

@@ -21,41 +21,24 @@
 <p><strong>Cosa torna da GitHub</strong> in entrambi i casi: codice, bat, master plan generati, manifest hash, navigatore. <strong>Cosa non torna</strong>: database <code>.mdb</code>, archivi <code>.7z</code>, log <code>LOG_*.txt</code>, cartelle <code>LOGS</code> e <code>BACKUP_*</code>.</p>
 <h2 id="00b-navigatore-ricostruzione-di-tutto-da-github">00b NAVIGATORE: ricostruzione di tutto da GitHub</h2>
 <p>Questa sezione descrive la procedura completa per ricostruire la cartella MSYS da zero, sia sul PC di casa sia su quello dell'ufficio. Il navigatore e' il file <code>NAVIGATORE_N01_PRINCIPALE.bat</code>; la voce da usare e' <strong>Z - RICOSTRUZIONE DA ZERO</strong>.</p>
-<p><strong>Cosa serve</strong>: Access chiuso; Git installato; accesso a GitHub (<code>icivixwalter</code>).</p>
-<p><strong>Dove deve stare il navigatore</strong>: fuori dalla cartella MSYS. Sono ammessi due posti:</p>
+<p><strong>Cosa serve</strong>: Git installato; accesso a GitHub (<code>icivixwalter</code>); il lavoro di casa gia' su GitHub (<code>S</code>, poi push con <code>SI</code>).</p>
+<p><strong>Perche' fuori da MSYS.</strong> Il navigatore non ricostruisce mai dentro la MSYS da cui e' aperto: un file aperto non si puo' scaricare su se stesso. Lavora su una cartella nuova, <code>MSYS_NUOVA</code>, e lo scambio con la MSYS in uso si fa a mano. La regola completa e' in CLAUDE.md, sezione 4.</p>
+<p><strong>Passi</strong></p>
 <ol>
-<li class="l0"><code>C:\CASA\LINGUAGGI\ACCESS\PROGETTI_MDB\</code> (la cartella che contiene MSYS);</li>
-<li class="l0">una cartella qualunque di prova, per esempio <code>tmp</code> o il desktop.</li>
+<li class="l0">copia <code>NAVIGATORE_N01_PRINCIPALE.bat</code> in <code>C:\CASA\LINGUAGGI\ACCESS\PROGETTI_MDB\</code>, fuori da MSYS. Il navigatore e' un file solo: basta copiare lui. Fuori da MSYS mostra solo le voci <code>Z</code> e <code>A</code>;</li>
+<li class="l0">voce <code>Z</code> con <code>SI</code>: crea <code>PROGETTI_MDB\MSYS_NUOVA</code> (non deve esistere, oppure deve essere vuota; se e' piena si rifiuta) e la riempie da GitHub: radice con il navigatore, master plan, tutti i repository di <code>struttura_repository.txt</code> e i livelli. Registro in <code>MSYS_NUOVA\20_LOG\RICOSTRUZIONE_LOG.txt</code>;</li>
+<li class="l0">a mano, con Access chiuso e nessuna finestra o terminale aperto dentro MSYS: rinomina <code>MSYS</code> in <code>MSYS_OLD</code>, poi <code>MSYS_NUOVA</code> in <code>MSYS</code>. Se <code>MSYS_OLD</code> esiste gia' da una prova precedente, prima mandala nel cestino a mano;</li>
+<li class="l0">copia da <code>MSYS_OLD</code> i database <code>.mdb</code>, nelle stesse posizioni, e se servono <code>06_SALVATAGGI</code> e <code>20_LOG</code>;</li>
+<li class="l0">collaudo dal navigatore della nuova MSYS: <code>M</code> poi <code>C</code>. Database e dipendenze si controllano nella posizione esatta <code>PROGETTI_MDB\MSYS</code>;</li>
+<li class="l0">se tutto e' a posto continui con la nuova MSYS, e mandi <code>MSYS_OLD</code> nel cestino a mano quando sei sicuro. Se qualcosa non va: rinomina <code>MSYS</code> in <code>MSYS_FALLITA</code> e <code>MSYS_OLD</code> di nuovo in <code>MSYS</code>, e continui con la vecchia. <code>MSYS_FALLITA</code> va nel cestino a mano.</li>
 </ol>
-<p>Dentro la cartella MSYS (anche in una sottocartella) la voce Z si blocca e non fa nulla.</p>
-<p><strong>Passi che fai tu, a mano, PRIMA di Z</strong> (il navigatore non rinomina niente):</p>
+<p><strong>Cosa torna da GitHub</strong>: codice, bat, master plan generati, manifest hash, navigatore. <strong>Cosa non torna</strong>: database <code>.mdb</code>, archivi <code>.7z</code>, log <code>LOG_*.txt</code>, cartelle <code>LOGS</code>, <code>20_LOG</code> e <code>BACKUP_*</code>.</p>
+<p>Se preferisci fare i passi uno per uno senza il navigatore, sempre da <code>PROGETTI_MDB</code>:</p>
 <ol>
-<li class="l0">rinomina la cartella MSYS originale <code>C:\CASA\LINGUAGGI\ACCESS\PROGETTI_MDB\MSYS</code> in <strong>MSYS2</strong>;</li>
-<li class="l0">crea una cartella nuova e <strong>vuota</strong> chiamata <code>MSYS</code>, nella stessa <code>PROGETTI_MDB</code>.</li>
-</ol>
-<p>Se la cartella MSYS non c'e' o non e' vuota, Z si blocca e ti dice cosa fare. Nessun file viene toccato.</p>
-<p><strong>Lancio</strong>: apri il navigatore, scegli <code>Z</code>, leggi l'aiuto e digita <code>SI</code> due volte. Il navigatore fa, in ordine:</p>
-<ol>
-<li class="l0">controlla che Access sia chiuso;</li>
-<li class="l0">clona il repository <code>MSYS_RADICE</code> dentro la cartella MSYS vuota (navigatore, file liberi, questa pagina);</li>
-<li class="l0">clona <code>MSys_DEF_MSYS_PROJECT</code> (script e master plan) in <code>00_PROGETTO_MASTER_PLAN\MSys_DEF_MSYS_PROJECT</code>;</li>
-<li class="l0">con lo script <code>RICOSTRUISCI_LIVELLI.ps1</code> clona tutti gli altri repository elencati in <code>struttura_repository.txt</code> e crea i livelli di cartelle;</li>
-<li class="l0">se tutto va bene, la nuova MSYS e' pronta.</li>
-</ol>
-<p><strong>Se qualcosa fallisce</strong>: la cartella nuova diventa <code>MSYS_FALLITA_data-ora</code> (puoi cancellarla a mano). Per tornare com'era rinomina <strong>MSYS2</strong> di nuovo in <strong>MSYS</strong>, a mano.</p>
-<p><strong>Dopo la ricostruzione</strong> (passi a mano):</p>
-<ol>
-<li class="l0">copia nella nuova MSYS i database <code>.mdb</code> e gli archivi <code>06_SALVATAGGI</code> che hai in <code>MSYS2</code>: da GitHub <strong>non tornano</strong>;</li>
-<li class="l0">lancia il collaudo: navigatore <code>M</code> poi <code>C</code>;</li>
-<li class="l0">controlla che tutto sia allineato a GitHub: navigatore <code>G</code> poi <code>T</code>;</li>
-<li class="l0">quando sei sicuro che sia tutto a posto, manda <code>MSYS2</code> nel cestino <strong>a mano</strong>. Il navigatore non la cancella mai.</li>
-</ol>
-<p><strong>Cosa torna da GitHub</strong>: codice, bat, master plan generati, manifest hash, navigatore. <strong>Cosa non torna</strong>: database <code>.mdb</code>, archivi <code>.7z</code>, log <code>LOG_*.txt</code>, cartelle <code>LOGS</code> e <code>BACKUP_*</code>.</p>
-<p>Se preferisci fare i passi uno per uno senza il navigatore:</p>
-<ol>
-<li class="l0">crea la cartella MSYS vuota (dopo aver rinominato l'originale in MSYS2);</li>
-<li class="l0">dalla cartella <code>PROGETTI_MDB</code> clona la radice: <code>git clone https://github.com/icivixwalter/MSYS_RADICE.git MSYS</code>;</li>
-<li class="l0">clona il master plan dentro la nuova MSYS (<code>git clone https://github.com/icivixwalter/MSys_DEF_MSYS_PROJECT.git MSYS\00_PROGETTO_MASTER_PLAN\MSys_DEF_MSYS_PROJECT</code>) e lancia <code>STRUMENTI\RICOSTRUISCI_LIVELLI.ps1</code>, che clona gli altri repository.</li>
+<li class="l0"><code>git clone https://github.com/icivixwalter/MSYS_RADICE.git MSYS_NUOVA</code>;</li>
+<li class="l0"><code>git clone https://github.com/icivixwalter/MSys_DEF_MSYS_PROJECT.git MSYS_NUOVA\00_PROGETTO_MASTER_PLAN\MSys_DEF_MSYS_PROJECT</code>;</li>
+<li class="l0"><code>powershell -ExecutionPolicy Bypass -File MSYS_NUOVA\00_PROGETTO_MASTER_PLAN\MSys_DEF_MSYS_PROJECT\STRUMENTI\RICOSTRUISCI_LIVELLI.ps1</code>, che clona gli altri repository;</li>
+<li class="l0">poi i passi 3-6 sopra.</li>
 </ol>
 <h2 id="01-finalita">01 Finalita'</h2>
 <p>MSYS e' il <strong>progetto master</strong> che gestisce gli oggetti Access (tabelle, query, form, report, macro, moduli e classi) di se stesso e dei suoi microprogetti, e fa da <strong>modello e supporto per altri progetti</strong> dedicati ad altri argomenti (lavori pubblici, banca, ...), che useranno gli stessi principi.</p>
@@ -260,18 +243,7 @@
 <tr><td><strong>4 - Oggetti</strong></td><td>tabelle, query, form, report, moduli, classi</td><td>dentro il database del microprogetto</td><td><code>Msys_DF14_Tbl01_DLL</code>, <code>Msys_DF14_Frm01_M01_GESTIONE_DLL</code></td></tr>
 </tbody></table></div>
 <h3 id="lettura-di-un-nome-livello-4">Lettura di un nome (livello 4)</h3>
-<p>Esempio: <code>MSY_TB30_T01FRM_M01_LAVORI</code></p>
-<div class="tab"><table><thead><tr><th>Parte</th><th>Valore</th><th>Significato</th></tr></thead><tbody>
-<tr><td><code>MSY</code></td><td>progetto</td><td>progetto MSYS</td></tr>
-<tr><td><code>TB30</code></td><td>microprogetto</td><td>archivio TB30</td></tr>
-<tr><td><code>T01</code></td><td>tabella di riferimento</td><td>tabella 1 del microprogetto</td></tr>
-<tr><td><code>FRM</code></td><td>tipo</td><td>form</td></tr>
-<tr><td><code>M01</code></td><td>ruolo e progressivo</td><td>master, numero 1</td></tr>
-<tr><td><code>LAVORI</code></td><td>nome</td><td>la form dei lavori</td></tr>
-</tbody></table></div>
-<p>Altri esempi dello stesso schema: <code>MSY_TB30_T01SEL_G01_MASTER</code> (query di selezione), <code>MSY_TB30_T01FRM_S01_ELENCO</code> (sottoform), <code>MSY_TB30_T01RPT_M01_STAMPA</code> (report master).</p>
-<p>Per le tabelle: <code>Msys_&lt;MICRO&gt;_Tbl&lt;NN&gt;_&lt;NOME&gt;</code>, per esempio <code>Msys_DF14_Tbl01_DLL</code>.</p>
-<div class="nota"><strong>Da adeguare</strong>: <code>MSys_DF14</code> usa ancora i nomi del periodo precedente. Il riallineamento allo schema sopra (per esempio <code>MSY_DF14_T01FRM_S01_ELENCO</code>) va fatto quando si toccano quegli oggetti, con la tabella di corrispondenza.</div>
+<p>La regola dei nomi sta solo nelle <a href="MSYS_00_CLAUDE_REGOLE.html#2-nomi-codici-e-struttura">REGOLE DI PROGRAMMAZIONE (CLAUDE.md)</a>: in vigore la <a href="MSYS_00_CLAUDE_REGOLE.html#2-3-schema-del-nome">sezione 2.3</a>; proposta dei quattro codici (PROGETTO, ARCHIVIO, TIPO, ALBERO) nella <a href="MSYS_00_CLAUDE_REGOLE.html#2-6-1-i-quattro-codici">sezione 2.6</a>. Sintesi nella pagina <a href="MSYS_00_ALBERO_PROGETTO.html">Albero del progetto, livello 4</a>.</p>
 <hr>
 <h2 id="03-definizioni">03 Definizioni</h2>
 <div class="tab"><table><thead><tr><th>Termine</th><th>Significato</th></tr></thead><tbody>
@@ -489,6 +461,6 @@
 <p><code>GENERA_MANIFEST_HASH.ps1 -Luogo CASA -Confronta .\HASH_GIACOMO_UFFICIO.txt</code></p>
 <p>Il risultato va in <code>CONFRONTO_CASA.html</code>, che il menu troverà automaticamente.</p>
 <p><strong>Non più in uso.</strong> <code>CONFRONTA_HASH.ps1</code> leggeva i log <code>git_HASH_PULL_*</code> e <code>git_HASH_PUSH_*</code> del vecchio salvataggio <code>DOS_ATTIVA_TUTTI_GIT.bat</code>, eliminato l'08/12/2026. Non va usato: il confronto è <code>GENERA_MANIFEST_HASH.ps1 -Confronta</code>.</p></article></main>
-<footer>generato da STRUMENTI\genera_master_plan.py il 11/12/2026 10:17 &middot; sorgente: file .md con lo stesso nome</footer>
+<footer>generato da STRUMENTI\genera_master_plan.py il 11/12/2026 11:17 &middot; sorgente: file .md con lo stesso nome</footer>
 <script src="MSYS_MENU.js"></script>
 </body></html>
