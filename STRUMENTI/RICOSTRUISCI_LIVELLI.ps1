@@ -40,22 +40,24 @@ $coppie = @(@($coppie | Where-Object { $_.Rel -eq '.' }) + @($coppie | Where-Obj
 $percorsiRepo = @($coppie | ForEach-Object { $_.Rel })
 
 # 0-1. Repository (radice compresa)
-$clonati = 0; $aggiornati = 0; $errori = @()
+$clonati = 0; $aggiornati = 0; $errori = @(); $num = 0
 foreach ($c in $coppie) {
+    $num++; $pos = '[' + $num + '/' + $coppie.Count + ']'
     $dest = if ($c.Rel -eq '.') { $root } else { Join-Path $root $c.Rel }
     if (Test-Path -LiteralPath (Join-Path $dest '.git')) {
         $out = (git -C $dest pull --ff-only 2>&1) -join ' '
-        if ($LASTEXITCODE -eq 0) { $aggiornati++ } else { $errori += "PULL $($c.Rel): $out" }
+        if ($LASTEXITCODE -eq 0) { $aggiornati++; Write-Output "$pos AGGIORNATO $($c.Rel)" } else { $errori += "PULL $($c.Rel): $out"; Write-Output "$pos ERRORE PULL $($c.Rel): $out" }
         continue
     }
     if ((Test-Path -LiteralPath $dest) -and @(Get-ChildItem -LiteralPath $dest -Force).Count -gt 0) {
         $errori += "NON CLONATO $($c.Rel): la cartella esiste, non e' vuota e non ha .git"
+        Write-Output "$pos ERRORE NON CLONATO $($c.Rel): la cartella esiste, non e' vuota e non ha .git"
         continue
     }
     $parent = Split-Path -Parent $dest
     if (-not (Test-Path -LiteralPath $parent)) { New-Item -ItemType Directory -Path $parent | Out-Null }
     $out = (git clone --quiet $c.Url $dest 2>&1) -join ' '
-    if ($LASTEXITCODE -eq 0) { $clonati++ } else { $errori += "CLONE $($c.Rel): $out" }
+    if ($LASTEXITCODE -eq 0) { $clonati++; Write-Output "$pos CLONATO $($c.Rel)" } else { $errori += "CLONE $($c.Rel): $out"; Write-Output "$pos ERRORE CLONE $($c.Rel): $out" }
 }
 Write-Output "Repository: clonati $clonati, aggiornati $aggiornati, errori $($errori.Count)."
 
@@ -73,5 +75,5 @@ foreach ($l in $livelli) {
 }
 Write-Output "Livelli: cartelle create $creati su $($livelli.Count)."
 
-foreach ($e in $errori) { Write-Output "  ! $e" }
+foreach ($e in $errori) { Write-Output "  ERRORE $e" }
 if ($errori.Count -gt 0) { exit 1 } else { exit 0 }

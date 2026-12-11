@@ -9,11 +9,14 @@
 #   PUSH        : invia SOLO i repository con commit pendenti, dopo conferma digitando SI
 #
 # -Luogo UFFICIO|CASA e' richiesto per MANIFESTI.
+# -Conferma (PUSH e COMMIT): ANTEPRIMA = mostra l'elenco e non fa nulla; SI = esegue senza chiedere
+#   (il SI lo chiede il navigatore, che registra l'output nel log); vuoto = chiede SI qui, come prima.
 
 param(
     [Parameter(Mandatory = $true)][ValidateSet('STATO', 'PULL', 'MANIFESTI', 'MASTERPLAN', 'PUSH', 'COMMIT')][string]$Azione,
     [ValidateSet('UFFICIO', 'CASA')][string]$Luogo = '',
-    [string]$Messaggio = ''
+    [string]$Messaggio = '',
+    [ValidateSet('', 'ANTEPRIMA', 'SI')][string]$Conferma = ''
 )
 
 $ErrorActionPreference = 'Continue'
@@ -165,7 +168,8 @@ function Invoke-Push {
     if ($daInviare.Count -eq 0) { Write-Output 'Nessun repository con commit da inviare.'; return }
     Write-Output 'Repository che verranno inviati su GitHub (solo con commit pendenti e senza divergenza):'
     foreach ($x in $daInviare) { Write-Output ("  {0}  ({1} commit)" -f (Get-Relativo $x.Repo), $x.Avanti) }
-    $conferma = Read-Host 'Per inviare tutti questi repository digita SI (qualsiasi altra risposta annulla)'
+    if ($Conferma -ceq 'ANTEPRIMA') { Write-Output 'ANTEPRIMA: nessun repository inviato.'; return }
+    if ($Conferma -ceq 'SI') { $conferma = 'SI' } else { $conferma = Read-Host 'Per inviare tutti questi repository digita SI (qualsiasi altra risposta annulla)' }
     if ($conferma -cne 'SI') { Write-Output 'Push annullato. Nessun repository inviato.'; return }
     $ok = 0; $ko = 0
     foreach ($x in $daInviare) {
@@ -188,7 +192,8 @@ function Invoke-Commit {
     Write-Output 'Repository con modifiche locali (commit solo locale, nessun push):'
     foreach ($x in $daCommittare) { Write-Output ("  {0}  ({1} voci)" -f (Get-Relativo $x.Repo), $x.Modifiche) }
     Write-Output ("Messaggio del commit: {0}" -f $Messaggio)
-    $conferma = Read-Host 'Per committare tutti questi repository digita SI (qualsiasi altra risposta annulla)'
+    if ($Conferma -ceq 'ANTEPRIMA') { Write-Output 'ANTEPRIMA: nessun repository committato.'; return }
+    if ($Conferma -ceq 'SI') { $conferma = 'SI' } else { $conferma = Read-Host 'Per committare tutti questi repository digita SI (qualsiasi altra risposta annulla)' }
     if ($conferma -cne 'SI') { Write-Output 'Commit annullato. Nessun repository committato.'; return }
     $ok = 0; $ko = 0
     foreach ($x in $daCommittare) {
@@ -218,7 +223,7 @@ switch ($Azione) {
 }
 
 # la pagina GitHub del master plan si aggiorna dopo ogni azione git, anche push e pull
-if ($Azione -in @('STATO', 'PULL', 'COMMIT', 'PUSH')) {
+if ($Azione -in @('STATO', 'PULL', 'COMMIT', 'PUSH') -and $Conferma -cne 'ANTEPRIMA') {
     try { & (Join-Path $strumenti 'genera_github_msys.ps1') } catch { Write-Output ('Pagina GitHub non aggiornata: ' + $_.Exception.Message) }
     try { & py -3 (Join-Path $strumenti 'genera_master_plan.py') | Out-Null; & py -3 (Join-Path $strumenti 'menu_msys.py') | Out-Null } catch { }
 }

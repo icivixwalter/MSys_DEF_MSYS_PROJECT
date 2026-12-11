@@ -7,11 +7,15 @@
 <p>Aggiornato: 2026-12-11</p>
 <h2 id="attive-in-corso">ATTIVE (in corso)</h2>
 <ul>
-<li class="l0">Prova in ufficio della ricostruzione da zero (CLAUDE.md, sezione 4, passi 1-6): navigatore in <code>PROGETTI_MDB</code>, voce <code>Z</code>, scambio <code>MSYS</code> -&gt; <code>MSYS_OLD</code> e <code>MSYS_NUOVA</code> -&gt; <code>MSYS</code>, copia dei <code>.mdb</code>, collaudo. Esito da riportare a casa.</li>
+<li class="l0">Prova in ufficio della ricostruzione da zero (CLAUDE.md, sezione 4, passi 1-6): navigatore in <code>PROGETTI_MDB</code>, voce <code>Z</code>, scambio <code>MSYS</code> -&gt; <code>MSYS_OLD</code> e <code>MSYS_NUOVA</code> -&gt; <code>MSYS</code>, copia dei <code>.mdb</code>, collaudo. Esito da riportare a casa. Prima serve il push (TODO 1): in ufficio la <code>Z</code> prende da GitHub.</li>
 </ul>
 <h2 id="todo-in-ordine">TODO (in ordine)</h2>
 <ol>
-<li class="l0">Commit della correzione della voce <code>Z</code> (registro aperto dopo il clone della radice) e della nuova regola di ricostruzione; prova reale della <code>Z</code> a casa in una cartella di prova; poi push su GitHub dei commit con <code>SI</code>.</li>
+<li class="l0">Push su GitHub con <code>SI</code> dei commit del navigatore unico (radice, master plan, <code>05_HASH</code>, <code>08_BAT</code>). Finché non è fatto, il comando 02 PULL sposta di nuovo il lavoro in un ramo <code>backup_</code> e la <code>Z</code>, anche in ufficio, ricostruisce il navigatore vecchio. Dopo il push: <code>MSYS_NUOVA</code> nel cestino a mano, <code>Z</code> di nuovo e confronto file per file con la MSYS originale (prova superata se restano solo le differenze previste dalle regole).</li>
+<li class="l0">Livello 01 (<code>01_FORM_MASTER\MSys_DEF_FORM_MASTER</code>) senza repository: la <code>Z</code> non lo ricostruisce. Mancano 40 file di codice e di progetto (tra cui <code>OBJECT\CLASSI\*.cls</code>, bat <code>git_*</code> e <code>Zip_*</code>, README) e <code>Msys_DEF_FORM_MASTER.mdb</code>. Creare il repository su GitHub e aggiungerlo alla mappa.</li>
+<li class="l0">Database <code>.mdb</code> trattati in due modi: in 36 microprogetti sono su GitHub (contro la regola 2.1, punto 4); in TB40 sono esclusi solo con <code>.git/info/exclude</code>, che non va su GitHub. Decidere una regola sola e applicarla con il <code>.gitignore</code> di ogni microprogetto.</li>
+<li class="l0">Radice: il <code>.gitignore</code> esclude tutto tranne i file elencati, quindi la <code>Z</code> non riporta <code>A___...A.txt</code>, <code>Z___...Z.txt</code> e <code>Project_MSYS_PROJECT.sublime-project</code> (la sezione 7 vuole i progetti Sublime su GitHub). Aggiungerli all'elenco.</li>
+<li class="l0">Comando 02 PULL a casa: con commit non pushati, prima di spostarli nel ramo <code>backup_</code> e riportare <code>main</code> a GitHub deve avvisare e chiedere SI (sezione 6). La <code>Z</code> deve avvisare se la MSYS in uso ha lavoro non ancora su GitHub.</li>
 <li class="l0">Valutare una voce del navigatore che copia i <code>.mdb</code> da <code>MSYS_OLD</code> nella nuova MSYS (stessi percorsi, senza sovrascrivere), per il passo 4 della ricostruzione.</li>
 <li class="l0">Verifica dei collegamenti con la tabella numerata (primo passo proposto: solo verifica, senza ricostruzione automatica).</li>
 <li class="l0">Scrivere <code>07_DLL\RIPARA_LIBRERIE.bat</code>, in modalità di controllo per default.</li>
@@ -23,6 +27,6 @@
 <li class="l0">Verificare che ogni menu master e sottomenu di progetto sia nella mappa dei microprogetti (sezione 04 del master plan) e quindi nel menu <code>MSYS_MENU.js</code>; provare il campo di ricerca del menu.</li>
 <li class="l0">Schema dei nomi v2 (CLAUDE.md, sezione 2.6): decidere i punti aperti della 2.6.8, poi approvare e seguire il piano della 2.6.9.</li>
 </ol></article></main>
-<footer>generato da STRUMENTI\genera_master_plan.py il 11/12/2026 11:30 &middot; sorgente: file .md con lo stesso nome</footer>
+<footer>generato da STRUMENTI\genera_master_plan.py il 11/12/2026 18:10 &middot; sorgente: file .md con lo stesso nome</footer>
 <script src="MSYS_MENU.js"></script>
 </body></html>
