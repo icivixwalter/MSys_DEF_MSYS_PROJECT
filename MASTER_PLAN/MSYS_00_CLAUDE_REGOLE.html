@@ -10,6 +10,7 @@
 <tr><td>Solo a 64 bit</td><td>64 bit, PtrSafe, LongPtr, VBA7, Win64, 32 bit, collaudo</td><td><a href="#1-solo-a-64-bit">1</a></td></tr>
 <tr><td>Nomi e struttura</td><td>nomi, schema, tabelle, Tbl, codici, DF, TB, UT, filtri, Description, 64 caratteri, quattro codici, albero, master, detail, Qry, estrazione</td><td><a href="#2-nomi-codici-e-struttura">2</a></td></tr>
 <tr><td>Codice in testo e hash</td><td>hash, manifest, OBJECT, mdb, sublime, testo, fine riga</td><td><a href="#3-codice-in-testo-e-hash">3</a></td></tr>
+<tr><td>Navigatore principale: opzioni e uso</td><td>navigatore principale, opzioni, voci, menu del navigatore, C, L, M, G, S, R, A, uso, ufficio, casa</td><td><a href="#navigatore-principale-opzioni-e-uso">4</a></td></tr>
 <tr><td>Navigatore e salvataggi</td><td>navigatore, Z, ricostruzione, recovery, MSYS_NUOVA, MSYS_OLD, salvataggi, S, cestino, Access chiuso, log, 20_LOG</td><td><a href="#4-navigatore-e-salvataggi">4</a></td></tr>
 <tr><td>Master plan e file generati</td><td>master plan, genera_master_plan, html, generati, menu</td><td><a href="#5-master-plan-e-file-generati">5</a></td></tr>
 <tr><td>Git</td><td>git, commit, push, pull, SI</td><td><a href="#6-git">6</a></td></tr>
@@ -232,12 +233,12 @@ LLPP_TB03_Frm_2_STAMPE               livello 1: master 2, famiglia separata</cod
 </ul>
 <h2 id="4-navigatore-e-salvataggi">4. Navigatore e salvataggi</h2>
 <ul>
-<li class="l0">La voce <code>Z</code> del navigatore unico (<code>NAVIGATORE_N01_PRINCIPALE.bat</code>, radice MSYS) crea <code>MSYS_NUOVA</code> vuota accanto al navigatore e la riempie da GitHub: clona <code>MSYS_RADICE</code>, poi <code>MSys_DEF_MSYS_PROJECT</code>, poi lancia <code>STRUMENTI\RICOSTRUISCI_LIVELLI.ps1</code>, che clona tutti i repository della mappa. Va lanciata da fuori MSYS (per esempio da <code>PROGETTI_MDB</code>). Se <code>MSYS_NUOVA</code> esiste ed è piena si rifiuta e non tocca nulla. Non rinomina e non cancella nulla.</li>
+<li class="l0">La voce <code>Z</code> del navigatore unico (<code>NAVIGATORE_N01_PRINCIPALE.bat</code>, radice MSYS) crea <code>MSYS_NUOVA</code> fuori dalla MSYS in uso e la riempie da GitHub: clona <code>MSYS_RADICE</code>, poi <code>MSys_DEF_MSYS_PROJECT</code>, poi lancia <code>STRUMENTI\RICOSTRUISCI_LIVELLI.ps1</code>, che clona tutti i repository della mappa. Funziona da dentro MSYS, senza blocchi: crea <code>MSYS_NUOVA</code> nella cartella sopra (<code>PROGETTI_MDB\MSYS_NUOVA</code>) e non scrive mai dentro la MSYS da cui parte. Da fuori MSYS crea <code>MSYS_NUOVA</code> accanto al navigatore. Se <code>MSYS_NUOVA</code> esiste ed è piena si rifiuta e non tocca nulla. Non rinomina e non cancella nulla.</li>
 <li class="l0">Non si cancella mai. I salvataggi aggiungono archivi con progressivo; la vecchia cartella si manda nel cestino solo a mano.</li>
 <li class="l0">Access chiuso prima di collaudo e salvataggi.</li>
 <li class="l0"><strong>Log nel livello 20.</strong> I log del navigatore (<code>NAVIGATORE_N01_PRINCIPALE</code>, unico) e delle bat e degli script di servizio che lancia (collaudo, salvataggi, rigenerazione del master plan) vanno nella cartella <code>20_LOG\</code> della radice MSYS. Nessun log si scrive in <code>08_BAT\</code> né accanto ai bat. Il registro del navigatore è <code>20_LOG\NAVIGATORE_LOG.txt</code>: una riga per evento (avvio, voce, comando, fine, uscita), sempre in aggiunta, mai sovrascritto. I log non vanno su GitHub.</li>
 <li class="l0"><strong>Ricostruzione da zero da GitHub (recovery).</strong> Serve quando in MSYS non funziona più nulla. Il navigatore non ricostruisce mai dentro la MSYS da cui è aperto, perché un file aperto non si può scaricare su se stesso: lavora fuori, su una cartella nuova, e lo scambio si fa a mano. Procedura:</li>
-<li class="l2">copiare <code>NAVIGATORE_N01_PRINCIPALE.bat</code> in <code>C:\CASA\LINGUAGGI\ACCESS\PROGETTI_MDB\</code>, fuori da MSYS. Il navigatore è un file solo: basta copiare lui;</li>
+<li class="l2">avviare il navigatore. Quello dentro MSYS va bene. Se la MSYS in uso non funziona più o manca, si copia il solo <code>NAVIGATORE_N01_PRINCIPALE.bat</code> in <code>C:\CASA\LINGUAGGI\ACCESS\PROGETTI_MDB\</code> e si avvia da lì: è un file solo;</li>
 <li class="l2">voce <code>Z</code> con <code>SI</code>: crea <code>PROGETTI_MDB\MSYS_NUOVA</code> (non deve esistere, oppure deve essere vuota) e la riempie da GitHub: radice con il navigatore, master plan, tutti i repository della mappa e i livelli;</li>
 <li class="l2">a mano, con Access chiuso e nessuna finestra o terminale aperto dentro MSYS: rinominare <code>MSYS</code> in <code>MSYS_OLD</code>, poi <code>MSYS_NUOVA</code> in <code>MSYS</code>. Se <code>MSYS_OLD</code> esiste già da una prova precedente, prima va mandata nel cestino a mano;</li>
 <li class="l2">copiare da <code>MSYS_OLD</code> i database <code>.mdb</code>, nelle stesse posizioni, e se servono <code>06_SALVATAGGI</code> e <code>20_LOG</code>: GitHub non li ha;</li>
@@ -288,11 +289,46 @@ LLPP_TB03_Frm_2_STAMPE               livello 1: master 2, famiglia separata</cod
 <li class="l0">C'è <strong>un solo navigatore</strong>: <code>NAVIGATORE_N01_PRINCIPALE.bat</code> (radice MSYS). Il PowerShell sta dentro lo stesso file <code>.bat</code>: non servono altri <code>.ps1</code> per il navigatore. Il vecchio servizio <code>08_BAT\NAVIGATORE_N02_DI_SERVIZIO.bat</code> è eliminato: le sue voci sono nel principale.</li>
 <li class="l0">Dentro MSYS il menu è completo: <code>C</code> comandi da <code>MSYS_COMANDI.txt</code> (selettore con le frecce), <code>L</code> elenco comandi, <code>M</code> master plan, <code>G</code> git collettivo, <code>S</code> salvataggi, <code>R</code> profili Windows Terminal, <code>Z</code> ricostruzione da zero, <code>A</code> aiuto, <code>0</code> esci.</li>
 <li class="l0">Fuori da MSYS (per esempio in <code>PROGETTI_MDB</code>) il navigatore offre solo <code>Z</code> e <code>A</code>: serve a ricostruire una MSYS da zero senza nessuna cartella già pronta.</li>
-<li class="l0"><code>Z</code> crea <code>MSYS_NUOVA</code> vuota accanto al navigatore e la riempie da GitHub. Se <code>MSYS_NUOVA</code> esiste ed è piena, si rifiuta e non tocca nulla.</li>
+<li class="l0"><code>Z</code> crea <code>MSYS_NUOVA</code> fuori dalla MSYS in uso e la riempie da GitHub: dentro MSYS nella cartella sopra (<code>PROGETTI_MDB</code>), fuori accanto al navigatore. Funziona anche dentro MSYS, senza blocchi. Se <code>MSYS_NUOVA</code> non esiste la crea, se è vuota la usa, se è piena si ferma e non tocca nulla.</li>
 <li class="l0"><strong>Ogni voce torna al menu principale</strong>: al termine di un'azione, con Invio o con <code>0</code>. Nessuna schermata lascia l'utente bloccato.</li>
 <li class="l0">I comandi che modificano file (CONFERMA = <code>S</code> in <code>MSYS_COMANDI.txt</code>, oppure le voci del menu che chiedono SI) chiedono di digitare SI prima di eseguire. Un comando nuovo va aggiunto al file con ID, menu, comando, significato e conferma.</li>
 <li class="l0">L'intestazione del navigatore segnala con un avviso il file che non corrisponde a GitHub. Prima di una release si committa o si ripristina.</li>
 <li class="l0">Ogni voce nuova o cambiata si descrive nel master plan generale (pagina <code>MSYS_06_OPERAZIONI_COLLETTIVE</code>) nello stesso commit, con la regola R9.</li>
+</ul>
+<h3 id="navigatore-principale-opzioni-e-uso">NAVIGATORE PRINCIPALE: opzioni e uso</h3>
+<p>Riferimento unico per l'uso del navigatore: in caso di dubbio si apre questa pagina nel master plan (menu <strong>REGOLE DI PROGRAMMAZIONE</strong>, oppure ricerca <code>navigatore</code>). Se il navigatore cambia, questa voce si aggiorna nello stesso commit.</p>
+<p><strong>Avvio.</strong> Doppio clic su <code>NAVIGATORE_N01_PRINCIPALE.bat</code>, nella radice MSYS. In alto compaiono la versione, la cartella e, in giallo, un avviso se il file non corrisponde a GitHub. Ogni opzione torna al menu con Invio o con <code>0</code>. Ogni scelta va nel registro <code>20_LOG\NAVIGATORE_LOG.txt</code>.</p>
+<p><strong>Dove sta il navigatore e cosa mostra</strong></p>
+<div class="tab"><table><thead><tr><th>Posizione</th><th>Opzioni disponibili</th><th>Uso</th></tr></thead><tbody>
+<tr><td>dentro MSYS (radice)</td><td>tutte: <code>C</code> <code>L</code> <code>M</code> <code>G</code> <code>S</code> <code>R</code> <code>Z</code> <code>A</code> <code>0</code></td><td>uso di ogni giorno</td></tr>
+<tr><td>fuori da MSYS (per esempio <code>PROGETTI_MDB</code>)</td><td>solo <code>Z</code> <code>A</code> <code>0</code></td><td>recovery, quando la MSYS in uso non funziona più o manca</td></tr>
+</tbody></table></div>
+<p><strong>Le opzioni</strong></p>
+<div class="tab"><table><thead><tr><th>Opzione</th><th>Sotto-opzioni</th><th>Cosa fa</th><th>Chiede</th><th>Scrive in</th></tr></thead><tbody>
+<tr><td><strong>C</strong> comandi da file</td><td>frecce su/giù, Invio esegue, Esc annulla</td><td>esegue un comando di <code>MSYS_COMANDI.txt</code>: <code>01</code> stato, <code>02</code> pull, <code>03</code> push</td><td><code>SI</code> per i comandi con conferma <code>S</code> (push)</td><td>dipende dal comando</td></tr>
+<tr><td><strong>L</strong> elenco comandi</td><td>Invio torna</td><td>mostra i comandi di <code>MSYS_COMANDI.txt</code> e il comando che esegue ciascuno</td><td>niente</td><td>niente</td></tr>
+<tr><td><strong>M</strong> master plan</td><td><code>A</code> apri</td><td>apre il master plan generale</td><td>niente</td><td>niente</td></tr>
+<tr><td></td><td><code>R</code> rigenera</td><td>rigenera pagine e menu del master plan generale (<code>genera_master_plan.py</code>, <code>menu_msys.py</code>), poi lo apre</td><td>niente</td><td><code>MASTER_PLAN\</code></td></tr>
+<tr><td></td><td><code>M</code> microprogetti</td><td>rigenera la sezione generata del master plan di ogni microprogetto</td><td>niente</td><td>master plan dei microprogetti</td></tr>
+<tr><td></td><td><code>C</code> collaudo</td><td>compila tutti i database su copie, controlla collegamenti, <code>PtrSafe</code>, riferimenti</td><td><strong>Access chiuso</strong></td><td><code>MSYS_03_COLLAUDO</code>, <code>20_LOG\</code></td></tr>
+<tr><td><strong>G</strong> git collettivo</td><td><code>T</code> stato</td><td>stato di ogni repository rispetto a GitHub</td><td>niente</td><td>niente</td></tr>
+<tr><td></td><td><code>P</code> pull</td><td><code>git pull --ff-only</code> di ogni repository, con backup prima; mai forzato</td><td>niente</td><td>copie locali</td></tr>
+<tr><td></td><td><code>C</code> commit</td><td>commit locale dei repository con modifiche</td><td>il messaggio</td><td>repository locali</td></tr>
+<tr><td></td><td><code>U</code> push</td><td>invia su GitHub i repository con commit pendenti</td><td><code>SI</code></td><td>GitHub</td></tr>
+<tr><td></td><td><code>F</code> manifesti</td><td>manifest hash del codice puro</td><td><code>CASA</code> o <code>UFFICIO</code></td><td><code>05_HASH\</code></td></tr>
+<tr><td><strong>S</strong> salvataggi</td><td><code>T</code> tutti, <code>U</code> un progetto (es. <code>DF14</code>)</td><td>archivio 7z per progetto, metadati <code>.git</code>, manifest CASA; non cancella mai</td><td><strong>Access chiuso</strong>, <code>SI</code></td><td><code>06_SALVATAGGI\</code>, <code>20_LOG\</code></td></tr>
+<tr><td><strong>R</strong> profili Windows Terminal</td><td><code>A</code> aggiorna, <code>O</code> apri</td><td>aggiorna i profili ACCESS (backup di <code>settings.json</code> prima) o apre il profilo ACCESS MSYS</td><td>niente</td><td><code>settings.json</code> di Windows Terminal</td></tr>
+<tr><td><strong>Z</strong> ricostruzione da zero</td><td></td><td>crea <code>MSYS_NUOVA</code> fuori dalla MSYS in uso e la riempie da GitHub (radice con il navigatore, master plan, tutti i repository della mappa, livelli). Dentro MSYS la crea nella cartella sopra (<code>PROGETTI_MDB\MSYS_NUOVA</code>), fuori accanto al navigatore. Non scrive mai nella MSYS in uso. Se <code>MSYS_NUOVA</code> è piena si ferma</td><td><code>SI</code></td><td><code>MSYS_NUOVA\</code>, registro <code>MSYS_NUOVA\20_LOG\RICOSTRUZIONE_LOG.txt</code></td></tr>
+<tr><td><strong>A</strong> aiuto</td><td><code>G</code> apre questa guida nel browser, Invio torna</td><td>sintesi delle opzioni e delle sequenze casa/ufficio, con il rimando a questa guida per l'esame approfondito</td><td>niente</td><td>niente</td></tr>
+<tr><td><strong>0</strong> esci</td><td></td><td>chiude il navigatore</td><td>niente</td><td>registro</td></tr>
+</tbody></table></div>
+<p><strong>Quando usarle</strong></p>
+<ul>
+<li class="l0"><strong>A casa, inizio lavoro:</strong> <code>G</code> <code>T</code> (stato), poi <code>G</code> <code>P</code> (pull).</li>
+<li class="l0"><strong>A casa, fine lavoro:</strong> <code>M</code> <code>M</code> se sono cambiati oggetti di un microprogetto; <code>M</code> <code>C</code> collaudo; <code>G</code> <code>F</code> con <code>CASA</code>; <code>S</code> <code>T</code> salvataggi; <code>G</code> <code>U</code> push con <code>SI</code>.</li>
+<li class="l0"><strong>In ufficio:</strong> solo <code>G</code> <code>T</code>, <code>G</code> <code>P</code> e <code>G</code> <code>F</code> con <code>UFFICIO</code>. Niente push e niente salvataggi di sviluppo (R7).</li>
+<li class="l0"><strong>Recovery, quando non funziona più nulla:</strong> <code>Z</code>, poi i passi a mano della ricostruzione (sezione 4, "Ricostruzione da zero da GitHub").</li>
+<li class="l0"><strong>Dubbi sul menu:</strong> <code>A</code> per la sintesi a schermo; da lì <code>G</code> apre questa pagina per l'esame approfondito.</li>
 </ul>
 <h3 id="librerie-di-sistema-07-dll">Librerie di sistema (07_DLL)</h3>
 <ul>
@@ -515,6 +551,7 @@ End Sub</code></pre>
 <li class="l0"><strong><a href="#4-navigatore-e-salvataggi">4. Navigatore e salvataggi</a></strong></li>
 <li class="l2"><a href="#stato-del-lavoro-attive-eseguite-done-todo">Stato del lavoro: ATTIVE, ESEGUITE (DONE), TODO</a></li>
 <li class="l2"><a href="#navigatori-regole-da-rispettare-a-ogni-modifica-o-nuovo-progetto">Navigatori: regole (da rispettare a ogni modifica o nuovo progetto)</a></li>
+<li class="l2"><a href="#navigatore-principale-opzioni-e-uso">NAVIGATORE PRINCIPALE: opzioni e uso</a></li>
 <li class="l2"><a href="#librerie-di-sistema-07-dll">Librerie di sistema (07_DLL)</a></li>
 <li class="l0"><strong><a href="#5-master-plan-e-file-generati">5. Master plan e file generati</a></strong></li>
 <li class="l0"><strong><a href="#6-git">6. Git</a></strong></li>
@@ -547,6 +584,7 @@ End Sub</code></pre>
 </ul>
 <p><strong>A</strong></p>
 <ul>
+<li class="l0"><a href="#navigatore-principale-opzioni-e-uso">A</a> - parola chiave, sezione: Navigatore principale: opzioni e uso</li>
 <li class="l0"><a href="#10-salvataggi-di-git-e-gitignore">AA_SALVATAGGI</a> - parola chiave, sezione: Salvataggi di .git e .gitignore</li>
 <li class="l0"><a href="#4-navigatore-e-salvataggi">Access chiuso</a> - parola chiave, sezione: Navigatore e salvataggi</li>
 <li class="l0"><a href="#2-nomi-codici-e-struttura">albero</a> - parola chiave, sezione: Nomi e struttura</li>
@@ -556,6 +594,8 @@ End Sub</code></pre>
 </ul>
 <p><strong>C</strong></p>
 <ul>
+<li class="l0"><a href="#navigatore-principale-opzioni-e-uso">C</a> - parola chiave, sezione: Navigatore principale: opzioni e uso</li>
+<li class="l0"><a href="#navigatore-principale-opzioni-e-uso">casa</a> - parola chiave, sezione: Navigatore principale: opzioni e uso</li>
 <li class="l0"><a href="#4-navigatore-e-salvataggi">cestino</a> - parola chiave, sezione: Navigatore e salvataggi</li>
 <li class="l0"><a href="#3-codice-in-testo-e-hash">Codice in testo e hash</a> - sezione</li>
 <li class="l0"><a href="#2-nomi-codici-e-struttura">codici</a> - parola chiave, sezione: Nomi e struttura</li>
@@ -588,6 +628,7 @@ End Sub</code></pre>
 </ul>
 <p><strong>G</strong></p>
 <ul>
+<li class="l0"><a href="#navigatore-principale-opzioni-e-uso">G</a> - parola chiave, sezione: Navigatore principale: opzioni e uso</li>
 <li class="l0"><a href="#5-master-plan-e-file-generati">genera_master_plan</a> - parola chiave, sezione: Master plan e file generati</li>
 <li class="l0"><a href="#5-master-plan-e-file-generati">generati</a> - parola chiave, sezione: Master plan e file generati</li>
 <li class="l0"><a href="#6-git">git</a> - parola chiave, sezione: Git</li>
@@ -607,6 +648,7 @@ End Sub</code></pre>
 </ul>
 <p><strong>L</strong></p>
 <ul>
+<li class="l0"><a href="#navigatore-principale-opzioni-e-uso">L</a> - parola chiave, sezione: Navigatore principale: opzioni e uso</li>
 <li class="l0"><a href="#librerie-di-sistema-07-dll">Librerie di sistema (07_DLL)</a> - paragrafo</li>
 <li class="l0"><a href="#lista-di-controllo-prima-di-modificare-un-microprogetto">Lista di controllo prima di modificare un microprogetto</a> - paragrafo</li>
 <li class="l0"><a href="#7-allineamento-dopo-ogni-modifica">livelli</a> - parola chiave, sezione: Allineamento dopo ogni modifica</li>
@@ -615,6 +657,7 @@ End Sub</code></pre>
 </ul>
 <p><strong>M</strong></p>
 <ul>
+<li class="l0"><a href="#navigatore-principale-opzioni-e-uso">M</a> - parola chiave, sezione: Navigatore principale: opzioni e uso</li>
 <li class="l0"><a href="#3-codice-in-testo-e-hash">manifest</a> - parola chiave, sezione: Codice in testo e hash</li>
 <li class="l0"><a href="#2-nomi-codici-e-struttura">master</a> - parola chiave, sezione: Nomi e struttura</li>
 <li class="l0"><a href="#5-master-plan-e-file-generati">master plan</a> - parola chiave, sezione: Master plan e file generati</li>
@@ -622,6 +665,7 @@ End Sub</code></pre>
 <li class="l0"><a href="#5-master-plan-e-file-generati">Master plan e file generati</a> - sezione</li>
 <li class="l0"><a href="#3-codice-in-testo-e-hash">mdb</a> - parola chiave, sezione: Codice in testo e hash</li>
 <li class="l0"><a href="#5-master-plan-e-file-generati">menu</a> - parola chiave, sezione: Master plan e file generati</li>
+<li class="l0"><a href="#navigatore-principale-opzioni-e-uso">menu del navigatore</a> - parola chiave, sezione: Navigatore principale: opzioni e uso</li>
 <li class="l0"><a href="#10-salvataggi-di-git-e-gitignore">metadati</a> - parola chiave, sezione: Salvataggi di .git e .gitignore</li>
 <li class="l0"><a href="#4-navigatore-e-salvataggi">MSYS_NUOVA</a> - parola chiave, sezione: Navigatore e salvataggi</li>
 <li class="l0"><a href="#4-navigatore-e-salvataggi">MSYS_OLD</a> - parola chiave, sezione: Navigatore e salvataggi</li>
@@ -630,6 +674,8 @@ End Sub</code></pre>
 <ul>
 <li class="l0"><a href="#4-navigatore-e-salvataggi">navigatore</a> - parola chiave, sezione: Navigatore e salvataggi</li>
 <li class="l0"><a href="#4-navigatore-e-salvataggi">Navigatore e salvataggi</a> - sezione</li>
+<li class="l0"><a href="#navigatore-principale-opzioni-e-uso">navigatore principale</a> - parola chiave, sezione: Navigatore principale: opzioni e uso</li>
+<li class="l0"><a href="#navigatore-principale-opzioni-e-uso">NAVIGATORE PRINCIPALE: opzioni e uso</a> - paragrafo</li>
 <li class="l0"><a href="#navigatori-regole-da-rispettare-a-ogni-modifica-o-nuovo-progetto">Navigatori: regole (da rispettare a ogni modifica o nuovo progetto)</a> - paragrafo</li>
 <li class="l0"><a href="#2-nomi-codici-e-struttura">nomi</a> - parola chiave, sezione: Nomi e struttura</li>
 <li class="l0"><a href="#2-nomi-codici-e-struttura">Nomi, codici e struttura</a> - sezione</li>
@@ -638,6 +684,7 @@ End Sub</code></pre>
 <ul>
 <li class="l0"><a href="#3-codice-in-testo-e-hash">OBJECT</a> - parola chiave, sezione: Codice in testo e hash</li>
 <li class="l0"><a href="#8-regole-generali-r1-r9">operazioni collettive</a> - parola chiave, sezione: Regole generali R1-R9</li>
+<li class="l0"><a href="#navigatore-principale-opzioni-e-uso">opzioni</a> - parola chiave, sezione: Navigatore principale: opzioni e uso</li>
 </ul>
 <p><strong>P</strong></p>
 <ul>
@@ -655,6 +702,7 @@ End Sub</code></pre>
 </ul>
 <p><strong>R</strong></p>
 <ul>
+<li class="l0"><a href="#navigatore-principale-opzioni-e-uso">R</a> - parola chiave, sezione: Navigatore principale: opzioni e uso</li>
 <li class="l0"><a href="#8-regole-generali-r1-r9">R1</a> - parola chiave, sezione: Regole generali R1-R9</li>
 <li class="l0"><a href="#r1-responsabilita-e-proprietario">R1 Responsabilita' e proprietario</a> - paragrafo</li>
 <li class="l0"><a href="#8-regole-generali-r1-r9">R2</a> - parola chiave, sezione: Regole generali R1-R9</li>
@@ -682,6 +730,7 @@ End Sub</code></pre>
 <p><strong>S</strong></p>
 <ul>
 <li class="l0"><a href="#4-navigatore-e-salvataggi">S</a> - parola chiave, sezione: Navigatore e salvataggi</li>
+<li class="l0"><a href="#navigatore-principale-opzioni-e-uso">S</a> - parola chiave, sezione: Navigatore principale: opzioni e uso</li>
 <li class="l0"><a href="#4-navigatore-e-salvataggi">salvataggi</a> - parola chiave, sezione: Navigatore e salvataggi</li>
 <li class="l0"><a href="#7-allineamento-dopo-ogni-modifica">salvataggi</a> - parola chiave, sezione: Allineamento dopo ogni modifica</li>
 <li class="l0"><a href="#10-salvataggi-di-git-e-gitignore">Salvataggi di .git e .gitignore</a> - sezione</li>
@@ -707,11 +756,14 @@ End Sub</code></pre>
 </ul>
 <p><strong>U</strong></p>
 <ul>
+<li class="l0"><a href="#navigatore-principale-opzioni-e-uso">ufficio</a> - parola chiave, sezione: Navigatore principale: opzioni e uso</li>
+<li class="l0"><a href="#navigatore-principale-opzioni-e-uso">uso</a> - parola chiave, sezione: Navigatore principale: opzioni e uso</li>
 <li class="l0"><a href="#2-nomi-codici-e-struttura">UT</a> - parola chiave, sezione: Nomi e struttura</li>
 </ul>
 <p><strong>V</strong></p>
 <ul>
 <li class="l0"><a href="#1-solo-a-64-bit">VBA7</a> - parola chiave, sezione: Solo a 64 bit</li>
+<li class="l0"><a href="#navigatore-principale-opzioni-e-uso">voci</a> - parola chiave, sezione: Navigatore principale: opzioni e uso</li>
 </ul>
 <p><strong>W</strong></p>
 <ul>
@@ -721,6 +773,6 @@ End Sub</code></pre>
 <ul>
 <li class="l0"><a href="#4-navigatore-e-salvataggi">Z</a> - parola chiave, sezione: Navigatore e salvataggi</li>
 </ul></article></main>
-<footer>generato da STRUMENTI\genera_master_plan.py il 11/12/2026 11:22 &middot; sorgente: CLAUDE.md (radice MSYS)</footer>
+<footer>generato da STRUMENTI\genera_master_plan.py il 11/12/2026 11:28 &middot; sorgente: CLAUDE.md (radice MSYS)</footer>
 <script src="MSYS_MENU.js"></script>
 </body></html>

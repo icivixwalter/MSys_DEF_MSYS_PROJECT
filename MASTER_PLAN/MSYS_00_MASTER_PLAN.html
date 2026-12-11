@@ -25,7 +25,7 @@
 <p><strong>Perche' fuori da MSYS.</strong> Il navigatore non ricostruisce mai dentro la MSYS da cui e' aperto: un file aperto non si puo' scaricare su se stesso. Lavora su una cartella nuova, <code>MSYS_NUOVA</code>, e lo scambio con la MSYS in uso si fa a mano. La regola completa e' in CLAUDE.md, sezione 4.</p>
 <p><strong>Passi</strong></p>
 <ol>
-<li class="l0">copia <code>NAVIGATORE_N01_PRINCIPALE.bat</code> in <code>C:\CASA\LINGUAGGI\ACCESS\PROGETTI_MDB\</code>, fuori da MSYS. Il navigatore e' un file solo: basta copiare lui. Fuori da MSYS mostra solo le voci <code>Z</code> e <code>A</code>;</li>
+<li class="l0">avvia il navigatore: quello dentro MSYS va bene, e la <code>Z</code> crea <code>MSYS_NUOVA</code> nella cartella sopra (<code>PROGETTI_MDB</code>). Se la MSYS in uso non funziona piu' o manca, copia il solo <code>NAVIGATORE_N01_PRINCIPALE.bat</code> in <code>C:\CASA\LINGUAGGI\ACCESS\PROGETTI_MDB\</code> e avvialo da li': fuori da MSYS mostra solo le voci <code>Z</code> e <code>A</code>;</li>
 <li class="l0">voce <code>Z</code> con <code>SI</code>: crea <code>PROGETTI_MDB\MSYS_NUOVA</code> (non deve esistere, oppure deve essere vuota; se e' piena si rifiuta) e la riempie da GitHub: radice con il navigatore, master plan, tutti i repository di <code>struttura_repository.txt</code> e i livelli. Registro in <code>MSYS_NUOVA\20_LOG\RICOSTRUZIONE_LOG.txt</code>;</li>
 <li class="l0">a mano, con Access chiuso e nessuna finestra o terminale aperto dentro MSYS: rinomina <code>MSYS</code> in <code>MSYS_OLD</code>, poi <code>MSYS_NUOVA</code> in <code>MSYS</code>. Se <code>MSYS_OLD</code> esiste gia' da una prova precedente, prima mandala nel cestino a mano;</li>
 <li class="l0">copia da <code>MSYS_OLD</code> i database <code>.mdb</code>, nelle stesse posizioni, e se servono <code>06_SALVATAGGI</code> e <code>20_LOG</code>;</li>
@@ -461,6 +461,6 @@
 <p><code>GENERA_MANIFEST_HASH.ps1 -Luogo CASA -Confronta .\HASH_GIACOMO_UFFICIO.txt</code></p>
 <p>Il risultato va in <code>CONFRONTO_CASA.html</code>, che il menu troverà automaticamente.</p>
 <p><strong>Non più in uso.</strong> <code>CONFRONTA_HASH.ps1</code> leggeva i log <code>git_HASH_PULL_*</code> e <code>git_HASH_PUSH_*</code> del vecchio salvataggio <code>DOS_ATTIVA_TUTTI_GIT.bat</code>, eliminato l'08/12/2026. Non va usato: il confronto è <code>GENERA_MANIFEST_HASH.ps1 -Confronta</code>.</p></article></main>
-<footer>generato da STRUMENTI\genera_master_plan.py il 11/12/2026 11:22 &middot; sorgente: file .md con lo stesso nome</footer>
+<footer>generato da STRUMENTI\genera_master_plan.py il 11/12/2026 11:28 &middot; sorgente: file .md con lo stesso nome</footer>
 <script src="MSYS_MENU.js"></script>
 </body></html>

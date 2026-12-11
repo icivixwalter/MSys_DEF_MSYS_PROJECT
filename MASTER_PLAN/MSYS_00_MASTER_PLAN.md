@@ -35,7 +35,7 @@ Questa sezione descrive la procedura completa per ricostruire la cartella MSYS d
 **Perche' fuori da MSYS.** Il navigatore non ricostruisce mai dentro la MSYS da cui e' aperto: un file aperto non si puo' scaricare su se stesso. Lavora su una cartella nuova, `MSYS_NUOVA`, e lo scambio con la MSYS in uso si fa a mano. La regola completa e' in CLAUDE.md, sezione 4.
 
 **Passi**
-1. copia `NAVIGATORE_N01_PRINCIPALE.bat` in `C:\CASA\LINGUAGGI\ACCESS\PROGETTI_MDB\`, fuori da MSYS. Il navigatore e' un file solo: basta copiare lui. Fuori da MSYS mostra solo le voci `Z` e `A`;
+1. avvia il navigatore: quello dentro MSYS va bene, e la `Z` crea `MSYS_NUOVA` nella cartella sopra (`PROGETTI_MDB`). Se la MSYS in uso non funziona piu' o manca, copia il solo `NAVIGATORE_N01_PRINCIPALE.bat` in `C:\CASA\LINGUAGGI\ACCESS\PROGETTI_MDB\` e avvialo da li': fuori da MSYS mostra solo le voci `Z` e `A`;
 2. voce `Z` con `SI`: crea `PROGETTI_MDB\MSYS_NUOVA` (non deve esistere, oppure deve essere vuota; se e' piena si rifiuta) e la riempie da GitHub: radice con il navigatore, master plan, tutti i repository di `struttura_repository.txt` e i livelli. Registro in `MSYS_NUOVA\20_LOG\RICOSTRUZIONE_LOG.txt`;
 3. a mano, con Access chiuso e nessuna finestra o terminale aperto dentro MSYS: rinomina `MSYS` in `MSYS_OLD`, poi `MSYS_NUOVA` in `MSYS`. Se `MSYS_OLD` esiste gia' da una prova precedente, prima mandala nel cestino a mano;
 4. copia da `MSYS_OLD` i database `.mdb`, nelle stesse posizioni, e se servono `06_SALVATAGGI` e `20_LOG`;

@@ -98,6 +98,9 @@ def pagina_con_sezioni(testo, percorso, nota="", regole=False):
     if regole:   # pagina delle regole (CLAUDE.md): le regole R1..Rn come rami diretti, cosi' il filtro "claude" le trova
         rr = titoli(percorso, ("h3",), lambda a, t: re.match(r"r\d+-", a))
         if rr: figli.insert(0, nodo("Regole generali R1-R%d" % len(rr), u + "#" + rr[0][1], [nodo(t, u + "#" + a) for t, a in rr]))
+        # la guida del navigatore (CLAUDE.md, sezione 4) e' un ramo diretto: riferimento d'uso, si trova subito
+        nv = titoli(percorso, ("h3",), lambda a, t: a.startswith("navigatore-principale"))
+        if nv: figli.insert(0, nodo(nv[0][0], u + "#" + nv[0][1], None, "opzioni del navigatore, cosa fanno e quando usarle"))
     return nodo(testo, u, figli, nota)
 
 def parole_chiave():

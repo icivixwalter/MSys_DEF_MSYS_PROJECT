@@ -4,6 +4,8 @@
 > **Ultimo aggiornamento: 11/12/2026.** Pagina creata per dare contezza di cosa fa ogni bat collettivo, prima dispersi tra la radice MSYS e `STRUMENTI\`.
 > Torna al [Master plan generale](MSYS_00_MASTER_PLAN.md) - regole in [#01b](MSYS_00_MASTER_PLAN.md#01b-regole-generali-valide-per-tutti-i-microprogetti) (R9) e [#08 Salvataggi](MSYS_00_MASTER_PLAN.md#08-salvataggi).
 
+> **Riferimento per l'uso del navigatore**: [REGOLE DI PROGRAMMAZIONE, NAVIGATORE PRINCIPALE: opzioni e uso](MSYS_00_CLAUDE_REGOLE.html#navigatore-principale-opzioni-e-uso). Questa pagina descrive gli script richiamati.
+
 ## 1 Cosa sono
 
 Le operazioni collettive lavorano su **tutti i microprogetti insieme**, senza entrare in ogni cartella. Non sostituiscono i bat dei singoli microprogetti (`git_*.BAT`, `Zip_N70_*`): li coordinano.
@@ -34,7 +36,7 @@ Il navigatore e' a lettere: `C` comandi da file, `L` elenco comandi, `M` master 
 | **4 MANIFESTI** | `05_HASH\GENERA_MANIFEST_HASH.ps1 -Luogo UFFICIO` oppure `CASA` | manifest SHA-256 del codice puro (`OBJECT\`) di ogni microprogetto e hash totale (#14) | `05_HASH\` | scegliere il luogo | nessuno |
 | **5 MASTER PLAN** | `AGGIORNA_TUTTO.ps1 -Azione MASTERPLAN`, che richiama `STRUMENTI\GENERA_MASTER_PLAN_GENERICO.ps1` per ogni microprogetto con `OBJECT\` | riscrive **solo** il blocco `GENERATO` (tabella di tabelle, query, form, report con Description) in `OBJECT\MASTER_PLAN\*_00_MASTER_PLAN.md`; il resto del file non si tocca | i `.md` dei microprogetti | database aperti in sola lettura (DAO); saltati i microprogetti senza database o senza marcatori | a video |
 | **6 SALVATAGGI** | `STRUMENTI\SALVATAGGI_COLLETTIVI.ps1` | un archivio 7z con data per microprogetto in `06_SALVATAGGI\<sigla>_SALVATAGGI\`; non cancella mai un archivio esistente; esclude `AA_SALVATAGGI`, `AA_BACKUP_GITHUB`, `BACKUP_*`, `.ldb`, `.laccdb`, `~$*` | `06_SALVATAGGI\` | **Access chiuso** (altrimenti si ferma); digitare `SI` | `20_LOG\SALVATAGGI_LOG.txt` |
-| **Z RICOSTRUZIONE DA ZERO** | dentro `NAVIGATORE_N01_PRINCIPALE.bat`, senza script separati: clona `MSYS_RADICE` e `MSys_DEF_MSYS_PROJECT` in `MSYS_NUOVA` (vuota, accanto al navigatore), poi lancia `STRUMENTI\RICOSTRUISCI_LIVELLI.ps1` che clona tutti i repository della mappa | crea `MSYS_NUOVA` (una cartella nuova o vuota; se e' piena si rifiuta) | navigatore fuori da MSYS; digitare `SI`; non tocca nessuna MSYS | `20_LOG\RICOSTRUZIONE_LOG.txt` dentro `MSYS_NUOVA` |
+| **Z RICOSTRUZIONE DA ZERO** | dentro `NAVIGATORE_N01_PRINCIPALE.bat`, senza script separati: clona `MSYS_RADICE` e `MSys_DEF_MSYS_PROJECT` in `MSYS_NUOVA` (fuori dalla MSYS in uso: dentro MSYS nella cartella sopra, fuori accanto al navigatore), poi lancia `STRUMENTI\RICOSTRUISCI_LIVELLI.ps1` che clona tutti i repository della mappa | crea `MSYS_NUOVA` (una cartella nuova o vuota; se e' piena si rifiuta) | digitare `SI`; funziona dentro e fuori MSYS; non scrive mai nella MSYS in uso | `20_LOG\RICOSTRUZIONE_LOG.txt` dentro `MSYS_NUOVA` |
 
 Codici di uscita dei salvataggi: 0 = tutto salvato; 1 = alcuni errori; 2 = non eseguito (Access aperto o 7-Zip assente).
 
